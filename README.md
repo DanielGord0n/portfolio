@@ -1,27 +1,30 @@
 # danielgordon.vercel.app
 
-My personal site. Plain HTML, CSS and a little JavaScript, no build step.
+My personal site. Plain HTML, CSS and a little JavaScript. The pages are put together by one small script.
 
 ```bash
 npm start                 # preview the site locally
 npm test                  # check the base sequences from the definition
-node tools/write-up.mjs   # copy the sequences into the write-up page
+node tools/pages.mjs      # rebuild site/*.html after changing anything in pages/
 ```
 
 `site/` is what gets published. Read [DESIGN.md](DESIGN.md) before changing how it looks or what it says.
 Vercel deploys `main`; settings and redirects from the old pages are in `vercel.json`.
 CSS and JavaScript carry `?v=N` in the page: raise it when they change. Give changed media a new file name.
 
-The wall behind the page is `site/js/wall.js` (plain WebGL2). Its shapes are height maps in `site/media/wall/shapes.png`, made by
-`tools/shapes.py` and `tools/face.py`; the still pictures beside them are for the first moment and for browsers without JavaScript.
+Edit the words in `pages/`, never in `site/*.html`: `tools/pages.mjs` adds the menu, footer, search data and sitemap.
+
+- Home: `js/pins.js` runs the wall of pins in `js/wall.js` (plain WebGL2). Its shapes are height maps in `site/media/wall/`, made by
+  `tools/shapes.py` and `tools/face.py`.
+- TellTours: `js/walk.js` moves the camera through `js/city.js` (a 3D Rome, plain WebGL2); `js/facts.js` is the fact check.
+- Guidepoint: `js/sort.js` sorts the emails.
+
 The small shapes in the project list come from Phosphor Icons (MIT).
 The face comes from one photo of me: the height map holds the depth in red and the photo's light and dark in green.
-The working example in each section is in `site/js/demos.js`.
 
-`site/draft.html` is the next version, not linked or indexed: `js/open.js` (opening and walk), `js/city.js` (the 3D city, plain WebGL2)
-and `js/sort.js` (Guidepoint). `tools/city/get.mjs` downloads the map tiles and `build.mjs` turns them into `media/rome-1.bin.gz`.
+`tools/city/get.mjs` downloads the map tiles and `build.mjs` turns them into `media/rome-1.bin.gz`.
 Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; keep the credit on the page. The story audio is the app's own voice.
 Typeface: Saira (SIL Open Font License, in `site/fonts`). Only add images whose licence allows them in a public repository.
 
-**Moving to another address:** replace `https://danielgordon.vercel.app` in `site/index.html`, `site/base-sequences.html`,
-`site/sitemap.xml` and `site/robots.txt`, then redirect the old address to the new one.
+**Moving to another address:** replace `https://danielgordon.vercel.app` in `tools/pages.mjs`, `pages/`
+and `site/robots.txt`, then redirect the old address to the new one.

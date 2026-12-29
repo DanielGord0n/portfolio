@@ -5,7 +5,13 @@ layout(location=0) in vec3 p;layout(location=1) in vec4 n;layout(location=2) in 
 uniform mat4 vp,sun;uniform float grow;out vec3 w,nn;out vec4 s;out float m,k;
 void main(){float g=clamp((grow-d)/260.,0.,1.);g=1.-pow(1.-g,3.);w=vec3(p.xy,p.z*g);nn=n.xyz;m=n.w;k=g;s=sun*vec4(w+nn*.9,1.);gl_Position=vp*vec4(w,1.);}`;
 const LIT = `uniform vec3 eye,bg,sky,lamp,L,wallC,markC[3],path;uniform float lit[3],haze;uniform highp sampler2DShadow sh;
-float shade(vec4 s){vec3 q=s.xyz/s.w*.5+.5;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 1.;float t=0.,e=1.1/2048.;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)t+=texture(sh,vec3(q.xy+vec2(i,j)*e,q.z-.0012));return t/9.;}
+float shade(vec4 s){vec3 q=s.xyz/s.w*.5+.5;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 1.;
+#ifdef LITE
+return texture(sh,vec3(q.xy,q.z-.002));
+#else
+float t=0.,e=1.1/2048.;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)t+=texture(sh,vec3(q.xy+vec2(i,j)*e,q.z-.0012));return t/9.;
+#endif
+}
 vec3 fog(vec3 c,vec3 w){float f=1.-exp(-pow(max(0.,length(w-eye)-haze*.55)/haze,1.6));return mix(c,bg,f);}`;
 const F = `#version 300 es
 precision highp float;in vec3 w,nn;in vec4 s;in float m,k;out vec4 o;${LIT}
@@ -51,14 +57,15 @@ export async function read(url) {
 }
 export const along = ({ route, acc, length }, d) => { d = Math.max(0, Math.min(length, d)); let i = 1; while (i < acc.length - 1 && acc[i] < d) i++; const t = (d - acc[i - 1]) / (acc[i] - acc[i - 1] || 1), a = route[i - 1], b = route[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
 
-export function city(cv, data, colors) {
+// lite, for phones: fewer buildings, a smaller shadow map read once per pixel, and fewer pixels.
+export function city(cv, data, colors, lite = false) {
   const gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }); if (!gl) throw new Error('no webgl2');
-  const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(gl.getAttachedShaders(p)[1]) || gl.getShaderInfoLog(gl.getAttachedShaders(p)[0]) || gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
+  const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, lite ? s.replace('precision highp float;', 'precision highp float;\n#define LITE\n') : s); gl.compileShader(x); gl.attachShader(p, x); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(gl.getAttachedShaders(p)[1]) || gl.getShaderInfoLog(gl.getAttachedShaders(p)[0]) || gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
   const P = { b: prog(V, F), g: prog(GV, GF), r: prog(RV, RF), d: prog(DV, DF), s: prog(V, '#version 300 es\nprecision mediump float;void main(){}') };
   // buildings
-  const v = [], start = data.route[0];
+  const v = [], start = data.route[0], by = data.route.filter((_, i) => i % 6 === 0);
   for (const p of data.polys) {
-    const c = p.r[0], cx = c.reduce((t, q) => t + q[0], 0) / c.length, cy = c.reduce((t, q) => t + q[1], 0) / c.length, d = Math.hypot(cx - start[0], cy - start[1]) * .9 + (Math.abs(cx * 7.3 + cy * 3.1) % 60), flat = p.r.flat();
+    const c = p.r[0], cx = c.reduce((t, q) => t + q[0], 0) / c.length, cy = c.reduce((t, q) => t + q[1], 0) / c.length, d = Math.hypot(cx - start[0], cy - start[1]) * .9 + (Math.abs(cx * 7.3 + cy * 3.1) % 60), flat = p.r.flat(); if (lite && !p.m && by.every((q) => Math.hypot(cx - q[0], cy - q[1]) > 330)) continue;
     const put = (x, y, z, a, b, u) => v.push(x, y, z, a, b, u, p.m, d);
     for (const i of p.t) put(flat[i][0], flat[i][1], p.h, 0, 0, 1);
     p.r.forEach((r, k) => { let A = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) A += r[j][0] * r[i][1] - r[i][0] * r[j][1]; const sg = (A > 0) === (k === 0) ? 1 : -1; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[j], b = r[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = (b[1] - a[1]) / l * sg, y = -(b[0] - a[0]) / l * sg; for (const [q, z] of [[a, p.b], [b, p.b], [b, p.h], [a, p.b], [b, p.h], [a, p.h]]) put(q[0], q[1], z, x, y, 0); } });
@@ -68,13 +75,13 @@ export function city(cv, data, colors) {
   data.route.forEach((p, i, r) => { const a = r[Math.max(0, i - 1)], b = r[Math.min(r.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = -(b[1] - a[1]) / l * 1.5, y = (b[0] - a[0]) / l * 1.5; rv.push(p[0] + x, p[1] + y, data.acc[i], 0, p[0] - x, p[1] - y, data.acc[i], 1); });
   const R = vao(rv, [4], 4);
   // the ground: streets in red, parks in green
-  const box = [-1500, -1350, 1500, 1150], S = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), innerWidth < 900 ? 2048 : 4096), g2 = Object.assign(document.createElement('canvas'), { width: S, height: S }), g = g2.getContext('2d'), sx = S / (box[2] - box[0]), sy = S / (box[3] - box[1]);
+  const box = [-1500, -1350, 1500, 1150], S = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), lite ? 2048 : 4096), g2 = Object.assign(document.createElement('canvas'), { width: S, height: S }), g = g2.getContext('2d'), sx = S / (box[2] - box[0]), sy = S / (box[3] - box[1]);
   g.fillStyle = '#000'; g.fillRect(0, 0, S, S); g.setTransform(sx, 0, 0, sy, -box[0] * sx, -box[1] * sy); g.fillStyle = '#0f0'; g.beginPath(); for (const p of data.parks) { p.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.closePath(); } g.fill('nonzero');
   g.lineCap = g.lineJoin = 'round'; data.streets.forEach((l, i) => { g.strokeStyle = ['#f00', '#c00', '#700'][i]; g.lineWidth = [13, 7, 3][i]; g.beginPath(); for (const p of l) p.forEach((q, k) => (k ? g.lineTo(...q) : g.moveTo(...q))); g.stroke(); });
   const map = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, map); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, g2); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); g2.width = 0;
-  const SM = 2048, dt = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, dt); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM); for (const [k, x] of [['MIN_FILTER', gl.LINEAR], ['MAG_FILTER', gl.LINEAR], ['COMPARE_MODE', gl.COMPARE_REF_TO_TEXTURE], ['WRAP_S', gl.CLAMP_TO_EDGE], ['WRAP_T', gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], x);
+  const SM = lite ? 1024 : 2048, dt = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, dt); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM); for (const [k, x] of [['MIN_FILTER', gl.LINEAR], ['MAG_FILTER', gl.LINEAR], ['COMPARE_MODE', gl.COMPARE_REF_TO_TEXTURE], ['WRAP_S', gl.CLAMP_TO_EDGE], ['WRAP_T', gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], x);
   const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, dt, 0); gl.drawBuffers([gl.NONE]);
-  let W = 1, H = 1; const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, r.width > 1500 ? 1.4 : 1.75); W = cv.width = Math.max(1, Math.round(r.width * d)); H = cv.height = Math.max(1, Math.round(r.height * d)); }; size();
+  let W = 1, H = 1; const size = (k = 1) => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, lite ? 1.5 : r.width > 1500 ? 1.4 : 1.75) * k; W = cv.width = Math.max(1, Math.round(r.width * d)); H = cv.height = Math.max(1, Math.round(r.height * d)); }; size();
   gl.enable(gl.DEPTH_TEST); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   return {
     size,

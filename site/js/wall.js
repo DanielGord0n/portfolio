@@ -132,8 +132,9 @@ export async function wall(cv, { src, still = false, onslow, solo = false, shape
   let W, H, gw, gh, at, focus, dist, tall, raf = 0, last = 0;
   const s = { from: SHAPES.indexOf(shape), to: SHAPES.indexOf(shape), t: 1, mouth: 0, turn: 0, open: 0, press: 0, wantPress: 0, lift: 0, wantLift: 0, px: -999, py: -999, tx: 0, ty: 0, cx: 0, cy: 0 };
   const FOV = .42;
+  let less = 1; // drops when frames come late
   const size = () => {
-    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, small ? 2 : 1.5); W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, small ? 1.75 : 1.5) * less; W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
     if (!r.width) return; tall = solo || r.width < 901; const asp = W / H;
     const viewH = solo ? Math.max(172, 172 / asp) : tall ? Math.max(168 / asp, 313) : Math.max(196, 320 / asp); dist = viewH / 2 / Math.tan(FOV / 2);
     gw = Math.ceil(viewH * asp * (tall ? 1.35 : 1.22)) + 14; gh = Math.ceil(viewH * (tall ? 1.35 : 1.22)) + 22;
@@ -158,7 +159,7 @@ export async function wall(cv, { src, still = false, onslow, solo = false, shape
   const tick = (now) => {
     if (s.dead) return;
     const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-    s.t = Math.min(1, s.t + dt / 1.5); if (busy0 && dt > .001) { cost = cost * .85 + (now - prev) * .15; if (++n > 14 && cost > 70) { s.dead = 1; onslow?.(); return; } } prev = now; s.press += (s.wantPress - s.press) * Math.min(1, dt * 7); s.cx += (s.tx - s.cx) * Math.min(1, dt * 4); s.cy += (s.ty - s.cy) * Math.min(1, dt * 4); s.lift = still ? s.wantLift : s.lift + (s.wantLift - s.lift) * Math.min(1, dt * 3.5);
+    s.t = Math.min(1, s.t + dt / 1.5); if (busy0 && dt > .001) { cost = cost * .85 + (now - prev) * .15; if (++n > 14 && cost > 26 || n > 5 && cost > 110) { if (less > .6 && cost < 110) { less -= .25; n = 0; cost = 16; size(); } else if (cost > 40) { s.dead = 1; onslow?.(); return; } } } prev = now; s.press += (s.wantPress - s.press) * Math.min(1, dt * 7); s.cx += (s.tx - s.cx) * Math.min(1, dt * 4); s.cy += (s.ty - s.cy) * Math.min(1, dt * 4); s.lift = still ? s.wantLift : s.lift + (s.wantLift - s.lift) * Math.min(1, dt * 3.5);
     const moving = flow(still ? 1 : 1 - Math.exp(-dt * 9)); draw();
     const busy = moving || s.t < 1 || Math.abs(s.lift - s.wantLift) > .002 || Math.abs(s.press - s.wantPress) > .004 || Math.abs(s.tx - s.cx) + Math.abs(s.ty - s.cy) > .004;
     busy0 = busy; raf = busy ? requestAnimationFrame(tick) : 0;

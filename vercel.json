@@ -8,7 +8,7 @@
   "redirects": [
     { "source": "/projects", "destination": "/#work", "permanent": true },
     { "source": "/showcase", "destination": "/#work", "permanent": true },
-    { "source": "/skills", "destination": "/#experience", "permanent": true },
+    { "source": "/skills", "destination": "/about", "permanent": true },
     { "source": "/contact", "destination": "/#contact", "permanent": true },
     { "source": "/resume", "destination": "/Daniel_Gordon_Resume.pdf", "permanent": false }
   ],

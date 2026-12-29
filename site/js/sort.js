@@ -33,4 +33,3 @@ const run = async () => {
 };
 sure.addEventListener('input', () => { count(); place(); }); count(); field.classList.add('ready'); place(); new ResizeObserver(place).observe(field);
 new IntersectionObserver(([e]) => { if (e.isIntersecting) run(); }, { rootMargin: '0px 0px -35% 0px' }).observe(field);
-new IntersectionObserver(([e]) => document.body.classList.toggle('green', e.isIntersecting), { rootMargin: '-40px 0px -95% 0px' }).observe($('.gp2'));

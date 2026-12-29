@@ -1,0 +1,25 @@
+{"title":"TellTours, by Daniel Gordon","description":"How I build TellTours, an app that tells you the stories of the places you walk past, and how it catches made-up facts.","class":"walkpage","js":["walk","facts"],"css":["walk"],"nav":"work","next":["/guidepoint","Guidepoint","AI tools for the company’s own teams"]}
+<main id="main">
+<section class="view">
+<picture class="pic still"><source media="(max-aspect-ratio:1/1) and (prefers-color-scheme:light)" srcset="/media/rome-tall-light-2.webp"><source media="(max-aspect-ratio:1/1)" srcset="/media/rome-tall-dark-2.webp"><source media="(prefers-color-scheme:light)" srcset="/media/rome-light-2.webp"><img src="/media/rome-dark-2.webp" alt="The Colosseum among the streets of Rome, in 3D." width="1920" height="1080" fetchpriority="high"></picture>
+<canvas class="rome" aria-hidden="true"></canvas><div class="scrim"></div>
+<div class="front"><h1>TellTours</h1>
+<ol class="beats" aria-live="polite">
+<li class="on"><p>An app I co&#8209;founded that tells you about the places you walk past, out loud. I work on the app, the servers and the AI that writes the stories. It speaks nine languages and is in beta on iPhone and Android.</p><div class="go"><a class="btn" href="https://telltours.com">Visit telltours.com</a><button class="txt filmgo" type="button">Watch the film</button></div></li>
+<li><h2>Pantheon</h2><p>Almost two thousand years after it was built, its dome is still the largest unreinforced concrete dome in the world.</p></li>
+<li><h2>Vittoriano</h2><p>Built between 1885 and 1935 to honour Victor Emmanuel II, the first king of a unified Italy.</p></li>
+<li><h2>Colosseum</h2><p class="words">The Colosseum is the largest ancient amphitheatre ever built.</p><div class="go"><button class="btn play" type="button">Hear the app tell it</button></div></li>
+</ol>
+<div class="stops"><span class="tours"><button class="txt tour" type="button">Walk through Rome</button></span><button type="button" aria-pressed="true">The app</button><button type="button" aria-pressed="false">Pantheon</button><button type="button" aria-pressed="false">Vittoriano</button><button type="button" aria-pressed="false">Colosseum</button><a class="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div></div>
+</section>
+<article class="story" id="story">
+<section class="ride"><div><h2>How a story gets made</h2><ol class="steps"><li><b>You pass a place.</b> The phone’s location and a map tell the app what’s next to you.</li><li><b>It finds a source.</b> The story has to come from something written about that place.</li><li><b>A model writes it.</b> For most stories that model runs on the phone itself, so it doesn’t need a server.</li><li><b>The story gets checked.</b> Sentences the source doesn’t back up are cut.</li><li><b>You hear it.</b> The voice starts as you come up to the place.</li></ol></div>
+<figure class="phone"><video muted loop playsinline preload="none" width="600" height="1304" poster="/media/ride-poster.webp" aria-label="Screen recording of TellTours: the map follows a bike ride past the Colosseum and each place’s story starts as it comes up."></video><figcaption>The app on a test ride in Rome <button type="button" class="vid">Play</button></figcaption></figure></section>
+<section class="check"><h2>Catching made&#8209;up facts</h2><p>AI models sometimes invent things. In a test of 376 stories, the check cut 6.5% of the sentences. Here’s a simple version of it. Write something about the Colosseum and see if it gets through.</p>
+<div class="desk"><div><h3>The source</h3><p class="source">Work on the Colosseum began under the emperor Vespasian in 72, and his son Titus finished it in AD 80. It could hold 50,000 to 80,000 people, who came for gladiator contests and animal hunts.</p></div>
+<div><h3>The story</h3><ol class="lines"><li>Work began under the emperor Vespasian in 72.</li><li>Titus finished it in AD 80.</li><li>The arena was flooded every summer.</li><li>It could hold up to 80,000 people.</li></ol>
+<form class="own"><label for="own">Add your own sentence</label><div><input id="own" autocomplete="off" maxlength="70" placeholder="The Colosseum was finished in 1950."><button class="btn" type="submit">Check it</button></div></form></div></div>
+<p class="small">This is a simplified version of the app’s check. It only compares words, so it can be fooled.</p></section>
+</article>
+<dialog class="cinema" aria-label="The TellTours film"><button type="button" class="btn shut">Close</button></dialog>
+</main>

@@ -1,0 +1,24 @@
+// The home page's opening: a wall of metal pins that forms the logo, my face and a shape for each project.
+import { wall, flat } from './wall.js?v=12';
+const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const box = $('.wallbox'), pause = $('.pause'), links = $$('.list a');
+
+/* The pin wall: logo, face, projects, for as long as it's on screen */
+const ROUND = ['avatars', 'telltours', 'guidepoint', 'cloud', 'records', 'logo']; let w = null, turn = 0, timer = 0, held = still, sunk = false;
+const mark = (n) => links.forEach((a) => a.classList.toggle('now', a.dataset.shape === n));
+const next = () => { clearTimeout(timer); if (held || sunk || !w || document.hidden) return; const n = ROUND[turn++ % ROUND.length]; w.show(n); mark(n === 'avatars' ? '' : n); timer = setTimeout(next, n === 'avatars' ? 4600 : 3200); };
+const again = (ms) => { clearTimeout(timer); timer = setTimeout(next, ms); };
+const sink = (on) => { if (on === sunk) return; sunk = on; clearTimeout(timer); if (!w) return; if (on) w.leave(); else again(900); }; // nothing moves while the wall is off screen
+const startWall = async () => {
+  const make = () => { const c = document.createElement('canvas'); box.append(c); return c; }; let c = make();
+  const ready = (cv, api) => { w = api; document.body.classList.add('live'); requestAnimationFrame(() => requestAnimationFrame(() => cv.classList.add('on'))); };
+  const plain = async () => { const f = make(); ready(f, await flat(f, '/media/wall/shapes-2.png')); held = true; pause.hidden = true; };
+  try { ready(c, await wall(c, { src: '/media/wall/shapes-2.png', still, onslow: () => { c.remove(); w = null; plain(); } })); } catch { c.remove(); return plain(); }
+  if (!still) { pause.hidden = false; again(2200); }
+};
+for (const a of links) for (const on of ['pointerenter', 'focus']) a.addEventListener(on, () => { if (!w || sunk) return; clearTimeout(timer); w.show(a.dataset.shape); mark(a.dataset.shape); });
+$('.list').addEventListener('pointerleave', () => again(1500)); document.addEventListener('visibilitychange', () => again(1200));
+pause.addEventListener('click', () => { held = !held; pause.textContent = held ? 'Play' : 'Pause'; pause.setAttribute('aria-label', held ? 'Play the moving wall' : 'Pause the moving wall'); held ? clearTimeout(timer) : next(); });
+if (matchMedia('(hover: hover)').matches && !still) addEventListener('pointermove', (e) => { if (w && !sunk) { const r = box.getBoundingClientRect(); w.point((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); } }, { passive: true });
+new IntersectionObserver(([e]) => { sink(!e.isIntersecting); document.body.classList.toggle('down', !e.isIntersecting); }, { rootMargin: '-35% 0px 0px 0px' }).observe($('.hero'));
+document.readyState === 'complete' ? startWall() : addEventListener('load', startWall);

@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://danielgordon.vercel.app/</loc></url>
+  <url><loc>https://danielgordon.vercel.app/about</loc></url>
   <url><loc>https://danielgordon.vercel.app/base-sequences</loc></url>
+  <url><loc>https://danielgordon.vercel.app/experience</loc></url>
+  <url><loc>https://danielgordon.vercel.app/guidepoint</loc></url>
+  <url><loc>https://danielgordon.vercel.app/</loc></url>
+  <url><loc>https://danielgordon.vercel.app/mcg</loc></url>
+  <url><loc>https://danielgordon.vercel.app/telltours</loc></url>
+  <url><loc>https://danielgordon.vercel.app/wellnessliving</loc></url>
 </urlset>
