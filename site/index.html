@@ -6,25 +6,21 @@
 <title>Daniel Gordon, AI engineer</title>
 <meta name="description" content="AI engineer near Toronto. Co-founder of TellTours and Recivity, and co-author of the first known base sequences BS(45,44), BS(46,45) and BS(47,46).">
 <link rel="canonical" href="https://danielgordon.vercel.app/">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#edf1f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1e5bff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Daniel Gordon, AI engineer">
-<meta property="og:description" content="Nobody had found this pattern until my program did. Slide it and check.">
+<meta property="og:description" content="Ride down the mountain through my work, and play with what you pass.">
 <meta property="og:url" content="https://danielgordon.vercel.app/">
-<meta property="og:image" content="https://danielgordon.vercel.app/media/og-2026-12.png">
+<meta property="og:image" content="https://danielgordon.vercel.app/media/og-2026-12-run.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Four rows of blue and orange blocks: the base sequence BS(47,46).">
+<meta property="og:image:alt" content="A snowboarder at the top of a mountain, with the name Daniel Gordon standing behind the peaks.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/radio-canada-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=3">
-<script type="module" src="/js/figure.js?v=3"></script>
-<script type="module" src="/js/clip.js?v=3"></script>
+<link rel="preload" href="/fonts/shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=4">
+<script type="module" src="/js/run.js?v=4"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"ProfilePage","@id":"https://danielgordon.vercel.app/#page","url":"https://danielgordon.vercel.app/","name":"Daniel Gordon, AI engineer","mainEntity":{"@id":"https://danielgordon.vercel.app/#daniel"}},
@@ -34,159 +30,33 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top wrap">
-  <a class="name" href="/">Daniel Gordon</a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="/Daniel_Gordon_Resume.pdf">Resume</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main id="main">
-  <section class="opening wrap" aria-labelledby="hello">
-    <h1 id="hello">I’m an AI engineer near Toronto. Nobody had found this pattern until my program did.</h1>
-
-    <div id="figure" role="group" aria-label="Interactive figure of a base sequence">
-      <div class="rows" aria-hidden="true"></div>
-      <noscript><style>.rows, .controls, .picker { display: none !important; }</style><img src="/media/bs47-46.svg" width="940" height="214" alt="The four rows of BS(47,46), with large blocks for plus one and small blocks for minus one."></noscript>
-      <div class="controls">
-        <div class="slide">
-          <svg class="strip" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <input id="shift" type="range" min="1" max="46" value="1" step="1" aria-label="Slide the rows">
-        </div>
-        <p class="readout">
-          <span>Shift <span class="out-shift">1</span></span>
-          <span><span class="out-sum"></span> = <span class="out-total">0</span></span>
-        </p>
-        <div class="verify">
-          <p class="verdict" aria-live="polite"></p>
-          <button type="button" class="flip">Flip one sign</button>
-          <button type="button" class="undo" hidden>Put it back</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="explain">
-      <div>
-        <p class="lead">This is a base sequence: four rows of plus ones and minus ones. Large blocks are plus, small blocks are minus.</p>
-        <p>Under each row is a copy of itself, moved along. Where the two signs match, the pair is <span class="key same">blue</span> and counts as +1. Where they differ, it’s <span class="key differ">orange</span> and counts as −1. Add up all four rows and you get exactly zero, whichever shift you choose.</p>
-      </div>
-      <div>
-        <p>Mathematicians expect these to exist at every length, but each one has to be found. The list was complete up to BS(44,43). In two weeks of October 2026, my search found the next three.</p>
-        <fieldset class="picker">
-          <legend>Show</legend>
-          <label><input type="radio" name="seq" value="0"><span>BS(45,44)</span></label>
-          <label><input type="radio" name="seq" value="1"><span>BS(46,45)</span></label>
-          <label><input type="radio" name="seq" value="2" checked><span>BS(47,46)</span></label>
-        </fieldset>
-        <p class="found">BS(47,46) was found on 14 October 2026, 8.3 hours into a job on the Fir cluster.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="method wrap" aria-labelledby="method">
-    <h2 id="method">How the search works</h2>
-    <div class="prose">
-      <p>There are far too many patterns to try them all, so the program picks which ones are worth finishing. It’s written in C++ and ran on four of Canada’s national supercomputers: Fir, Rorqual, Nibi and Trillium. It builds two of the four rows first and ranks those pairs by how much is left to cancel. Then it tries to complete the best ones, and gives up on any that take too long.</p>
-      <p>An AI agent ran it day to day. It read the finished jobs, checked any hit with a separate program and sent out the next batch, and it kept a log for me to review.</p>
-      <p>The method builds on work by Wang and Zhu and by Đoković and Kotsireas. The paper, written with Ilias Kotsireas, has been submitted to a journal and hasn’t been peer reviewed yet.</p>
-      <p><a href="/base-sequences">Full write-up, with the sequences and a program to check them</a></p>
-    </div>
-  </section>
-
-  <section class="studio wrap" id="work" aria-labelledby="studio">
-    <h2 id="studio">My father and I run a software studio, <a href="https://dgdevs.com">DGDevs</a>. These are the two products we’ve built.</h2>
-  </section>
-
-  <section class="telltours wrap" aria-labelledby="telltours">
-    <div class="copy">
-      <h2 id="telltours">TellTours</h2>
-      <p class="lead">An AI tour guide for iPhone and Android. When you get near a place, it tells you about it out loud, whether you’re walking, cycling or driving.</p>
-      <p>Every sentence is checked against sources such as Wikipedia and OpenStreetMap before it’s spoken. If they don’t back it up, you don’t hear it. By default the story is written on the phone itself, with Apple Intelligence or Gemini Nano where the phone has it.</p>
-      <p>It’s a React Native app with a Node.js backend on Google Cloud, and it’s in beta in nine languages.</p>
-      <p class="links"><a href="https://telltours.com">Join the beta</a> <a href="https://telltours.com/#film">Watch the launch film</a></p>
-    </div>
-    <figure class="phone">
-      <video id="clip" muted playsinline loop preload="none" width="600" height="1304" poster="/media/arrive-light-poster.webp" aria-label="TellTours on a walk past the Roman Forum. The map follows the walker, and the card changes to each place as it comes into reach."></video>
-      <figcaption>The app on a simulated walk past the Roman Forum. <button type="button" id="clip-toggle" hidden>Pause</button></figcaption>
-    </figure>
-  </section>
-
-  <section class="recivity wrap" aria-labelledby="recivity">
-    <video class="still" controls preload="none" playsinline width="1920" height="1080" poster="/media/recivity-film.webp" src="https://recivity.com/recivity-launch-web.mp4" aria-label="The Recivity launch film, 1 minute 12 seconds, with sound"></video>
-    <div>
-      <h2 id="recivity">Recivity</h2>
-      <p class="lead">An encrypted vault for the accounts and documents your family would need. They can open it only if you stop checking in.</p>
-    </div>
-    <div class="copy">
-      <p>Documents are sealed in the browser with AES-256-GCM, so the server only ever holds ciphertext. Miss a check-in and it reminds you. Keep missing them and, 21 days later by default, it opens to the people you named.</p>
-      <p>It’s live, and the first six months are free.</p>
-      <p><a href="https://recivity.com">Create a vault</a></p>
-    </div>
-  </section>
-
-  <section class="experience wrap" id="experience" aria-labelledby="exp">
-    <h2 id="exp">Experience</h2>
-    <ol class="jobs">
-      <li>
-        <p class="when">September 2026 to now</p>
-        <div><h3>Guidepoint</h3><p class="role">AI intern</p></div>
-        <p class="what">I build AI products for the company’s internal teams, mostly around decision models. When a new AI release is worth using, I bring it into those products.</p>
-      </li>
-      <li>
-        <p class="when">September 2025 to now</p>
-        <div><h3>DGDevs</h3><p class="role">Co-founder</p></div>
-        <p class="what">TellTours and Recivity, both described above.</p>
-      </li>
-      <li>
-        <p class="when">September 2025 to now</p>
-        <div><h3>Wilfrid Laurier University</h3><p class="role">Research assistant</p></div>
-        <p class="what">The base sequence search at the top of this page.</p>
-      </li>
-      <li>
-        <p class="when">April to September 2026</p>
-        <div><h3>WellnessLiving</h3><p class="role">DevOps and cloud engineering intern</p></div>
-        <p class="what">AWS storage costs across 455 buckets, security hardening on 79 production servers, and moving 78 client sites to a new version of PHP. I rolled that out in three batches, and the first ten sites turned up a missing extension before it could reach the other 68.</p>
-      </li>
-      <li>
-        <p class="when">July 2025 to May 2026</p>
-        <div><h3>MCG Digital Assetization</h3><p class="role">Software engineer, then technical lead</p></div>
-        <p class="what">A live platform for talking 3D avatars. I worked on speech recognition with Whisper, the language model layer, and the lip-sync pipeline that moves the avatar’s face. I became technical lead after six months.</p>
-      </li>
-      <li>
-        <p class="when">Summer 2025</p>
-        <div><h3>LaunchPath</h3><p class="role">Junior solutions architect</p></div>
-        <p class="what">A medication assessment app: a 15-step questionnaire that changes with your answers, and an AI backend that switches models when one times out. There’s a <a href="https://github.com/DanielGord0n/meddose">public rebuild on GitHub</a>.</p>
-      </li>
-      <li>
-        <p class="when">2022 to 2026</p>
-        <div><h3>Wilfrid Laurier University</h3><p class="role">B.Sc. Honours Computer Science and Management</p></div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="smaller wrap" aria-labelledby="smaller">
-    <h2 id="smaller">Other projects</h2>
-    <ul>
-      <li><a href="https://elenas-art.vercel.app">Elena’s Art</a> is a gallery in English and Russian for my mother, who paints in Toronto.</li>
-      <li><a href="https://github.com/DanielGord0n/phoenix-bot-desktop">Phoenix Bot</a> is a desktop app that reads busy WhatsApp groups and tells you what you missed.</li>
-      <li><a href="https://www.vivargc.com/">Viva RGC</a> is a club website that the staff update themselves.</li>
-      <li><a href="https://github.com/DanielGord0n/N-Queens-Solver">N-Queens Solver</a> places a million queens on a board so that none can take another.</li>
-    </ul>
-  </section>
-
-  <section class="about wrap" id="contact" aria-labelledby="about">
-    <img src="/media/snowboard.webp" width="540" height="720" loading="lazy" alt="Daniel on a snowy summit in helmet and goggles, holding a snowboard across the shoulders.">
-    <div class="copy">
-      <h2 id="about">Contact</h2>
-      <p class="reach"><a href="mailto:gordondan2@gmail.com">gordondan2@gmail.com</a></p>
-      <p class="links"><a href="https://www.linkedin.com/in/daniel-gordon2/">LinkedIn</a> <a href="https://github.com/DanielGord0n">GitHub</a> <a href="/Daniel_Gordon_Resume.pdf">Resume (PDF)</a></p>
-      <p class="off">Outside work I snowboard, play chess every day and like cars. I’ve trained in seven martial arts so far.</p>
-    </div>
-  </section>
+<a class="skip" href="#work">Skip to my work</a>
+<canvas aria-hidden="true"></canvas>
+<header class="bar"><a href="#">Daniel Gordon</a><nav><a href="#work">Work</a><a href="/Daniel_Gordon_Resume.pdf">Resume</a><a href="mailto:gordondan2@gmail.com">Email</a></nav></header>
+<main>
+<h1 class="name" aria-label="Daniel Gordon"><span>Daniel</span><span>Gordon</span></h1>
+<section class="start"><div><p class="job">AI engineer</p><p>Near Toronto. Scroll to ride down through my work, and play with what you pass.</p></div></section>
+<section class="stop" id="work" style="--c:#1746ff"><div><h2>Guide&shy;point</h2><p>My job now. I build AI products for the company’s internal teams, mostly around decision models, and bring in new AI releases as they come out.</p>
+<div class="demo"><p class="big" id="choice" aria-live="polite"></p><label>How sure is the AI?<input type="range" id="sure" min="0" max="100" value="92"></label><label>How bad is a mistake?<input type="range" id="harm" min="0" max="100" value="40"></label><small>A decision model I made up for this page. The real ones are internal.</small></div></div></section>
+<section class="stop r" style="--c:#d95700"><div><h2>TellTours</h2><p>An AI tour guide that talks when you get near something worth knowing about. Every sentence is checked against its sources first. In beta on iPhone and Android.</p>
+<div class="demo"><p id="said"></p><div class="links"><button type="button" id="play">Hear it</button><button type="button" id="watch" class="quiet">Watch the film</button><a class="go" href="https://telltours.com">Visit TellTours</a></div><audio id="rome" src="/audio/rome.mp3" preload="none"></audio><small>A sample story, in the app’s own voice.</small></div></div></section>
+<section class="stop" style="--c:#23594c"><div><h2>Recivity</h2><p>An encrypted vault for your family. It stays shut for as long as you keep checking in.</p>
+<div class="demo"><p class="big" id="days"></p><div class="links"><button type="button" id="checkin">Check in</button><a class="go" href="https://recivity.com">Visit Recivity</a></div><small>Sped up, so 21 days take 12 seconds.</small></div></div></section>
+<section class="stop r" style="--c:#1746ff"><div><h2>DGDevs</h2><p>TellTours and Recivity come from DGDevs, the software studio I run with my father.</p>
+<div class="demo"><a class="go" href="https://dgdevs.com">Visit DGDevs</a></div></div></section>
+<section class="stop" style="--c:#e0183a"><div><h2>Talking avatars</h2><p>At MCG I worked on 3D people you can hold a conversation with: hearing you, thinking of an answer, and moving the face to match the words. I became technical lead there.</p>
+<div class="demo"><form id="say"><input id="line" aria-label="Something for the snowman to say" value="Nice board. Is it yours?" maxlength="90" autocomplete="off"><button>Say it</button></form><small>The snowman reads your letters as mouth shapes. MCG’s faces are human.</small></div></div></section>
+<section class="stop r" id="record" style="--c:#1746ff"><div><h2>A math record</h2><p>Four rows of plus and minus signs. Slide them past themselves and the matches cancel the mismatches at every step. My search found the first one ever known at this length.</p>
+<div class="demo"><p class="big" id="total" aria-live="polite"></p><label>Slide the rows<input type="range" id="shift" min="1" max="46" value="9"></label><small><a href="/base-sequences">How an AI agent and four supercomputers found it</a></small></div></div></section>
+<section class="end" id="experience"><h2>Also</h2><ul>
+<li><b>WellnessLiving</b><span>DevOps and cloud intern, April to September 2026</span><span>Moved 78 client sites to a new version of PHP and hardened 79 production servers.</span></li>
+<li><b>LaunchPath</b><span>Junior solutions architect, summer 2025</span><span>A medication assessment app whose AI switches models when one times out. <a href="https://github.com/DanielGord0n/meddose">Public rebuild</a></span></li>
+<li><b>Laurier</b><span>Computer Science and Management, graduating April 2027</span><span>Also a research assistant since September 2025, which is where the math record comes from.</span></li>
+<li><b>Phoenix Bot</b><span>Desktop app</span><span>Reads busy WhatsApp groups and tells you what you missed. <a href="https://github.com/DanielGord0n/phoenix-bot-desktop">Code</a></span></li>
+<li><b>Elena’s Art</b><span>Website</span><span>A gallery in English and Russian for my mother, who paints in Toronto. <a href="https://elenas-art.vercel.app">Visit</a></span></li></ul>
+<div id="contact" class="hello"><img src="/media/snowboard.webp" width="540" height="720" loading="lazy" alt="Daniel on a snowy summit in helmet and goggles, holding a snowboard across the shoulders."><div><p>That’s me, on a real one.</p>
+<a class="mail" href="mailto:gordondan2@gmail.com">Email me</a><p class="links"><span>gordondan2@gmail.com</span> <a href="https://www.linkedin.com/in/daniel-gordon2/">LinkedIn</a> <a href="https://github.com/DanielGord0n">GitHub</a> <a href="/Daniel_Gordon_Resume.pdf">Resume</a></p></div></div></section>
 </main>
+<dialog id="film" aria-label="TellTours launch film"><form method="dialog"><button>Close</button></form><video controls playsinline preload="none" ><source src="https://telltours.com/assets/film/telltours-film-r41-720.mp4" type="video/mp4" media="(max-width: 900px)"><source src="https://telltours.com/assets/film/telltours-film-r41-1080.mp4" type="video/mp4"></video></dialog>
 </body>
 </html>

@@ -6,39 +6,26 @@
 <title>The first base sequences BS(45,44), BS(46,45) and BS(47,46)</title>
 <meta name="description" content="The first known base sequences BS(45,44), BS(46,45) and BS(47,46), found in October 2026 by Daniel Gordon and Ilias Kotsireas: the sequences, how the search worked, and how to verify them.">
 <link rel="canonical" href="https://danielgordon.vercel.app/base-sequences">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#edf1f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The first base sequences BS(45,44), BS(46,45) and BS(47,46)">
 <meta property="og:description" content="The sequences, how the search worked, and how to verify them.">
 <meta property="og:url" content="https://danielgordon.vercel.app/base-sequences">
-<meta property="og:image" content="https://danielgordon.vercel.app/media/og-2026-12.png">
+<meta property="og:image" content="https://danielgordon.vercel.app/media/og-2026-12-run.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/radio-canada-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=3">
+<link rel="stylesheet" href="/css/site.css?v=4">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"The first base sequences BS(45,44), BS(46,45) and BS(47,46)","url":"https://danielgordon.vercel.app/base-sequences","datePublished":"2026-12-29","inLanguage":"en-CA","image":"https://danielgordon.vercel.app/media/og-2026-12.png","author":{"@type":"Person","@id":"https://danielgordon.vercel.app/#daniel","name":"Daniel Gordon","url":"https://danielgordon.vercel.app/"},"about":["Base sequences","Combinatorics","High-performance computing"],"citation":["https://arxiv.org/abs/2506.20296","https://arxiv.org/abs/1003.1454"],"isBasedOn":"https://github.com/DanielGord0n/base-sequence-search"}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"The first base sequences BS(45,44), BS(46,45) and BS(47,46)","url":"https://danielgordon.vercel.app/base-sequences","datePublished":"2026-12-29","inLanguage":"en-CA","image":"https://danielgordon.vercel.app/media/og-2026-12-run.png","author":{"@type":"Person","@id":"https://danielgordon.vercel.app/#daniel","name":"Daniel Gordon","url":"https://danielgordon.vercel.app/"},"about":["Base sequences","Combinatorics","High-performance computing"],"citation":["https://arxiv.org/abs/2506.20296","https://arxiv.org/abs/1003.1454"],"isBasedOn":"https://github.com/DanielGord0n/base-sequence-search"}
 </script>
 </head>
-<body>
+<body class="page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top wrap">
-  <a class="name" href="/">Daniel Gordon</a>
-  <nav aria-label="Main">
-    <a href="/#work">Work</a>
-    <a href="/#experience">Experience</a>
-    <a href="/Daniel_Gordon_Resume.pdf">Resume</a>
-    <a href="/#contact">Contact</a>
-  </nav>
-</header>
-<main id="main" class="paper wrap">
+<header class="bar"><a href="/">Daniel Gordon</a><nav><a href="/#work">Work</a><a href="/Daniel_Gordon_Resume.pdf">Resume</a><a href="mailto:gordondan2@gmail.com">Email</a></nav></header>
+<main id="main" class="paper">
   <h1>The first base sequences BS(45,44), BS(46,45) and BS(47,46)</h1>
   <p class="lead">In October 2026, a search I wrote and ran on Canada’s national supercomputers found the first known examples of three base sequences. The paper, written with Ilias Kotsireas, has been submitted to a journal and hasn’t been peer reviewed yet. You can check the result yourself in under a second.</p>
-  <p><a href="/">Slide the rows of BS(47,46) in 3D</a></p>
+  <p><a href="/#record">Slide the rows of BS(47,46) in 3D</a></p>
 
   <h2>What a base sequence is</h2>
   <p>BS(n+1,n) is four rows of +1 and −1, called A, B, C and D. A and B have n+1 entries; C and D have n. Take any shift from 1 to n. Multiply each entry by the one that many places further along its row, and add up the products across all four rows. For a base sequence, the total is zero at every shift.</p>
@@ -111,7 +98,7 @@ print(all(total(s) == 0 for s in range(1, len(rows[0]))))</pre>
   <h2>Code and citation</h2>
   <p>The solver, job lists and solution files are in <a href="https://github.com/DanielGord0n/base-sequence-search">base-sequence-search on GitHub</a>, under the MIT licence. To cite the result:</p>
   <p>D. Gordon and I. Kotsireas, “New base sequences BS(45,44), BS(46,45) and BS(47,46): an update to the base sequence conjecture”, manuscript, 2026.</p>
-  <p style="margin-bottom:clamp(64px,8vw,120px)">The searches ran on clusters of the Digital Research Alliance of Canada, with support from the BC DRI Group, Calcul Québec and Compute Ontario.</p>
+  <p>The searches ran on clusters of the Digital Research Alliance of Canada, with support from the BC DRI Group, Calcul Québec and Compute Ontario.</p>
 </main>
 </body>
 </html>

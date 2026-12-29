@@ -4,7 +4,11 @@
   "type": "module",
   "scripts": {
     "start": "npx serve site",
-    "test": "node --test",
-    "images": "node tools/images.mjs"
+    "build": "esbuild src/run.js --bundle --minify --format=esm --outfile=site/js/run.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
   }
 }

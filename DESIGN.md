@@ -2,39 +2,44 @@
 
 ## Idea
 
-Open with the one thing nobody else's site can have: a base sequence Daniel's program found first, which the visitor
-can test. Everything after it is quiet: real product footage, plain sentences, generous space.
+You ride a snowboard down a mountain through Daniel's work. Daniel snowboards; the rider wears what Daniel wears in the
+photo at the bottom of the page. Scrolling is riding. At each stop, the object on the slope is a working demo of what
+that job or product does, so the page shows the work instead of describing it.
 
-## The figure
+The first thing people read is the name and "AI engineer". No single project gets to dominate. The math record is one
+stop, and its detail lives on `/base-sequences`.
 
-`js/scene.js` draws one block per sign in plain WebGL 2: large cube for plus, small for minus, each row with its
-sliding copy in front. It is the data, not an illustration of it, which is why it beats a generated model. Keep it that
-way. `js/flat.js` is the same figure in SVG for browsers without WebGL. Nothing is drawn while nothing moves.
+## The scene
 
-## Rules
+`src/run.js` builds everything in code with three.js: no downloaded models or textures. `src/demos.js` holds what the
+visitor can change (`state`) and the stops. The name is real text standing *behind* the transparent canvas, which is why
+the peaks and the rider pass in front of it. Nothing is drawn while nothing moves.
 
-- **Colour is information.** Blue means two signs match, orange means they differ. Neither is used for links, buttons
-  or decoration. The rest is a cool grey ground and a blue-black ink, in light and dark (follows the system).
-- **Type.** Radio Canada Big for headings and numbers, Radio Canada for text. Monospace only for sequences and code on the write-up. No small capital labels,
-  no single highlighted word in a heading.
-- **No cards, badges, tag lists, skill grids, section numbers, icons or fade-ins on scroll.** Space separates things.
-- **Motion answers the visitor.** The one exception is the figure rising and sliding nine places on arrival. Off under reduced motion.
-- **Real material only.** Unedited app recording, the Recivity launch film, Daniel's own photo.
+| Stop | What the visitor does |
+| --- | --- |
+| Guidepoint | Moves two sliders; an expected-cost rule turns the signpost. Invented for this page: the real tools are internal, so never make it look like them |
+| TellTours | Hears a real sample story from telltours.com, or watches the launch film |
+| Recivity | Checks in, or lets 21 days run out and the safe opens |
+| DGDevs | Rides under the arch; button to dgdevs.com |
+| Talking avatars | Types a line and the snowman lip-syncs it |
+| A math record | Slides the real BS(47,46); totals are worked out in the browser |
 
-- **No two neighbouring sections share a layout.** No fake phone frame round the app recording, no rounded corners on
-  photos and film.
-- **Headings name the thing.** "TellTours", "How the search works", "Contact". No slogans.
+## Look
+
+- Midday alpine colour: cobalt sky, white snow, race red, race blue, safety orange. Never beige, never near-black.
+- Big Shoulders Display, heavy capitals, for names and headings. Familjen Grotesk for everything else.
+- Text sits straight on the snow. Buttons are piste arrows. No cards, badges, tag lists, icons, rounded boxes or
+  scroll fade-ins.
+- Without WebGL the same page works as plain text with the same controls. Under reduced motion the ride jumps between
+  positions and loops stop.
 
 ## Copy
 
-First person, plain, sentence case, no em dashes. Say what a thing does before how it is built. No claim without a source:
+First person, plain, short, no em dashes. Say only what is true and checked:
 
-- **Base sequences:** `base-sequence-search` (README, docs/PROVENANCE.md, docs/ALGORITHM.md). They are the *first known* at
-  their lengths, not the largest known: base sequences exist at some much greater lengths. Say submitted, not published,
-  until the paper is accepted.
+- **Base sequences:** `base-sequence-search`. The first *known* at their lengths, never the largest known. Say
+  submitted, not published, until the paper is accepted.
 - **TellTours and Recivity:** the checked lists in the `dgdevs-web` and `telltours-web` design notes. No CarPlay or
   Android Auto claim.
-- **Jobs:** the resume. Leave out employers' internal costs and security details.
-
-Phrases to take out when they creep in: "The hard part is…", a colon that sets up a reveal, "not X but Y", lists of
-three for rhythm, "from X to Y", short sentences for drama, and a closing line that sums up what was just said.
+- **Jobs:** LinkedIn. Daniel graduates in April 2027.
+- Avoid: "the hard part is", a colon that sets up a reveal, "not X but Y", lists of three for rhythm, slogans as headings.
