@@ -22,9 +22,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/radio-canada-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=2">
-<script type="module" src="/js/figure.js?v=2"></script>
-<script type="module" src="/js/clip.js?v=2"></script>
+<link rel="stylesheet" href="/css/site.css?v=3">
+<script type="module" src="/js/figure.js?v=3"></script>
+<script type="module" src="/js/clip.js?v=3"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"ProfilePage","@id":"https://danielgordon.vercel.app/#page","url":"https://danielgordon.vercel.app/","name":"Daniel Gordon, AI engineer","mainEntity":{"@id":"https://danielgordon.vercel.app/#daniel"}},
@@ -88,24 +88,24 @@
   </section>
 
   <section class="method wrap" aria-labelledby="method">
-    <h2 id="method">There are far too many patterns to try them all</h2>
+    <h2 id="method">How the search works</h2>
     <div class="prose">
-      <p>So the program chooses. It’s written in C++ and ran on four of Canada’s national supercomputers: Fir, Rorqual, Nibi and Trillium. It builds two of the four rows first, ranks those pairs by how much is left to cancel, and tries to complete only the most promising ones. Each attempt has a fixed budget, so a dead end can’t hold up the rest.</p>
-      <p>An AI agent ran the daily routine: read the finished jobs, check any hit with a separate program, send out the next batch, and write a log for a person to review.</p>
+      <p>There are far too many patterns to try them all, so the program picks which ones are worth finishing. It’s written in C++ and ran on four of Canada’s national supercomputers: Fir, Rorqual, Nibi and Trillium. It builds two of the four rows first and ranks those pairs by how much is left to cancel. Then it tries to complete the best ones, and gives up on any that take too long.</p>
+      <p>An AI agent ran it day to day. It read the finished jobs, checked any hit with a separate program and sent out the next batch, and it kept a log for me to review.</p>
       <p>The method builds on work by Wang and Zhu and by Đoković and Kotsireas. The paper, written with Ilias Kotsireas, has been submitted to a journal and hasn’t been peer reviewed yet.</p>
-      <p><a href="/base-sequences">Read how the search worked, and check the sequences yourself</a></p>
+      <p><a href="/base-sequences">Full write-up, with the sequences and a program to check them</a></p>
     </div>
   </section>
 
   <section class="studio wrap" id="work" aria-labelledby="studio">
-    <h2 id="studio">With my father, I run a software studio called <a href="https://dgdevs.com">DGDevs</a>. There’s no split between us: we both design, and we both write the code.</h2>
+    <h2 id="studio">My father and I run a software studio, <a href="https://dgdevs.com">DGDevs</a>. These are the two products we’ve built.</h2>
   </section>
 
   <section class="telltours wrap" aria-labelledby="telltours">
     <div class="copy">
-      <h2 id="telltours">TellTours tells you the story of the street you’re on</h2>
-      <p class="lead">An AI tour guide for iPhone and Android. As you reach a place, on foot, by bike or in the car, it tells you about it out loud.</p>
-      <p>The hard part is being right. Every sentence is checked against sources such as Wikipedia and OpenStreetMap before it’s spoken, and anything they don’t back up is cut. By default the story is written on the phone itself, with Apple Intelligence or Gemini Nano where the phone has it.</p>
+      <h2 id="telltours">TellTours</h2>
+      <p class="lead">An AI tour guide for iPhone and Android. When you get near a place, it tells you about it out loud, whether you’re walking, cycling or driving.</p>
+      <p>Every sentence is checked against sources such as Wikipedia and OpenStreetMap before it’s spoken. If they don’t back it up, you don’t hear it. By default the story is written on the phone itself, with Apple Intelligence or Gemini Nano where the phone has it.</p>
       <p>It’s a React Native app with a Node.js backend on Google Cloud, and it’s in beta in nine languages.</p>
       <p class="links"><a href="https://telltours.com">Join the beta</a> <a href="https://telltours.com/#film">Watch the launch film</a></p>
     </div>
@@ -117,9 +117,11 @@
 
   <section class="recivity wrap" aria-labelledby="recivity">
     <video class="still" controls preload="none" playsinline width="1920" height="1080" poster="/media/recivity-film.webp" src="https://recivity.com/recivity-launch-web.mp4" aria-label="The Recivity launch film, 1 minute 12 seconds, with sound"></video>
-    <h2 id="recivity">Recivity keeps what your family would need</h2>
+    <div>
+      <h2 id="recivity">Recivity</h2>
+      <p class="lead">An encrypted vault for the accounts and documents your family would need. They can open it only if you stop checking in.</p>
+    </div>
     <div class="copy">
-      <p class="lead">An encrypted vault for accounts, documents and instructions, which your family can open only if you stop checking in.</p>
       <p>Documents are sealed in the browser with AES-256-GCM, so the server only ever holds ciphertext. Miss a check-in and it reminds you. Keep missing them and, 21 days later by default, it opens to the people you named.</p>
       <p>It’s live, and the first six months are free.</p>
       <p><a href="https://recivity.com">Create a vault</a></p>
@@ -132,11 +134,12 @@
       <li>
         <p class="when">September 2026 to now</p>
         <div><h3>Guidepoint</h3><p class="role">AI intern</p></div>
+        <p class="what">I build AI products for the company’s internal teams, mostly around decision models. When a new AI release is worth using, I bring it into those products.</p>
       </li>
       <li>
         <p class="when">September 2025 to now</p>
         <div><h3>DGDevs</h3><p class="role">Co-founder</p></div>
-        <p class="what">TellTours and Recivity, from first sketch to running service.</p>
+        <p class="what">TellTours and Recivity, both described above.</p>
       </li>
       <li>
         <p class="when">September 2025 to now</p>
@@ -166,7 +169,7 @@
   </section>
 
   <section class="smaller wrap" aria-labelledby="smaller">
-    <h2 id="smaller">Smaller things I’ve made</h2>
+    <h2 id="smaller">Other projects</h2>
     <ul>
       <li><a href="https://elenas-art.vercel.app">Elena’s Art</a> is a gallery in English and Russian for my mother, who paints in Toronto.</li>
       <li><a href="https://github.com/DanielGord0n/phoenix-bot-desktop">Phoenix Bot</a> is a desktop app that reads busy WhatsApp groups and tells you what you missed.</li>
@@ -178,11 +181,10 @@
   <section class="about wrap" id="contact" aria-labelledby="about">
     <img src="/media/snowboard.webp" width="540" height="720" loading="lazy" alt="Daniel on a snowy summit in helmet and goggles, holding a snowboard across the shoulders.">
     <div class="copy">
-      <h2 id="about">Tell me what you’re working on</h2>
-      <p class="lead">I like working next to the people who have the problem, building the thing, and answering for it once it’s running.</p>
-      <p>Away from work it’s snowboarding, martial arts (seven so far), a daily game of chess, and cars.</p>
-      <p class="reach"><a href="https://www.linkedin.com/in/daniel-gordon2/">Message me on LinkedIn</a></p>
-      <p class="links"><a href="https://github.com/DanielGord0n">GitHub</a> <a href="/Daniel_Gordon_Resume.pdf">Resume (PDF)</a></p>
+      <h2 id="about">Contact</h2>
+      <p class="reach"><a href="mailto:gordondan2@gmail.com">gordondan2@gmail.com</a></p>
+      <p class="links"><a href="https://www.linkedin.com/in/daniel-gordon2/">LinkedIn</a> <a href="https://github.com/DanielGord0n">GitHub</a> <a href="/Daniel_Gordon_Resume.pdf">Resume (PDF)</a></p>
+      <p class="off">Outside work I snowboard, play chess every day and like cars. I’ve trained in seven martial arts so far.</p>
     </div>
   </section>
 </main>

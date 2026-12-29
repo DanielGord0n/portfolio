@@ -116,11 +116,14 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; background: v
 .found { margin-top: 12px; color: var(--quiet); }
 
 /* How the search works */
-.method { display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--gap); }
-.method .prose { max-width: 36em; }
+.method h2 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.method .prose { columns: 2; column-gap: var(--gap); margin-top: 24px; }
+.method .prose p { max-width: 34em; break-inside: avoid; }
 
 /* Studio */
 .studio h2 { max-width: 25em; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.2; font-weight: 500; text-wrap: pretty; }
+main > .opening + section { margin-top: clamp(56px, 7vw, 96px); }
+main > .telltours + section { margin-top: clamp(72px, 9vw, 128px); }
 main > .studio + section { margin-top: clamp(64px, 8vw, 112px); }
 
 /* TellTours */
@@ -128,14 +131,15 @@ main > .studio + section { margin-top: clamp(64px, 8vw, 112px); }
 .telltours .copy { max-width: 37em; }
 .telltours h2 { font-size: clamp(2rem, 4.4vw, 3.75rem); margin-bottom: 28px; }
 .phone { justify-self: center; width: min(320px, 76vw); }
-.phone video { width: 100%; aspect-ratio: 600 / 1304; border-radius: 44px; box-shadow: 0 0 0 9px #0b0d10, 0 0 0 10px #3b424b; background: #0b0d10; }
-.phone figcaption { margin-top: 26px; font-size: 0.9375rem; line-height: 1.5; color: var(--quiet); }
+.phone video { width: 100%; aspect-ratio: 600 / 1304; border-radius: 44px; box-shadow: 0 0 0 1px var(--alone); }
+.phone figcaption { margin-top: 18px; font-size: 0.9375rem; line-height: 1.5; color: var(--quiet); }
 .phone button { color: var(--ink); }
 
-/* Recivity */
-.recivity { display: grid; grid-template-columns: 1fr 1fr; gap: 36px var(--gap); }
-.still { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #111611; }
-.recivity .copy { max-width: 36em; }
+/* Recivity: the film at full width, the text under it */
+.recivity { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px var(--gap); align-items: end; }
+.recivity h2 { font-size: clamp(2rem, 4.4vw, 3.75rem); margin-bottom: 20px; }
+.recivity .lead { max-width: 27em; }
+.still { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111611; }
 
 /* Experience */
 .experience h2, .smaller h2 { margin-bottom: clamp(32px, 4vw, 56px); }
@@ -150,10 +154,11 @@ main > .studio + section { margin-top: clamp(64px, 8vw, 112px); }
 
 /* About and contact */
 .about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px var(--gap); align-items: end; margin-bottom: clamp(64px, 8vw, 120px); }
-.about img { width: 100%; border-radius: 14px; }
-.about h2 { margin-bottom: 24px; }
+.about img { width: 100%; }
 .about .copy { max-width: 40em; }
-.about .reach { margin-top: 1.4em; font: 600 clamp(1.35rem, 3vw, 2.2rem)/1.3 var(--big); letter-spacing: -0.015em; }
+.about h2 { font-size: 1.25rem; letter-spacing: -0.01em; margin-bottom: 8px; }
+.about .reach { font: 600 clamp(1.5rem, 4.2vw, 3.4rem)/1.2 var(--big); letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.about .off { margin-top: 2.4em; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 
 /* Base sequences page */
@@ -173,6 +178,7 @@ pre { overflow-x: auto; margin: 24px 0 0; font: 400 0.9375rem/1.55 ui-monospace,
 
 @media (max-width: 820px) {
   .explain, .method, .telltours, .recivity, .smaller ul, .about { grid-template-columns: minmax(0, 1fr); }
+  .method .prose { columns: 1; }
   .controls { grid-template-columns: 1fr; }
   .verify { text-align: left; }
   .jobs li { grid-template-columns: 1fr; }
@@ -181,6 +187,8 @@ pre { overflow-x: auto; margin: 24px 0 0; font: 400 0.9375rem/1.55 ui-monospace,
 @media (max-width: 520px) {
   .row { grid-template-columns: 1.2em 1fr 2em; }
   .top { padding-block: 12px; }
+  .picker { gap: 6px 18px; }
+  .picker legend { float: none; width: 100%; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

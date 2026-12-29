@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/radio-canada-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=2">
+<link rel="stylesheet" href="/css/site.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":"The first base sequences BS(45,44), BS(46,45) and BS(47,46)","url":"https://danielgordon.vercel.app/base-sequences","datePublished":"2026-12-29","inLanguage":"en-CA","image":"https://danielgordon.vercel.app/media/og-2026-12.png","author":{"@type":"Person","@id":"https://danielgordon.vercel.app/#daniel","name":"Daniel Gordon","url":"https://danielgordon.vercel.app/"},"about":["Base sequences","Combinatorics","High-performance computing"],"citation":["https://arxiv.org/abs/2506.20296","https://arxiv.org/abs/1003.1454"],"isBasedOn":"https://github.com/DanielGord0n/base-sequence-search"}
 </script>
@@ -69,7 +69,7 @@
   </div>
 
   <h2>How the search works</h2>
-  <p>The mathematics comes from Wang and Zhu and from Đoković and Kotsireas. What this search adds is a choice about which candidates to visit, in what order, and when to give up on one.</p>
+  <p>The mathematics comes from Wang and Zhu and from Đoković and Kotsireas. This search adds a way to pick which candidates to visit first and when to give up on one.</p>
   <ul>
     <li>It builds the shorter pair, C and D, first, and keeps only pairs that pass the known necessary conditions.</li>
     <li>It scores each pair by how much correlation A and B would still have to cancel. Flat pairs, with little left over, were several tens of times richer in solutions than average, so they go first.</li>

@@ -21,6 +21,10 @@ way. `js/flat.js` is the same figure in SVG for browsers without WebGL. Nothing 
 - **Motion answers the visitor.** The one exception is the figure rising and sliding nine places on arrival. Off under reduced motion.
 - **Real material only.** Unedited app recording, the Recivity launch film, Daniel's own photo.
 
+- **No two neighbouring sections share a layout.** No fake phone frame round the app recording, no rounded corners on
+  photos and film.
+- **Headings name the thing.** "TellTours", "How the search works", "Contact". No slogans.
+
 ## Copy
 
 First person, plain, sentence case, no em dashes. Say what a thing does before how it is built. No claim without a source:
@@ -31,3 +35,6 @@ First person, plain, sentence case, no em dashes. Say what a thing does before h
 - **TellTours and Recivity:** the checked lists in the `dgdevs-web` and `telltours-web` design notes. No CarPlay or
   Android Auto claim.
 - **Jobs:** the resume. Leave out employers' internal costs and security details.
+
+Phrases to take out when they creep in: "The hard part is…", a colon that sets up a reveal, "not X but Y", lists of
+three for rhythm, "from X to Y", short sentences for drama, and a closing line that sums up what was just said.
