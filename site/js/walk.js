@@ -10,7 +10,7 @@ document.body.classList.add('moves');
 const STOPS = [
   { eye: [-330, -1330, 40], at: [40, 0, 190], fov: .7, x: .06, y: .11 },
   { eye: [84, -106, 580], at: [0, 0, 462], fov: .8, x: .12, y: .16 },
-  { eye: [-20, -11, 330.5], at: [-4, -2, 0], fov: 1, x: 0, y: .2, own: true },
+  { eye: [-20, -11, 330.5], at: [14, 8, 0], fov: 1.05, x: 0, y: .2, own: true },
   { eye: [27, -22, 362], at: [60, 120, 318], fov: .95, x: 0, y: .22, own: true },
 ];
 const polar = ({ eye: [x, y, z] }) => [Math.atan2(y, x), Math.hypot(x, y), z];
@@ -66,7 +66,7 @@ const startCity = async () => {
   q = STOPS[at]; paint(); cv.classList.add('on'); document.body.classList.add('up'); new ResizeObserver(() => { c?.size(scale); wake(); }).observe(cv);
   new IntersectionObserver(([e]) => { seenNow = e.isIntersecting; wake(); }).observe(view); wake();
 };
-if (new URLSearchParams(location.search).has('test')) window.toTest = { go, size: (k) => c.size(k), set: (n) => { wantNight = night = n; light(); }, freeze: () => { cancelAnimationFrame(raf); raf = 1; clock = 12; paint(); } };
+if (new URLSearchParams(location.search).has('test')) window.toTest = { go, view: (v) => { q = { ...q, ...v }; }, size: (k) => c.size(k), set: (n) => { wantNight = night = n; light(); }, freeze: () => { cancelAnimationFrame(raf); raf = 1; clock = 12; paint(); } };
 
 /* The film */
 const cinema = $('.cinema'); $('.filmgo').addEventListener('click', () => { const v = Object.assign(document.createElement('video'), { controls: true, playsInline: true, autoplay: true, poster: '/media/telltours-film-2.webp' }); v.src = `https://telltours.com/assets/film/telltours-film-r41-${innerWidth > 800 ? 1080 : 720}.mp4`; cinema.prepend(v); cinema.showModal(); });
