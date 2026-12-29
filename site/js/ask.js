@@ -7,7 +7,7 @@ const stage = $('.talk'), box = $('.talk .pic'), asked = $('.asked'), reply = $(
 /* The face. It turns towards the pointer, and its mouth follows the sound. */
 let w = null;
 (async () => {
-  if (still) return; document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); await new Promise((r) => setTimeout(r, 120)); // the still picture first
+  if (still) return; document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 150)))); // the still picture first
   const cv = el('canvas'); cv.setAttribute('aria-hidden', 'true'); box.append(cv); const off = () => { cv.remove(); w = null; };
   try { const { wall } = await import('./wall.js?v=14'), api = await wall(cv, { src: '/media/wall/shapes-2.png', solo: true, wide: 1440 / 640, shape: 'avatars', onslow: off }); await api.drawn(); if (!cv.isConnected) return; w = api; cv.classList.add('on'); } catch { return off(); }
   if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect(); w?.point((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }, { passive: true }); stage.addEventListener('pointerleave', () => w?.leave());

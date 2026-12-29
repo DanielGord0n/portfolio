@@ -7,7 +7,7 @@ const onchange = ({ waiting, running, full }) => {
   if (waiting >= FULL - 3 && !auto.checked && running === 1) say('The line is full and no extra servers start. This is what was broken.'); else if (running > 1 && waiting > 8) say(auto.checked ? 'Extra servers start by themselves, and the line gets shorter.' : `${running} servers are working through the line.`); else if (busy && running > 1) say('The line is clear, so the extra servers switch off again.'); else if (busy && waiting > 60) { if (!/full/.test(told)) say('More searches come in than one server can take.'); } else if (waiting < 50) { if (!busy || running === 1) say('Each ball is a search, and one server is keeping up.'); busy = false; }
 };
 (async () => {
-  document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); await new Promise((r) => setTimeout(r, 120)); // the still picture first
+  document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 150)))); // the still picture first
   const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); box.append(cv); const off = () => { cv.remove(); y = null; stage.classList.add('stuck'); };
   try { const { yard } = await import('./yard.js?v=14'); y = await yard(cv, { still, onslow: off, onchange }); await y.drawn(); } catch { return off(); } cv.classList.add('on');
   new IntersectionObserver(([e]) => y?.run(e.isIntersecting)).observe(stage); const spot = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
