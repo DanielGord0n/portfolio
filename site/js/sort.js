@@ -1,35 +1,45 @@
-// Guidepoint: a decision model scores each email, and the slider decides which ones it may sort alone.
-const $ = (q) => document.querySelector(q), el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c }), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TEAMS = ['Help', 'Billing', 'Bugs', 'A person'], MAIL = [ // text, [Help, Billing, Bugs], the right team
-  ['I still can’t log in', [97, 1, 2], 0], ['Resend my March invoice', [6, 93, 1], 1], ['Charged twice, locked out', [78, 21, 1], 1], ['Export button does nothing', [11, 1, 88], 2], ['Can I switch to monthly?', [28, 71, 1], 1], ['Question about security', [57, 24, 19], 0],
-  ['The app keeps closing', [5, 1, 94], 2], ['My card was declined', [16, 83, 1], 1], ['How do I add a teammate?', [96, 3, 1], 0], ['Chart is blank on my phone', [18, 1, 81], 2], ['Refund for last month', [4, 95, 1], 1], ['It’s slow since Tuesday', [46, 1, 53], 2]];
-const field = $('.field'), sure = $('#sure2'), out = $('output[for=sure2]'), tally = $('.tally'), scores = $('.scores'), fs = $('.fs');
-const trays = TEAMS.map((t) => { const li = el('li', t); $('.trays').append(li); return li; }), cards = MAIL.map(([text]) => { const li = el('li'); li.innerHTML = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224 48H32a8 8 0 0 0-8 8v136a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a8 8 0 0 0-8-8m-96 85.15L52.57 64h150.86ZM40 192V74.19l82.59 75.71a8 8 0 0 0 10.82 0L216 74.19V192Z"/></svg>'; li.append(el('span', text)); $('.cards').append(li); return li; });
-const bars = TEAMS.slice(0, 3).map((t) => { const i = el('i'), e = el('em'); scores.append(el('span', t), i, e); return [i, e]; });
-const best = (k) => { const p = MAIL[k][1]; return p.indexOf(Math.max(...p)); }, to = (k) => (MAIL[k][1][best(k)] >= +sure.value ? best(k) : 3);
-let done = 0, open = -1; // emails sorted so far, and the one being read
-const place = () => {
-  const { width: W, height: H } = field.getBoundingClientRect(), small = W < 700, gap = small ? 14 : 24, cw = small ? W : (W - gap * 3) / 4, ch = small ? 42 : Math.max(38, Math.min(58, H * .105)), big = small ? 1 : 1.32, top = small ? 190 : Math.max(118, H * .3), n = [0, 0, 0, 0], above = [0, 0, 0, 0], full = [0, 0, 0, 0];
-  for (let k = 0; k < done; k++) full[to(k)]++;
-  if (small) for (let k = 0; k < done; k++) above[to(k)]++;
-  const label = small ? 38 : Math.max(46, H * .1), step = small ? 46 : ch + 7, room = H - top - label - ch, X = (i) => (small ? 0 : i * (cw + gap)), Y = (i) => (small ? top + above.slice(0, i).reduce((a, b) => a + b, 0) * step + i * (label + 14) : top);
-  trays.forEach((t, i) => { t.style.cssText = `left:${X(i)}px;top:${Y(i)}px;width:${cw}px`; });
-  const mid = small ? 0 : cw + gap; scores.style.cssText = small ? `left:0;right:0;top:${ch + 22}px` : `left:${mid + cw * big + 48}px;right:0;top:0;height:${top - 34}px;align-content:start`;
-  cards.forEach((c, k) => {
-    let x, y, s = 1, z; if (k < done) { const t = to(k); x = X(t); y = Y(t) + label + n[t]++ * (small ? step : Math.min(step, room / Math.max(1, full[t] - 1))); z = 10 + n[t]; c.classList.toggle('bad', t < 3 && t !== MAIL[k][2]); }
-    else { c.classList.remove('bad'); if (k === open) { x = mid; y = 0; s = big; z = 40; } else { const q = k - done - (open >= 0 ? 1 : 0); x = small ? W + 40 : q * 6; y = q * 6; z = 30 - k; } }
-    c.style.width = `${cw}px`; c.style.height = `${ch}px`; c.style.zIndex = z; c.style.transform = `translate(${x}px,${y}px) scale(${s})`;
-  });
+// Guidepoint: a small language model in this browser picks a team for a message. Strands of light run from each word to where it points.
+import { TEAMS, odds } from './decide.js?v=13';
+import { strands } from './strands.js?v=13';
+const $ = (q) => document.querySelector(q), el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c }), still = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// Real answers from the same model, worked out ahead of time by tools/model/examples.mjs: [message, for each word so far: [how close to each team, the same without each word]]
+const MAIL = [["I paid, but now I can’t log in",[[[0.158,0.145,0.264,0.103],[]],[[0.235,0.464,0.379,0.246],[[0.216,0.399,0.354,0.269],[0.158,0.145,0.264,0.103]]],[[0.256,0.462,0.392,0.237],[[0.217,0.368,0.369,0.238],[0.157,0.155,0.277,0.107],[0.235,0.464,0.379,0.246]]],[[0.302,0.508,0.404,0.256],[[0.251,0.379,0.364,0.275],[0.201,0.169,0.3,0.142],[0.256,0.494,0.373,0.249],[0.256,0.462,0.392,0.237]]],[[0.288,0.502,0.413,0.251],[[0.248,0.387,0.371,0.287],[0.162,0.125,0.265,0.119],[0.23,0.454,0.356,0.225],[0.246,0.451,0.396,0.244],[0.302,0.508,0.404,0.256]]],[[0.377,0.573,0.377,0.201],[[0.3,0.423,0.353,0.232],[0.257,0.162,0.268,0.096],[0.327,0.538,0.362,0.191],[0.347,0.568,0.416,0.243],[0.413,0.55,0.349,0.201],[0.288,0.502,0.413,0.251]]],[[0.468,0.552,0.271,0.115],[[0.444,0.496,0.259,0.173],[0.511,0.251,0.186,0.041],[0.46,0.554,0.273,0.119],[0.475,0.574,0.299,0.144],[0.473,0.552,0.267,0.113],[0.439,0.584,0.348,0.177],[0.377,0.573,0.377,0.201]]],[[0.529,0.54,0.299,0.18],[[0.5,0.482,0.293,0.243],[0.574,0.235,0.217,0.105],[0.519,0.543,0.294,0.186],[0.537,0.56,0.325,0.212],[0.525,0.541,0.29,0.179],[0.487,0.563,0.378,0.243],[0.419,0.588,0.371,0.295],[0.468,0.552,0.271,0.115]]]]],["You charged me twice this month",[[[0.161,0.19,0.277,0.123],[]],[[0.38,0.592,0.405,0.204],[[0.317,0.564,0.355,0.17],[0.161,0.19,0.277,0.123]]],[[0.269,0.484,0.376,0.176],[[0.338,0.549,0.375,0.181],[0.116,0.085,0.241,0.09],[0.38,0.592,0.405,0.204]]],[[0.284,0.497,0.31,0.173],[[0.312,0.555,0.257,0.173],[0.164,0.133,0.21,0.129],[0.329,0.539,0.289,0.163],[0.269,0.484,0.376,0.176]]],[[0.29,0.5,0.308,0.156],[[0.374,0.569,0.291,0.167],[0.163,0.156,0.193,0.095],[0.352,0.553,0.308,0.159],[0.264,0.467,0.376,0.161],[0.284,0.497,0.31,0.173]]],[[0.283,0.539,0.334,0.179],[[0.307,0.604,0.312,0.163],[0.158,0.152,0.243,0.162],[0.307,0.552,0.324,0.168],[0.297,0.555,0.418,0.2],[0.281,0.543,0.35,0.192],[0.29,0.5,0.308,0.156]]]]],["Can we try it with 50 people?",[[[0.258,0.204,0.35,0.139],[]],[[0.253,0.189,0.454,0.133],[[0.155,0.136,0.373,0.098],[0.258,0.204,0.35,0.139]]],[[0.371,0.162,0.423,0.161],[[0.268,0.134,0.377,0.13],[0.398,0.214,0.339,0.192],[0.253,0.189,0.454,0.133]]],[[0.349,0.141,0.464,0.087],[[0.228,0.102,0.365,0.081],[0.351,0.169,0.372,0.089],[0.311,0.218,0.457,0.125],[0.371,0.162,0.423,0.161]]],[[0.368,0.153,0.508,0.089],[[0.281,0.136,0.389,0.098],[0.387,0.171,0.367,0.058],[0.295,0.224,0.461,0.109],[0.375,0.179,0.477,0.185],[0.349,0.141,0.464,0.087]]],[[0.177,0.085,0.397,0.05],[[0.19,0.096,0.348,0.056],[0.212,0.106,0.328,0.038],[0.192,0.19,0.439,0.071],[0.192,0.128,0.413,0.116],[0.221,0.105,0.444,0.066],[0.368,0.153,0.508,0.089]]],[[0.142,0.009,0.342,0.045],[[0.126,0.008,0.269,0.047],[0.159,0.044,0.326,0.046],[0.151,0.068,0.323,0.035],[0.16,0.02,0.341,0.081],[0.154,0.014,0.373,0.071],[0.132,-0.005,0.38,0.061],[0.177,0.085,0.397,0.05]]]]],["Is my interview still on Friday?",[[[0.271,0.183,0.368,0.172],[]],[[0.211,0.273,0.32,0.176],[[0.207,0.215,0.295,0.132],[0.271,0.183,0.368,0.172]]],[[0.149,0.119,0.289,0.659],[[0.148,0.167,0.322,0.625],[0.085,0.008,0.215,0.575],[0.211,0.273,0.32,0.176]]],[[0.178,0.139,0.227,0.555],[[0.188,0.153,0.253,0.503],[0.125,0.053,0.208,0.457],[0.239,0.254,0.244,0.132],[0.149,0.119,0.289,0.659]]],[[0.187,0.116,0.187,0.533],[[0.266,0.196,0.244,0.504],[0.156,0.05,0.17,0.436],[0.299,0.273,0.228,0.181],[0.172,0.124,0.255,0.627],[0.178,0.139,0.227,0.555]]],[[0.113,0.113,0.193,0.483],[[0.117,0.127,0.183,0.481],[0.088,0.069,0.204,0.447],[0.147,0.203,0.184,0.127],[0.08,0.116,0.216,0.515],[0.111,0.122,0.201,0.461],[0.187,0.116,0.187,0.533]]]]],["Do you have pizza?",[[[0.171,0.19,0.397,0.166],[]],[[0.136,0.191,0.389,0.154],[[0.161,0.19,0.277,0.123],[0.171,0.19,0.397,0.166]]],[[0.258,0.27,0.334,0.175],[[0.248,0.219,0.264,0.193],[0.157,0.165,0.345,0.166],[0.136,0.191,0.389,0.154]]],[[0.06,0.175,0.283,0.144],[[0.099,0.203,0.275,0.176],[0.014,0.145,0.275,0.137],[0.038,0.149,0.271,0.163],[0.258,0.27,0.334,0.175]]]]]];
+const PERSON = TEAMS.length, stage = $('.flow'), cv = $('.flow canvas'), g = cv.getContext('2d'), says = $('.says'), goes = $('.goes'), verdict = $('.verdict'), sure = $('#sure'), out = $('output[for=sure]'), own = $('#own'), note = $('.note'), tries = $('.tries');
+const rows = [...TEAMS, 'A person'].map((t) => { const li = [...goes.children].find((x) => x.firstChild.textContent === t); return { li, b: li.firstChild, i: li.lastChild }; });
+
+/* What the model said: how likely each team is, and how much each word had to do with it */
+let words = [], p = [0, 0, 0, 0, 1], share = [], pick = PERSON;
+const cent = (v) => Math.min(99, Math.round(v * 100)); // never quite certain
+const settle = () => {
+  const top = p.slice(0, PERSON).reduce((m, v, i, a) => (v > a[m] ? i : m), 0), need = sure.value / 100; pick = words.length && p[top] >= need ? top : PERSON; out.textContent = sure.ariaValueText = `${sure.value}%`;
+  rows.forEach(({ li, i, b }, k) => { li.classList.toggle('pick', k === pick && words.length > 0); li.style.setProperty('--p', k === PERSON ? +(pick === PERSON) : p[k]); i.textContent = k < PERSON && words.length ? `${cent(p[k])}%` : ''; });
+  const pct = cent(p[top]); verdict.textContent = !words.length ? 'Write a message to see where it goes.' : pick < PERSON ? `${pct}% sure. It goes to ${TEAMS[pick]}.` : p[PERSON] > p[top] ? 'It doesn’t fit any team, so a person decides.' : `Only ${pct}% sure it’s for ${TEAMS[top]}, so a person decides.`; route();
 };
-const count = () => { const at = +sure.value; out.textContent = sure.ariaValueText = `${at}%`; let auto = 0, bad = 0; MAIL.forEach((m, k) => { const t = to(k); if (t < 3) { auto++; if (t !== m[2]) bad++; } }); tally.textContent = `${auto} of ${MAIL.length} sorted without a person${auto ? (bad ? `, ${bad} to the wrong team` : ', all correctly') : ''}.`; };
-const wait = (ms) => new Promise((r) => setTimeout(r, ms)); let started = false;
-const run = async () => {
-  if (started) return; started = true; if (still) { done = MAIL.length; place(); fs.classList.add('on'); return; } await wait(350);
-  for (let k = 0; k < MAIL.length; k++) {
-    const quick = k > 1; open = k; bars.forEach(([i, e]) => { i.style.setProperty('--w', '0%'); i.className = ''; e.textContent = ''; }); place(); await wait(quick ? 260 : 620); scores.classList.add('on');
-    MAIL[k][1].forEach((p, j) => { bars[j][0].style.setProperty('--w', `${p}%`); bars[j][0].className = j === best(k) ? 'best' : ''; bars[j][1].textContent = `${p}%`; }); await wait(quick ? 420 : 1500); scores.classList.remove('on'); open = -1; done = k + 1; place(); await wait(quick ? 120 : 420);
-  }
-  fs.classList.add('on');
+const answer = (near, without) => {
+  p = odds(near); share = p.map((_, k) => { const w = words.map((_, i) => (k < PERSON && without[i] ? Math.max(0, near[k] - without[i][k]) ** 1.3 : 0) + .004), t = w.reduce((a, b) => a + b, 0); return w.map((v) => v / t); });
+  const pull = words.map((_, i) => share.slice(0, PERSON).reduce((s, w, k) => s + w[i] * p[k], 0)), most = Math.max(...pull, .001); [...says.children].forEach((s, i) => s.style.setProperty('--w', ((pull[i] || 0) / most).toFixed(2))); settle();
 };
-sure.addEventListener('input', () => { count(); place(); }); count(); field.classList.add('ready'); place(); new ResizeObserver(place).observe(field);
-new IntersectionObserver(([e]) => { if (e.isIntersecting) run(); }, { rootMargin: '0px 0px -35% 0px' }).observe(field);
+// the whole message is laid out from the start, so nothing moves as its words appear
+const write = (list, shown = list.length) => { words = list.slice(0, shown); while (says.children.length > list.length) says.lastChild.remove(); list.forEach((w, i) => { (says.children[i] || says.appendChild(el('span'))).textContent = `${w} `; says.children[i].style.visibility = i < shown ? '' : 'hidden'; }); says.style.setProperty('--fit', clamp(26 / Math.max(14, list.join(' ').length), .5, 1.15)); };
+
+/* The strands. Each one starts under a word and ends at a team; when the answer changes, it swings over to the new one. */
+let spots = [], ends = [], small = false; const threads = strands(cv, matchMedia('(max-width:900px)').matches ? 150 : 260);
+const measure = () => { const r = stage.getBoundingClientRect(); small = innerWidth <= 900; spots = [...says.children].slice(0, words.length).map((s) => { const b = s.getBoundingClientRect(); return { x: b.left - r.left, w: b.width, y: b.bottom - r.top - b.height * .1 }; }); ends = rows.map(({ li }) => { const q = li.getBoundingClientRect(); return { x: q.left - r.left - (small ? 10 : 16), y: q.top - r.top + q.height / 2, h: q.height * .92 }; }); };
+const route = () => { measure(); threads.set(words.length ? { spots, ends, p, share, pick, person: PERSON, gutter: small ? ends[0].y : 0 } : null); };
+
+/* The examples arrive a word at a time, so you can watch the model change its mind */
+let turn = 0; const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const tell = async (k) => { const id = ++turn, [text, steps] = MAIL[k], list = text.split(' '); [...tries.children].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); own.value = ''; verdict.setAttribute('aria-live', 'off'); for (let i = still ? list.length - 1 : 0; i < list.length; i++) { if (i === list.length - 1) verdict.setAttribute('aria-live', 'polite'); write(list, i + 1); answer(...steps[i]); if (i < list.length - 1) { await wait(330); if (id !== turn) return; } } };
+MAIL.forEach(([t], i) => { const b = el('button', t); b.type = 'button'; b.addEventListener('click', () => tell(i)); tries.append(b); });
+
+/* Your own message. The model loads the first time you ask for it. */
+let worker = null, ready = false, asked = 0;
+const ask = () => { const list = own.value.trim().split(/\s+/).filter(Boolean).slice(0, 24); turn++; [...tries.children].forEach((b) => b.setAttribute('aria-pressed', false)); write(list); if (!list.length) { p = [0, 0, 0, 0, 1]; share = []; return settle(); } measure(); if (ready) worker.postMessage([++asked, list]); };
+const start = () => {
+  if (worker) return; note.textContent = 'Loading the model'; worker = new Worker('/js/decider.js?v=13', { type: 'module' });
+  worker.onmessage = ({ data: [kind, a, b, c] }) => { if (kind === 'load') note.textContent = `Loading the model, ${Math.round(a * 100)}%`; else if (kind === 'ready') { ready = true; note.textContent = 'It’s running here. Nothing you type leaves your browser.'; if (own.value.trim()) ask(); } else if (kind === 'fail') { note.textContent = 'The model didn’t load. Click here to try again.'; worker.terminate(); worker = null; } else if (a === asked) answer(b, c); };
+  worker.onerror = () => { note.textContent = 'This browser can’t run the model. The examples still work.'; };
+};
+own.addEventListener('focus', start); own.addEventListener('input', () => { start(); ask(); }); $('.own').addEventListener('submit', (e) => { e.preventDefault(); start(); ask(); });
+sure.addEventListener('input', settle); new ResizeObserver(() => { if (words.length) route(); }).observe(stage); document.fonts?.ready.then(() => words.length && route()); goes.addEventListener('transitionend', () => words.length && route());
+new IntersectionObserver(([e]) => threads.run(e.isIntersecting)).observe(stage); tell(0);

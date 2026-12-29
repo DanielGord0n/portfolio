@@ -1,5 +1,5 @@
 // The home page's opening: a wall of metal pins that forms the logo, my face and a shape for each project.
-import { wall, flat } from './wall.js?v=12';
+import { wall, flat } from './wall.js?v=13';
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const box = $('.wallbox'), pause = $('.pause'), links = $$('.list a');
 
@@ -20,5 +20,7 @@ for (const a of links) for (const on of ['pointerenter', 'focus']) a.addEventLis
 $('.list').addEventListener('pointerleave', () => again(1500)); document.addEventListener('visibilitychange', () => again(1200));
 pause.addEventListener('click', () => { held = !held; pause.textContent = held ? 'Play' : 'Pause'; pause.setAttribute('aria-label', held ? 'Play the moving wall' : 'Pause the moving wall'); held ? clearTimeout(timer) : next(); });
 if (matchMedia('(hover: hover)').matches && !still) addEventListener('pointermove', (e) => { if (w && !sunk) { const r = box.getBoundingClientRect(); w.point((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); } }, { passive: true });
+// Press the wall: a ring of light runs out from your finger and the next shape comes up
+$('.hero').addEventListener('click', (e) => { if (!w?.drop || sunk || e.target.closest('a,button,.who p')) return; const r = box.getBoundingClientRect(); w.drop((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (still) return; const n = ROUND[turn++ % ROUND.length]; clearTimeout(timer); setTimeout(() => { w?.show(n); mark(n === 'avatars' ? '' : n); }, 120); if (!held) timer = setTimeout(next, 5200); });
 new IntersectionObserver(([e]) => { sink(!e.isIntersecting); document.body.classList.toggle('down', !e.isIntersecting); }, { rootMargin: '-35% 0px 0px 0px' }).observe($('.hero'));
 document.readyState === 'complete' ? startWall() : addEventListener('load', startWall);

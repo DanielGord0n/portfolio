@@ -4,8 +4,8 @@
 
 Get to the point, then impress. The first screen of every page says what it is, what Daniel built and how it turned out.
 The home page opens with a wall of metal pins that forms the DG logo, Daniel's face and a shape for each project. Each main
-project has its own page and its own scene that couldn't be swapped with another: TellTours is a 3D Rome built from map data,
-Guidepoint is emails being sorted.
+project has its own page and its own scene that couldn't be swapped with another: TellTours is Toronto and the CN Tower built from map data,
+Guidepoint is your own message with light running from its words to a team.
 
 ## Rules
 
@@ -13,7 +13,7 @@ Guidepoint is emails being sorted.
   button or drags. Scrolling only ever scrolls. Home is about three screens, a project page two to three and a half.
 - Any project, the experience page and the resume are one click from the home page. Same menu everywhere, showing where you are.
 - A picture must be nameable without reading the text next to it. No abstract shapes, no decoration for lists.
-- Three colours: graphite, racing green, silver. Dark and light follow the system setting. No other accents.
+- Three colours: graphite, racing green, silver. Dark and light follow the system setting. One accent, amber, with one meaning (below).
 - One family, Saira: condensed for headings, normal width for text.
 - Each page loads only its own scene. The words and a still picture come first; the 3D replaces the still when it's ready.
   Phones get fewer buildings and pixels. When frames come late the scene draws fewer pixels, then falls back to the still.
@@ -34,3 +34,8 @@ First person, plain, short, no em dashes. Say only what is true and checked:
   Android Auto claim.
 - **Jobs:** LinkedIn. Daniel graduates in April 2027.
 - Avoid: "the hard part is", a colon that sets up a reveal, "not X but Y", lists of three for rhythm, slogans as headings.
+
+## Amber
+
+Amber (`--lamp`, `--live` for text) means something is live, or that you can play with it: the story button, sliders, the message box,
+the answer the model picked, a word being spoken, the wall where you press it. Nothing else is amber. Links and the current page stay green.

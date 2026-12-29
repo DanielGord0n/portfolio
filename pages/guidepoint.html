@@ -1,14 +1,18 @@
 {"title":"Guidepoint, by Daniel Gordon","description":"What I build as an AI intern at Guidepoint, and how a decision model knows when to ask a person.","class":"sortpage","js":["sort"],"css":["sort"],"nav":"work","next":["/mcg","MCG","A 3D person who answers website visitors"]}
 <main id="main">
 <section class="gp2 pic">
-<div class="top"><h1>Guidepoint</h1><p>I’m an AI intern, and I’ve built two AI tools that took over work a team was doing by hand. They use decision models, which pick one answer from a list and say how sure they are. Here’s one sorting emails. When it isn’t sure enough, a person decides.</p></div>
-<div class="field"><ol class="trays"></ol><div class="scores"></div><ul class="cards"></ul><noscript><p>The sorting demo needs JavaScript.</p></noscript>
-<div class="fs"><p class="tally" aria-live="polite"></p><label for="sure2">Ask a person when the model is less than <output for="sure2">75%</output> sure</label><input type="range" id="sure2" min="50" max="99" value="75"></div></div>
-<p class="small">I made up these emails and scores. Nothing here comes from Guidepoint.</p>
+<div class="top"><h1>Guidepoint</h1><p>I’m an AI intern, and I’ve built two AI tools that took over work a team was doing by hand. They use decision models, which pick one answer from a list and say how sure they are. When one isn’t sure enough, a person decides. Try it.</p></div>
+<div class="flow"><canvas aria-hidden="true"></canvas><p class="says" aria-label="The message"><span style="visibility:hidden">I </span><span style="visibility:hidden">paid, </span><span style="visibility:hidden">but </span><span style="visibility:hidden">now </span><span style="visibility:hidden">I </span><span style="visibility:hidden">can’t </span><span style="visibility:hidden">log </span><span style="visibility:hidden">in </span></p><ol class="goes" aria-label="Where it can go"><li><b>IT</b><span></span></li><li><b>Billing</b><span></span></li><li><b>Sales</b><span></span></li><li><b>Hiring</b><span></span></li><li><b>A person</b><span></span></li></ol></div>
+<p class="verdict" aria-live="polite"></p>
+<div class="desk2"><form class="own"><label for="own">Write your own message</label><input id="own" type="text" autocomplete="off" maxlength="90" placeholder="The printer on my floor is broken"><p class="note small">Loads a small AI model, 11 MB.</p></form>
+<div class="ask"><label for="sure">Ask a person when it’s less than <output for="sure">60%</output> sure</label><input type="range" id="sure" min="30" max="99" value="60"></div></div>
+<div class="tries" role="group" aria-label="Example messages"></div>
+<noscript><p>This demo needs JavaScript.</p></noscript>
 </section>
 <article class="story">
 <section class="facts three"><div><h2>What I’ve built</h2><p>I joined as an AI intern in September 2026 and have finished two tools so far. Both took over work that a team was doing by hand.</p></div>
 <div><h2>Why not a chatbot</h2><p>A chatbot can sound certain when it’s guessing. A decision model gives you a number, so you can let the sure ones through and send the rest to someone who knows.</p></div>
 <div><h2>What I use</h2><p>Mostly decision models from Perplexity, OpenAI and Microsoft. I’ve worked with Gemini and Jev too. The team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions.</p></div></section>
+<p class="small">The model here is MiniLM, a small open model from Microsoft and the sentence&#8209;transformers project that I shrank to run in a browser. It isn’t a Guidepoint tool, and I made up the teams and messages.</p>
 </article>
 </main>

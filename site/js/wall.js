@@ -6,7 +6,7 @@ const LIVE = SHAPES.length - 2;
 
 const FIELD = `#version 300 es
 precision highp float; precision highp sampler2D;
-uniform sampler2D map; uniform vec2 grid, at, ptr; uniform float from, to, t, press, mouth, turn, open; out vec4 o;
+uniform sampler2D map; uniform vec2 grid, at, ptr; uniform vec3 drop; uniform float from, to, t, press, mouth, turn, open; out vec4 o;
 vec2 shape(ivec2 p, float i){ if(any(lessThan(p,ivec2(0)))||any(greaterThanEqual(p,ivec2(${N})))) return vec2(0,1); return texelFetch(map, ivec2(p.x+int(i)*${N}, p.y), 0).rg; }
 vec2 sampleShape(vec2 p, float i){
   if (i == 4.) { // the head: the jaw drops and the lips part
@@ -39,23 +39,24 @@ void main(){
   float swell = (sin(p.x*.045+p.y*.03)+sin(p.x*.021-p.y*.052+1.7))*.25+.5;
   h = max(h, 0.) + swell*.085*(1.-smoothstep(0.,.2,h));
   float q = length(p-ptr); h += press*.42*exp(-q*q/70.)*(1.-h*.75);
-  o = vec4(h*.5,clamp(m.y,0.,1.),0,1);
+  float w = length(p-drop.xy)-drop.z*78., ring = exp(-w*w/26.)*exp(-drop.z*1.5)*step(.001,drop.z); h += ring*.5*(1.-h*.4);
+  o = vec4(h*.5,clamp(m.y,0.,1.),clamp(ring+press*.55*exp(-q*q/34.),0.,1.),1);
 }`;
 const VERT = `#version 300 es
 precision highp float; precision highp sampler2D;
 layout(location=0) in vec3 v; layout(location=1) in vec3 n;
 uniform sampler2D field; uniform mat4 vp; uniform vec2 grid; uniform float deep; uniform ivec3 org; uniform ivec4 skip;
-out vec3 P, Nn; out float H, Z, T; flat out vec2 C;
+out vec3 P, Nn; out float H, Z, T, Hot; flat out vec2 C;
 void main(){
   ivec2 id = org.xy + ivec2(gl_InstanceID % org.z, gl_InstanceID / org.z); vec2 c = vec2(id);
   if (all(greaterThanEqual(id, skip.xy)) && all(lessThan(id, skip.zw))) { gl_Position = vec4(2,2,2,1); return; }
-  vec2 f = texelFetch(field, ivec2(c), 0).rg; H = f.r*2.; T = f.g; C = c; Z = v.z;
+  vec3 f = texelFetch(field, ivec2(c), 0).rgb; H = f.r*2.; Hot = f.b; T = f.g; C = c; Z = v.z;
   P = vec3(c.x - grid.x*.5 + v.x, grid.y*.5 - c.y + v.y, H*deep + v.z); Nn = n;
   gl_Position = vp * vec4(P,1.);
 }`;
 const FRAG = `#version 300 es
 precision highp float; precision highp sampler2D;
-in vec3 P, Nn; in float H, Z, T; flat in vec2 C; out vec4 o;
+in vec3 P, Nn; in float H, Z, T, Hot; flat in vec2 C; out vec4 o;
 uniform sampler2D field; uniform vec2 grid, focus; uniform vec3 eye, sun; uniform float deep, day;
 float ht(vec2 xy){ return texture(field, vec2(xy.x+grid.x*.5+.5, grid.y*.5-xy.y+.5)/grid).r*2.*deep; }
 float box(vec3 d, vec3 c, vec3 u, vec3 v, vec2 s, float e){ float k=dot(d,c); if(k<=0.) return 0.; vec3 q=d/k; vec2 a=abs(vec2(dot(q,u),dot(q,v)))-s; return smoothstep(e,-e,max(a.x,a.y)); }
@@ -90,6 +91,7 @@ void main(){
   vec3 c = (env(r)*.6+env(reflect(-v,big))*.55)*F*mix(.3,1.,sh)*ao*mix(.35,1.,form*form) + metal*dif*mix(.75,.62,day)*form + metal*ao*mix(.05,.30,day);
   c *= mix(1.,mix(.18,.45,day),side);
   float far = length((P.xy-focus)/vec2(grid.x*.62,grid.y*.72)); c *= mix(1., mix(.16,.90,day), smoothstep(.30,1.05,far));
+  c += Hot*mix(vec3(1.,.42,.07)*1.1*(.35+.65*ao), vec3(.9,.34,.03)*.55, day)*mix(1.,.25,side);
   c = c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);
   o = vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);
 }`;
@@ -109,7 +111,7 @@ const viewProj = (eye, look, fov, asp) => {
   return o;
 };
 
-export async function wall(cv, { src, still = false, onslow, solo = false, shape = 'logo' }) {
+export async function wall(cv, { src, still = false, onslow, solo = false, fill = false, shape = 'logo' }) {
   const gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) throw new Error('no webgl2');
   const im = new Image(); im.src = src; await im.decode();
@@ -130,13 +132,13 @@ export async function wall(cv, { src, still = false, onslow, solo = false, shape
 
   const day = matchMedia('(prefers-color-scheme: light)'), sun = norm([-.52, .62, .70]), deep = 17;
   let W, H, gw, gh, at, focus, dist, tall, raf = 0, last = 0;
-  const s = { from: SHAPES.indexOf(shape), to: SHAPES.indexOf(shape), t: 1, mouth: 0, turn: 0, open: 0, press: 0, wantPress: 0, lift: 0, wantLift: 0, px: -999, py: -999, tx: 0, ty: 0, cx: 0, cy: 0 };
+  const s = { from: SHAPES.indexOf(shape), to: SHAPES.indexOf(shape), t: 1, mouth: 0, turn: 0, open: 0, press: 0, wantPress: 0, lift: 0, wantLift: 0, px: -999, py: -999, tx: 0, ty: 0, cx: 0, cy: 0, dx: 0, dy: 0, age: 0 };
   const FOV = .42;
   let less = 1; // drops when frames come late
   const size = () => {
     const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, small ? 1.75 : 1.5) * less; W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
     if (!r.width) return; tall = solo || r.width < 901; const asp = W / H;
-    const viewH = solo ? Math.max(172, 172 / asp) : tall ? Math.max(168 / asp, 313) : Math.max(196, 320 / asp); dist = viewH / 2 / Math.tan(FOV / 2);
+    const viewH = solo ? (fill ? 172 / asp : Math.max(172, 172 / asp)) : tall ? Math.max(168 / asp, 313) : Math.max(196, 320 / asp); dist = viewH / 2 / Math.tan(FOV / 2);
     gw = Math.ceil(viewH * asp * (tall ? 1.35 : 1.22)) + 14; gh = Math.ceil(viewH * (tall ? 1.35 : 1.22)) + 22;
     at = solo ? [Math.round((gw - N) / 2), Math.round((gh - N) / 2)] : tall ? [Math.round((gw - N) / 2), Math.round(gh / 2 - viewH * .5 + 14)] : [Math.round(gw / 2 + viewH * asp * .5 - N - viewH * asp * .045), Math.round(gh / 2 - viewH * .5 + 11)];
     focus = [at[0] + N / 2 - gw / 2, gh / 2 - at[1] - N / 2];
@@ -146,7 +148,7 @@ export async function wall(cv, { src, still = false, onslow, solo = false, shape
   const camera = () => { const y = tall ? 0 : s.lift * (focus[1] + 2), e = [-dist * .24 + s.cx * 14, y - dist * .16 + s.cy * 10, dist * .955]; return [e, viewProj(e, [0, y, 0], FOV, W / H), y]; };
   const draw = () => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, gw, gh); gl.disable(gl.DEPTH_TEST); gl.useProgram(A.p); gl.bindVertexArray(empty); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, map);
-    gl.uniform2f(A.u('grid'), gw, gh); gl.uniform2f(A.u('at'), ...at); gl.uniform2f(A.u('ptr'), s.px, s.py); gl.uniform1f(A.u('from'), s.from); gl.uniform1f(A.u('to'), s.to); gl.uniform1f(A.u('t'), s.t); gl.uniform1f(A.u('press'), s.press); for (const k of ['mouth', 'turn', 'open']) gl.uniform1f(A.u(k), s[k]);
+    gl.uniform2f(A.u('grid'), gw, gh); gl.uniform2f(A.u('at'), ...at); gl.uniform2f(A.u('ptr'), s.px, s.py); gl.uniform3f(A.u('drop'), s.dx, s.dy, s.age); gl.uniform1f(A.u('from'), s.from); gl.uniform1f(A.u('to'), s.to); gl.uniform1f(A.u('t'), s.t); gl.uniform1f(A.u('press'), s.press); for (const k of ['mouth', 'turn', 'open']) gl.uniform1f(A.u(k), s[k]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.clearColor(...(day.matches ? [.875, .89, .882] : [.024, .039, .031]), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(B.p); gl.bindTexture(gl.TEXTURE_2D, field); const [e, m] = camera();
@@ -159,9 +161,9 @@ export async function wall(cv, { src, still = false, onslow, solo = false, shape
   const tick = (now) => {
     if (s.dead) return;
     const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-    s.t = Math.min(1, s.t + dt / 1.5); if (busy0 && dt > .001) { cost = cost * .85 + (now - prev) * .15; if (++n > 14 && cost > 26 || n > 5 && cost > 110) { if (less > .6 && cost < 110) { less -= .25; n = 0; cost = 16; size(); } else if (cost > 40) { s.dead = 1; onslow?.(); return; } } } prev = now; s.press += (s.wantPress - s.press) * Math.min(1, dt * 7); s.cx += (s.tx - s.cx) * Math.min(1, dt * 4); s.cy += (s.ty - s.cy) * Math.min(1, dt * 4); s.lift = still ? s.wantLift : s.lift + (s.wantLift - s.lift) * Math.min(1, dt * 3.5);
+    s.t = Math.min(1, s.t + dt / 1.5); if (busy0 && dt > .001) { cost = cost * .85 + (now - prev) * .15; if (++n > 14 && cost > 26 || n > 5 && cost > 110) { if (less > .6 && cost < 110) { less -= .25; n = 0; cost = 16; size(); } else if (cost > 40) { s.dead = 1; onslow?.(); return; } } } prev = now; s.press += (s.wantPress - s.press) * Math.min(1, dt * 7); if (s.age) { s.age += dt; if (s.age > 3) s.age = 0; } s.cx += (s.tx - s.cx) * Math.min(1, dt * 4); s.cy += (s.ty - s.cy) * Math.min(1, dt * 4); s.lift = still ? s.wantLift : s.lift + (s.wantLift - s.lift) * Math.min(1, dt * 3.5);
     const moving = flow(still ? 1 : 1 - Math.exp(-dt * 9)); draw();
-    const busy = moving || s.t < 1 || Math.abs(s.lift - s.wantLift) > .002 || Math.abs(s.press - s.wantPress) > .004 || Math.abs(s.tx - s.cx) + Math.abs(s.ty - s.cy) > .004;
+    const busy = moving || s.t < 1 || s.age > 0 || Math.abs(s.lift - s.wantLift) > .002 || Math.abs(s.press - s.wantPress) > .004 || Math.abs(s.tx - s.cx) + Math.abs(s.ty - s.cy) > .004;
     busy0 = busy; raf = busy ? requestAnimationFrame(tick) : 0;
   };
   const wake = () => { if (!raf) { busy0 = false; last = performance.now(); raf = requestAnimationFrame(tick); } };
@@ -178,6 +180,7 @@ export async function wall(cv, { src, still = false, onslow, solo = false, shape
     },
     cell(x, y) { const p = this.ray(x, y, 9); return [p[0] - at[0], p[1] - at[1]]; },
     point(x, y) { s.tx = x - .5; s.ty = .5 - y; [s.px, s.py] = this.ray(x, y, 0); s.wantPress = 1; wake(); },
+    drop(x, y) { if (still) return; [s.dx, s.dy] = this.ray(x, y, 0); s.age = .01; wake(); }, // a ring runs out from a click or tap
     leave() { s.wantPress = 0; s.tx = s.ty = 0; wake(); },
   };
 }
@@ -192,5 +195,5 @@ export async function flat(cv, src) {
     for (let j = 0; j < N * N; j++) { const v = h(j); if (v < .06) continue; const x = j % N, y = j / N | 0, k = Math.max(0, Math.min(1, .72 + (v - h(Math.max(0, j - N - 1))) * 1.6)) * (p ? (day.matches && i === 4 ? 1.1 - p[j * 4 + 1] / 255 * .75 : p[j * 4 + 1] / 255) : 1) * (.45 + v * .55), q = day.matches ? [190 - 180 * k, 205 - 115 * k, 197 - 135 * k] : [30 + 205 * k, 48 + 192 * k, 40 + 198 * k]; o.fillStyle = `rgb(${q})`; o.fillRect(box[0] + x * m / N, box[1] + y * m / N, m / N * .82, m / N * .82); }
   };
   new ResizeObserver(paint).observe(cv); day.addEventListener('change', paint);
-  return { show(n) { name = n; paint(); }, live(i, v) { live[i].set(v); if (name === `live${i}`) paint(); }, set(o) { if (o.open !== undefined) { const n = o.open > .5 ? 'file' : 'recivity'; if (name !== n && (name === 'file' || name === 'recivity')) { name = n; paint(); } } }, move(b) { if (cv.parentNode !== b) { b.append(cv); paint(); } }, cell(x, y) { const r = cv.getBoundingClientRect(); return [(x * r.width - box[0]) / box[2] * N, (y * r.height - box[1]) / box[2] * N]; }, lift() {}, point() {}, leave() {} };
+  return { show(n) { name = n; paint(); }, live(i, v) { live[i].set(v); if (name === `live${i}`) paint(); }, set(o) { if (o.open !== undefined) { const n = o.open > .5 ? 'file' : 'recivity'; if (name !== n && (name === 'file' || name === 'recivity')) { name = n; paint(); } } }, move(b) { if (cv.parentNode !== b) { b.append(cv); paint(); } }, cell(x, y) { const r = cv.getBoundingClientRect(); return [(x * r.width - box[0]) / box[2] * N, (y * r.height - box[1]) / box[2] * N]; }, lift() {}, drop() {}, point() {}, leave() {} };
 }
