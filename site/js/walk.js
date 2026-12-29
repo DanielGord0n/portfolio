@@ -11,7 +11,7 @@ const LOOK = {
   day: { bg: [.875, .89, .882], sky: [.62, .66, .65], lamp: [.42, .42, .4], L: [-.62, .42, .66], wall: [.97, .98, .975], mark: [.05, .47, .3], ground: [.78, .81, .8], street: [.93, .95, .94], park: [.62, .76, .68], path: [.03, .42, .26], core: [1, 1, 1] },
 };
 // where the camera is at each stop: x, y, z, distance, heading, pitch, how far up the picture sits; then metres walked
-const STOPS = [[640, -588, 14, 370, 146, 20, .26, 1941], [-633, 346, 14, 260, 176, 26, .3, 1], [-114, -92, 16, 370, 182, 24, .3, 1172], [640, -588, 14, 440, 162, 27, .3, 1941]];
+const STOPS = [[640, -588, 14, 370, 186, 20, .27, 1941], [-633, 346, 14, 260, 176, 26, .3, 1], [-114, -92, 16, 370, 182, 24, .3, 1172], [640, -588, 14, 440, 184, 27, .3, 1941]];
 let data = null, c = null, q = STOPS[0], at = 0, trip = null, turn = 0, wantTurn = 0, raf = 0, last = 0, ringT = 0, playing = 0;
 const mix = (a, b, u) => a.map((v, i) => { let d = b[i] - v; if (i === 4) d = ((d + 540) % 360) - 180; return v + d * u; });
 const pose = (u) => { // straight there with a rise in the middle, or along the street at walking height
