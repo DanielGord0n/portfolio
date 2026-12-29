@@ -17,6 +17,10 @@ The wall behind the page is `site/js/wall.js` (plain WebGL2). Its shapes are hei
 The small shapes in the project list come from Phosphor Icons (MIT).
 The face comes from one photo of me: the height map holds the depth in red and the photo's light and dark in green.
 The working example in each section is in `site/js/demos.js`.
+
+`site/draft.html` is the next version, not linked or indexed: `js/open.js` (opening and walk), `js/city.js` (the 3D city, plain WebGL2)
+and `js/sort.js` (Guidepoint). `tools/city/get.mjs` downloads the map tiles and `build.mjs` turns them into `media/rome-1.bin.gz`.
+Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; keep the credit on the page. The story audio is the app's own voice.
 Typeface: Saira (SIL Open Font License, in `site/fonts`). Only add images whose licence allows them in a public repository.
 
 **Moving to another address:** replace `https://danielgordon.vercel.app` in `site/index.html`, `site/base-sequences.html`,

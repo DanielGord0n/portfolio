@@ -7,6 +7,13 @@ number from a height map. It forms the DG logo, then the shape of each project: 
 option ahead of the others for Guidepoint, Daniel's own face for MCG, a cloud for WellnessLiving, the real BS(47,46)
 sequences. The same wall stays behind the whole page, and each section's example happens in its pins.
 
+## Next version (draft.html)
+
+The wall behind every section was too samey. In the next version it belongs to the opening only, and each project gets
+its own scene that couldn't be swapped with another: TellTours is a walk through a 3D Rome built from map data,
+Guidepoint is a pile of emails being sorted. A picture must be nameable without reading the text next to it. No abstract
+shapes. When the draft is approved it replaces `index.html`, and the rules below about one wall behind the page go.
+
 ## Rules
 
 - Three colours: graphite, racing green, silver. Dark: silver shapes on green. Light: green shapes on silver. No other accents.
@@ -33,5 +40,5 @@ First person, plain, short, no em dashes. Say only what is true and checked:
 - **Recivity:** always "helped build", in the short list.
 - **TellTours:** the checked list in the `telltours-web` design notes. No CarPlay or
   Android Auto claim.
-- **Jobs:** LinkedIn. Daniel graduates in April 2027. No family mentions anywhere, structured data included.
+- **Jobs:** LinkedIn. Daniel graduates in April 2027.
 - Avoid: "the hard part is", a colon that sets up a reveal, "not X but Y", lists of three for rhythm, slogans as headings.

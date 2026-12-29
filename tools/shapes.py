@@ -55,7 +55,7 @@ def icon(n):
     k=np.array(Image.open(f'ic/{n}.png').convert('L').resize((M,M)))>128
     d=nd.distance_transform_edt(k)/M*2;return np.where(k,.45+.5*np.sqrt(np.clip(1-(1-np.clip(d/.10,0,1))**2,0,1)),0)
 icons=[icon(n) for n in 'bird pill medal palette house-line crown browser boat file-text'.split()]
-A=np.concatenate([down(q) for q in (logo,col,dec,v,hd)]+[rec,down(cl)]+[down(q) for q in icons],1)
+A=np.concatenate([down(q) for q in (logo,icon('map-pin'),icon('envelope-simple'),v,hd)]+[down(icon('plus-minus')),down(cl)]+[down(q) for q in icons],1)
 T=np.ones_like(A);k=4*N   # green channel: how light each pin is, only the head uses it
 T[:,k:k+N]=down(ht)
-Image.fromarray((np.stack([A,T,A*0],2)*255).round().astype('u1')).save('shapes.png',optimize=True);print(A.shape)
+Image.fromarray((np.stack([A,T,A*0],2)*255).round().astype('u1')).save('shapes-2.png',optimize=True);print(A.shape)
