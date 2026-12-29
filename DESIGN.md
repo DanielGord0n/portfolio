@@ -2,36 +2,21 @@
 
 ## Idea
 
-You ride a snowboard down a mountain through Daniel's work. Daniel snowboards; the rider wears what Daniel wears in the
-photo at the bottom of the page. Scrolling is riding. At each stop, the object on the slope is a working demo of what
-that job or product does, so the page shows the work instead of describing it.
+Daniel builds AI that picks an option and says how sure it is, so the site does that. Visitors type what they need. A
+small model in the browser scores Daniel's work, and each project's row is as tall as the model is sure. In the type,
+size and width always carry a value: certainty in the opening, distance in TellTours. Never use them as decoration.
 
-The first thing people read is the name and "AI engineer". No single project gets to dominate. The math record is one
-stop, and its detail lives on `/base-sequences`.
+## Rules
 
-## The scene
-
-`src/run.js` builds everything in code with three.js: no downloaded models or textures. `src/demos.js` holds what the
-visitor can change (`state`) and the stops. The name is real text standing *behind* the transparent canvas, which is why
-the peaks and the rider pass in front of it. Nothing is drawn while nothing moves.
-
-| Stop | What the visitor does |
-| --- | --- |
-| Guidepoint | Moves two sliders; an expected-cost rule turns the signpost. Invented for this page: the real tools are internal, so never make it look like them |
-| TellTours | Hears a real sample story from telltours.com, or watches the launch film |
-| Recivity | Checks in, or lets 21 days run out and the safe opens |
-| DGDevs | Rides under the arch; button to dgdevs.com |
-| Talking avatars | Types a line and the snowman lip-syncs it |
-| A math record | Slides the real BS(47,46); totals are worked out in the browser |
-
-## Look
-
-- Midday alpine colour: cobalt sky, white snow, race red, race blue, safety orange. Never beige, never near-black.
-- Big Shoulders Display, heavy capitals, for names and headings. Familjen Grotesk for everything else.
-- Text sits straight on the snow. Buttons are piste arrows. No cards, badges, tag lists, icons, rounded boxes or
-  scroll fade-ins.
-- Without WebGL the same page works as plain text with the same controls. Under reduced motion the ride jumps between
-  positions and loops stop.
+- Every project gets its own composition, taken from what it does, and something real to try. No shared section template.
+- The model is real (`tools/train.py`, `src/model.js`). Below 40% it says it isn't sure and offers Daniel's email. Never
+  fake its numbers.
+- The DG logo is in 3D in the opening and its disc turns when the model decides. To be replaced by a Tripo model.
+- Any other 3D comes from Tripo, not from shapes built in code.
+- One family, Mona Sans, from expanded (small) to condensed (large). Rows have flat colours or real product images.
+- Dark and light follow the system setting. Check both. TellTours is night in dark and day in light.
+- No cards, pills, badges, tag lists, small capital labels, gradients as decoration or fade-ins on scroll.
+- Math is one project among the others. Guidepoint examples are invented and say so.
 
 ## Copy
 
