@@ -1,5 +1,5 @@
 // The opening. The still picture is complete on its own; with WebGL and motion allowed, the wall moves.
-import { wall } from './wall.js?v=8';
+import { wall } from './wall.js?v=9';
 const root = document.body, hero = document.querySelector('.hero'), cv = hero.querySelector('canvas'), pause = hero.querySelector('.pause');
 new IntersectionObserver(([e]) => root.classList.toggle('down', !e.isIntersecting), { rootMargin: '-90% 0px 0px' }).observe(hero);
 
@@ -9,7 +9,7 @@ const start = async () => {
   let timer = 0, w;
   const stop = () => { clearTimeout(timer); timer = 0; pause.hidden = true; };
   const show = (name) => { w.show(name); links.forEach((a) => a.classList.toggle('now', a.dataset.shape === name)); };
-  w = await wall(cv, { src: '/media/wall/shapes.png?v=8', still, onslow: () => { stop(); cv.remove(); links.forEach((a) => a.classList.remove('now')); } });
+  w = await wall(cv, { src: '/media/wall/shapes.png?v=9', still, onslow: () => { stop(); cv.remove(); links.forEach((a) => a.classList.remove('now')); } });
   requestAnimationFrame(() => requestAnimationFrame(() => cv.classList.add('on')));
   for (const a of links) for (const on of ['pointerenter', 'focus']) a.addEventListener(on, (e) => { if (e.pointerType !== 'touch') { stop(); show(a.dataset.shape); } });
   hero.querySelector('.five').addEventListener('pointerleave', () => { if (!timer) show('logo'); });

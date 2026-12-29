@@ -13,8 +13,9 @@ Vercel deploys `main`; settings and redirects from the old pages are in `vercel.
 CSS and JavaScript carry `?v=N` in the page: raise it when they change. Give changed media a new file name.
 
 The wall at the top is `site/js/wall.js` (plain WebGL2). Its shapes are height maps in `site/media/wall/shapes.png`, made by
-`tools/shapes.py` and `tools/head.py`; the still pictures beside them are screenshots of the wall for browsers that can't run it.
-The head comes from a 3D scan by Lee Perry-Smith (CC BY 3.0, credited on the page).
+`tools/shapes.py` and `tools/face.py`; the still pictures beside them are screenshots of the wall for browsers that can't run it.
+The face comes from one photo of me: the height map holds the depth in red and the photo's light and dark in green.
+The working example in each section is in `site/js/demos.js`.
 Typeface: Saira (SIL Open Font License, in `site/fonts`). Only add images whose licence allows them in a public repository.
 
 **Moving to another address:** replace `https://danielgordon.vercel.app` in `site/index.html`, `site/base-sequences.html`,

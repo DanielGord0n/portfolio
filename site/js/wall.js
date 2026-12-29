@@ -1,39 +1,60 @@
 // A wall of metal pins. Each pin is one number from a height map (media/wall/shapes.png); moving the numbers moves the pins.
 // Plain WebGL2, no library. Draws only while something moves.
 const N = 144;
-export const SHAPES = ['logo', 'telltours', 'guidepoint', 'recivity', 'avatars', 'records'];
+export const SHAPES = ['logo', 'telltours', 'guidepoint', 'recivity', 'avatars', 'records', 'cloud'];
 
 const FIELD = `#version 300 es
 precision highp float; precision highp sampler2D;
-uniform sampler2D map; uniform vec2 grid, at, ptr; uniform float from, to, t, press, calm, time; out vec4 o;
-float shape(ivec2 p, float i){ if(any(lessThan(p,ivec2(0)))||any(greaterThanEqual(p,ivec2(${N})))) return 0.; return texelFetch(map, ivec2(p.x+int(i)*${N}, p.y), 0).r; }
+uniform sampler2D map; uniform vec2 grid, at, ptr; uniform float from, to, t, press, mouth, turn, open; out vec4 o;
+vec2 shape(ivec2 p, float i){ if(any(lessThan(p,ivec2(0)))||any(greaterThanEqual(p,ivec2(${N})))) return vec2(0,1); return texelFetch(map, ivec2(p.x+int(i)*${N}, p.y), 0).rg; }
+vec2 sampleShape(vec2 p, float i){
+  if (i == 4.) { // the head: the jaw drops and the lips part
+    float y = p.y - 100., jaw = smoothstep(-.5, 2., y) * (1.-smoothstep(22., 34., y)) * (1.-smoothstep(24., 38., abs(p.x-72.)));
+    vec2 h = shape(ivec2(round(vec2(p.x, p.y - mouth*4.*jaw))), i); float w = (p.x-72.)/(13.5-mouth*2.5), v = (y-mouth*1.9)/(.6+mouth*2.6);
+    return h * (1. - mouth*vec2(.42,.8)*smoothstep(1.15,.55,length(vec2(w,v))));
+  }
+  if (i == 3.) { // the vault: the wheel turns, then the door swings on its left side and the papers inside show
+    vec2 q = p - 71.5; float r = length(q);
+    if (r < 61.) {
+      float k = 1.-open*.86; vec2 a = q; q.x = (q.x+61.)/k-61.;
+      if (length(q) > 61.) {
+        vec2 b = abs(a-vec2(9.,0.)); float y = a.y+30.; bool page = b.x<25. && b.y<33. && !(a.x-9.>13. && a.y<-21.);
+        bool ink = b.x<18. && ((y>6. && y<11. && a.x<6.) || (y>17. && y<54. && mod(y-17.,7.)<3. && !(y>50. && a.x>12.)));
+        return vec2(page ? (ink ? .22 : .62) : 0., 1.);
+      }
+      if (length(q) < 38.) { float c = cos(turn), s = sin(turn); q = mat2(c,-s,s,c)*q; }
+      vec2 h = shape(ivec2(round(q+71.5)), i); return vec2(mix(h.x, .8, smoothstep(.3,.8,open)), h.y);
+    }
+  }
+  return shape(ivec2(p), i);
+}
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
 void main(){
   ivec2 c = ivec2(gl_FragCoord.xy); vec2 p = vec2(c); ivec2 s = c - ivec2(at);
   float d = length(p - at - ${N / 2}.) / ${N}.;
   float k = clamp((t*1.55 - d*.55 - hash(p)*.12) / .8, 0., 1.);
   k = k<1. ? 1. - pow(1.-k, 3.)*cos(k*7.) : 1.;
-  float h = mix(shape(s,from), shape(s,to), k);
+  vec2 m = mix(sampleShape(vec2(s),from), sampleShape(vec2(s),to), k); float h = m.x;
   float swell = (sin(p.x*.045+p.y*.03)+sin(p.x*.021-p.y*.052+1.7))*.25+.5;
   h = max(h, 0.) + swell*.085*(1.-smoothstep(0.,.2,h));
   float q = length(p-ptr); h += press*.42*exp(-q*q/70.)*(1.-h*.75);
-  o = vec4(h*.5,0,0,1);
+  o = vec4(h*.5,clamp(m.y,0.,1.),0,1);
 }`;
 const VERT = `#version 300 es
 precision highp float; precision highp sampler2D;
 layout(location=0) in vec3 v; layout(location=1) in vec3 n;
 uniform sampler2D field; uniform mat4 vp; uniform vec2 grid; uniform float deep; uniform ivec3 org; uniform ivec4 skip;
-out vec3 P, Nn; out float H, Z; flat out vec2 C;
+out vec3 P, Nn; out float H, Z, T; flat out vec2 C;
 void main(){
   ivec2 id = org.xy + ivec2(gl_InstanceID % org.z, gl_InstanceID / org.z); vec2 c = vec2(id);
   if (all(greaterThanEqual(id, skip.xy)) && all(lessThan(id, skip.zw))) { gl_Position = vec4(2,2,2,1); return; }
-  H = texelFetch(field, ivec2(c), 0).r*2.; C = c; Z = v.z;
+  vec2 f = texelFetch(field, ivec2(c), 0).rg; H = f.r*2.; T = f.g; C = c; Z = v.z;
   P = vec3(c.x - grid.x*.5 + v.x, grid.y*.5 - c.y + v.y, H*deep + v.z); Nn = n;
   gl_Position = vp * vec4(P,1.);
 }`;
 const FRAG = `#version 300 es
 precision highp float; precision highp sampler2D;
-in vec3 P, Nn; in float H, Z; flat in vec2 C; out vec4 o;
+in vec3 P, Nn; in float H, Z, T; flat in vec2 C; out vec4 o;
 uniform sampler2D field; uniform vec2 grid, focus; uniform vec3 eye, sun; uniform float deep, day;
 float ht(vec2 xy){ return texture(field, vec2(xy.x+grid.x*.5+.5, grid.y*.5-xy.y+.5)/grid).r*2.*deep; }
 float box(vec3 d, vec3 c, vec3 u, vec3 v, vec2 s, float e){ float k=dot(d,c); if(k<=0.) return 0.; vec3 q=d/k; vec2 a=abs(vec2(dot(q,u),dot(q,v)))-s; return smoothstep(e,-e,max(a.x,a.y)); }
@@ -61,6 +82,7 @@ void main(){
   float side = smoothstep(-.2,-3.2,Z);              // down between the pins
   float up = smoothstep(.10,.34,H);
   vec3 metal = mix(mix(vec3(.012,.062,.040),vec3(.84,.87,.86),up), mix(vec3(.80,.83,.815),vec3(.006,.105,.062),up), day);
+  metal = mix(metal, mix(metal*mix(.05,1.,T), mix(vec3(.003,.04,.024), vec3(.20,.42,.31), T), day), up*smoothstep(1.,.955,T));
   float f = pow(1.-max(dot(n,v),0.),5.);
   vec3 F = metal + (1.-metal)*f*.6;
   float dif = max(dot(n,sun),0.)*sh;
@@ -86,7 +108,7 @@ const viewProj = (eye, look, fov, asp) => {
   return o;
 };
 
-export async function wall(canvas, { src, still = false, onslow }) {
+export async function wall(canvas, { src, still = false, onslow, solo = false, shape = 'logo' }) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) throw new Error('no webgl2');
   const im = new Image(); im.src = src; await im.decode();
@@ -105,14 +127,14 @@ export async function wall(canvas, { src, still = false, onslow }) {
 
   const day = matchMedia('(prefers-color-scheme: light)'), sun = norm([-.52, .62, .70]), deep = 17;
   let W, H, gw, gh, at, focus, dist, tall, raf = 0, last = 0;
-  const s = { from: 0, to: 0, t: 1, press: 0, wantPress: 0, px: -999, py: -999, tx: 0, ty: 0, cx: 0, cy: 0 };
+  const s = { from: SHAPES.indexOf(shape), to: SHAPES.indexOf(shape), t: 1, mouth: 0, turn: 0, open: 0, press: 0, wantPress: 0, px: -999, py: -999, tx: 0, ty: 0, cx: 0, cy: 0 };
   const FOV = .42;
   const size = () => {
     const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, small ? 2 : 1.5); W = canvas.width = Math.round(r.width * dpr); H = canvas.height = Math.round(r.height * dpr);
-    tall = r.width < 901; const asp = W / H;
-    const viewH = tall ? Math.max(168 / asp, 313) : Math.max(196, 320 / asp); dist = viewH / 2 / Math.tan(FOV / 2);
+    if (!r.width) return; tall = solo || r.width < 901; const asp = W / H;
+    const viewH = solo ? Math.max(172, 172 / asp) : tall ? Math.max(168 / asp, 313) : Math.max(196, 320 / asp); dist = viewH / 2 / Math.tan(FOV / 2);
     gw = Math.ceil(viewH * asp * (tall ? 1.35 : 1.22)) + 14; gh = Math.ceil(viewH * (tall ? 1.35 : 1.22)) + 10;
-    at = tall ? [Math.round((gw - N) / 2), Math.round(gh / 2 - viewH * .5 + 14)] : [Math.round(gw / 2 + viewH * asp * .5 - N - viewH * asp * .045), Math.round(gh / 2 - viewH * .5 + 11)];
+    at = solo ? [Math.round((gw - N) / 2), Math.round((gh - N) / 2)] : tall ? [Math.round((gw - N) / 2), Math.round(gh / 2 - viewH * .5 + 14)] : [Math.round(gw / 2 + viewH * asp * .5 - N - viewH * asp * .045), Math.round(gh / 2 - viewH * .5 + 11)];
     focus = [at[0] + N / 2 - gw / 2, gh / 2 - at[1] - N / 2];
     gl.bindTexture(gl.TEXTURE_2D, field); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gw, gh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, field, 0); wake();
@@ -120,13 +142,13 @@ export async function wall(canvas, { src, still = false, onslow }) {
   const camera = () => { const e = [focus[0] * .0 - dist * .24 + s.cx * 14, -dist * .16 + s.cy * 10, dist * .955]; return [e, viewProj(e, [0, 0, 0], FOV, W / H)]; };
   const draw = () => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, gw, gh); gl.disable(gl.DEPTH_TEST); gl.useProgram(A.p); gl.bindVertexArray(empty); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, map);
-    gl.uniform2f(A.u('grid'), gw, gh); gl.uniform2f(A.u('at'), ...at); gl.uniform2f(A.u('ptr'), s.px, s.py); gl.uniform1f(A.u('from'), s.from); gl.uniform1f(A.u('to'), s.to); gl.uniform1f(A.u('t'), s.t); gl.uniform1f(A.u('press'), s.press);
+    gl.uniform2f(A.u('grid'), gw, gh); gl.uniform2f(A.u('at'), ...at); gl.uniform2f(A.u('ptr'), s.px, s.py); gl.uniform1f(A.u('from'), s.from); gl.uniform1f(A.u('to'), s.to); gl.uniform1f(A.u('t'), s.t); gl.uniform1f(A.u('press'), s.press); for (const k of ['mouth', 'turn', 'open']) gl.uniform1f(A.u(k), s[k]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.clearColor(...(day.matches ? [.875, .89, .882] : [.024, .039, .031]), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(B.p); gl.bindTexture(gl.TEXTURE_2D, field); const [e, m] = camera();
     gl.uniformMatrix4fv(B.u('vp'), false, m); gl.uniform2f(B.u('grid'), gw, gh); gl.uniform2f(B.u('focus'), ...focus); gl.uniform3f(B.u('eye'), ...e); gl.uniform3f(B.u('sun'), ...sun); gl.uniform1f(B.u('deep'), deep); gl.uniform1f(B.u('day'), day.matches ? 1 : 0);
     const part = ([a, n], x, y, w, h, ...skip) => { gl.bindVertexArray(a); gl.uniform3i(B.u('org'), x, y, w); gl.uniform4i(B.u('skip'), ...skip); gl.drawElementsInstanced(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0, w * h); };
-    const y1 = tall ? Math.round(gh * .68) : gh, x0 = tall ? 0 : Math.round(gw * .22), y0 = Math.max(0, at[1]); // the far left is hidden behind the text
+    const y1 = tall && !solo ? Math.round(gh * .68) : gh, x0 = tall ? 0 : Math.round(gw * .22), y0 = Math.max(0, at[1]); // the far left is hidden behind the text
     part(fine, at[0], y0, N, at[1] + N - y0, 0, 0, 0, 0); part(rough, x0, 0, gw - x0, y1, at[0], y0, at[0] + N, at[1] + N);
   };
   let cost = 16, n = 0, prev = 0, busy0 = false;
@@ -141,6 +163,7 @@ export async function wall(canvas, { src, still = false, onslow }) {
   const wake = () => { if (!raf) { busy0 = false; last = performance.now(); raf = requestAnimationFrame(tick); } };
   new ResizeObserver(size).observe(canvas); day.addEventListener('change', wake); size();
   return {
+    set(o) { Object.assign(s, o); wake(); },
     show(name) { const i = SHAPES.indexOf(name); if (i === s.to) return; s.from = s.t > .5 ? s.to : s.from; s.to = i; s.t = still ? 1 : 0; wake(); },
     point(x, y) { // 0..1 across the canvas
       s.tx = x - .5; s.ty = .5 - y; const [e] = camera(), z = norm(e), X = norm(cross([0, 1, 0], z)), Y = cross(z, X), k = Math.tan(FOV / 2), a = (x * 2 - 1) * k * W / H, b = (1 - y * 2) * k;

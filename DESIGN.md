@@ -4,8 +4,8 @@
 
 AI turns numbers into things people recognize. The opening shows that: a wall of metal pins where every pin is one
 number from a height map. It forms the DG logo, then the shape of each project: the Colosseum for TellTours, one
-option ahead of the others for Guidepoint, a head for the avatars, the real BS(47,46) sequences, a vault door.
-The same wall can introduce each project further down.
+option ahead of the others for Guidepoint, Daniel's own face for MCG, a cloud for WellnessLiving, the real BS(47,46)
+sequences, a vault door. The face answers questions in the MCG section and the vault opens in the Recivity one.
 
 ## Rules
 
@@ -19,6 +19,7 @@ The same wall can introduce each project further down.
 - No fake dashboards, gauges, terminals, numbered labels, small capital labels, tag pills or rows of equal cards.
 - Dark and light follow the system setting. AA contrast, visible focus, keyboard, reduced motion.
 - Math is one project among the others. Guidepoint examples are invented and say so.
+- Each section has one working example (`site/js/demos.js`): it must show what was built, and read fine without JavaScript.
 
 ## Copy
 
@@ -28,5 +29,5 @@ First person, plain, short, no em dashes. Say only what is true and checked:
   submitted, not published, until the paper is accepted.
 - **TellTours and Recivity:** the checked lists in the `dgdevs-web` and `telltours-web` design notes. No CarPlay or
   Android Auto claim.
-- **Jobs:** LinkedIn. Daniel graduates in April 2027.
+- **Jobs:** LinkedIn. Daniel graduates in April 2027. No family mentions anywhere, structured data included.
 - Avoid: "the hard part is", a colon that sets up a reveal, "not X but Y", lists of three for rhythm, slogans as headings.

@@ -1,4 +1,3 @@
-# Needs logo-big.png (site/media/logo.svg drawn white on black, 1676 px wide), rows.json (the BS(47,46) rows) and head.npy (tools/head.py).
 # Height maps for the pin wall: one 144 px square per shape, side by side. White is a pin pushed fully out.
 import numpy as np,re,subprocess,sys,json
 from scipy import ndimage as nd
@@ -41,14 +40,17 @@ sp=np.zeros((M,M),bool)
 for k in range(5):
     b=k*2*np.pi/5-np.pi/2;u=X*np.cos(b)+Y*np.sin(b);q=-X*np.sin(b)+Y*np.cos(b);sp|=(u>0)&(u<.42)&(np.abs(q)<.035)|(np.hypot(u-.43,q)<.065)
 v=np.where((np.abs(R-.31)<.04)|sp,.9,v);v=np.where(R<.13,1.,v)
-# head
-d=np.load('head.npy');lo,hi=np.nanpercentile(d,3),np.nanmax(d)
-d=np.where(np.isnan(d),0,.30+.70*np.clip((d-lo)/(hi-lo),0,1)**1.0)
-im=Image.fromarray((d*255).astype('u1'));s=M*1.0/im.height;im=im.resize((int(im.width*s),M));hm=Image.new('L',(M,M));hm.paste(im,((M-im.width)//2,0))
-hd=np.array(hm)/255.;hd*=np.clip((1-Y)/.22,0,1)
+# head: face.npy from face.py
+hd,ht=[np.array(Image.fromarray((q*255).astype('u1')).resize((M,M),Image.LANCZOS))/255. for q in np.load('face.npy')]
 # records: BS(47,46), the real rows. + is out, - is in
 rows=json.load(open('rows.json'));rec=np.zeros((N,N))
 for j,rw in enumerate(rows):
     for i,ch in enumerate(rw): rec[14+j*31:14+j*31+24,1+i*3:3+i*3]=1. if ch=='+' else .2
-A=np.concatenate([down(q) for q in (logo,col,dec,v,hd)]+[rec],1)
-Image.fromarray((A*255).round().astype('u1')).save('shapes.png',optimize=True);print(A.shape)
+# cloud
+def disc(cx,cy,r): return np.hypot(X-cx,Y-cy)<r
+cm=disc(-.50,.22,.36)|disc(-.12,-.16,.46)|disc(.36,-.02,.36)|disc(.62,.26,.32)|((np.abs(X-.06)<.56)&(Y>.0)&(Y<.58))
+cl=bev(cm,.09,.45)
+A=np.concatenate([down(q) for q in (logo,col,dec,v,hd)]+[rec,down(cl)],1)
+T=np.ones_like(A);k=4*N   # green channel: how light each pin is, only the head uses it
+T[:,k:k+N]=down(ht)
+Image.fromarray((np.stack([A,T,A*0],2)*255).round().astype('u1')).save('shapes.png',optimize=True);print(A.shape)
