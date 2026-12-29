@@ -17,7 +17,7 @@ const settle = () => {
 };
 const answer = (near, without) => {
   p = odds(near); share = p.map((_, k) => { const w = words.map((_, i) => (k < PERSON && without[i] ? Math.max(0, near[k] - without[i][k]) ** 1.3 : 0) + .004), t = w.reduce((a, b) => a + b, 0); return w.map((v) => v / t); });
-  const pull = words.map((_, i) => share.slice(0, PERSON).reduce((s, w, k) => s + w[i] * p[k], 0)), most = Math.max(...pull, .001); [...says.children].forEach((s, i) => s.style.setProperty('--w', ((pull[i] || 0) / most).toFixed(2))); settle();
+  const pull = words.map((_, i) => share.slice(0, PERSON).reduce((s, w, k) => s + w[i] * p[k], 0)), most = Math.max(...pull, .001); [...says.children].forEach((s, i) => s.style.setProperty('--w', (words.length > 1 && !without.length ? 0 : (pull[i] || 0) / most).toFixed(2))); settle();
 };
 // the whole message is laid out from the start, so nothing moves as its words appear
 const write = (list, shown = list.length) => { words = list.slice(0, shown); while (says.children.length > list.length) says.lastChild.remove(); list.forEach((w, i) => { (says.children[i] || says.appendChild(el('span'))).textContent = `${w} `; says.children[i].style.visibility = i < shown ? '' : 'hidden'; }); says.style.setProperty('--fit', clamp(26 / Math.max(14, list.join(' ').length), .5, 1.15)); };
