@@ -9,6 +9,7 @@ total in your browser, so you can slide the rows, flip a sign and see for yourse
 ```bash
 npm start        # preview the site locally
 npm test         # check all three sequences from the definition
+node tools/write-up.mjs   # copy the sequences into the write-up page
 npm run images   # redraw the share image and icons (needs Playwright)
 ```
 
@@ -17,3 +18,6 @@ Vercel deploys `main`; settings and redirects from the old pages are in `vercel.
 CSS and JavaScript carry `?v=N` in the page: raise it when they change. Give changed media a new file name.
 
 Typefaces: Radio Canada and Radio Canada Big (SIL Open Font License, in `site/fonts`).
+
+**Moving to another address:** replace `https://danielgordon.vercel.app` in `site/index.html`, `site/base-sequences.html`,
+`site/sitemap.xml` and `site/robots.txt`, then redirect the old address to the new one.

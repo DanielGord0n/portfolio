@@ -1,6 +1,7 @@
 // The page says these are base sequences. This checks it from the definition.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { SEQUENCES } from '../site/js/sequences.js';
 
 for (const { name, rows } of SEQUENCES) {
@@ -15,3 +16,15 @@ for (const { name, rows } of SEQUENCES) {
     }
   });
 }
+
+test('the write-up prints the same sequences', () => {
+  const page = readFileSync(new URL('../site/base-sequences.html', import.meta.url), 'utf8');
+  for (const { rows } of SEQUENCES) rows.forEach((r, i) => assert.ok(page.includes(`${'ABCD'[i]} ${r}`)));
+});
+
+test('structured data parses', () => {
+  for (const f of ['index', 'base-sequences']) {
+    const page = readFileSync(new URL(`../site/${f}.html`, import.meta.url), 'utf8');
+    assert.ok(JSON.parse(page.match(/ld\+json">([\s\S]*?)<\/script>/)[1])['@context']);
+  }
+});

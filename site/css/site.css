@@ -9,6 +9,7 @@
   --ink: #16202c;
   --quiet: #54616f;
   --alone: #b4bfcb;
+  --cast: #d5dde6;
   --same: #1f4fd8;
   --differ: #e8590c;
   --differ-text: #b84300;
@@ -23,6 +24,7 @@
     --ink: #e9eef4;
     --quiet: #9aa8b7;
     --alone: #3d4a59;
+    --cast: #080b0f;
     --same: #6d95ff;
     --differ: #ff8443;
     --differ-text: #ff8443;
@@ -66,7 +68,10 @@ section[id] { scroll-margin-top: 32px; }
 .opening { padding-top: clamp(12px, 3vh, 40px); }
 .opening h1 { max-width: 21em; }
 #figure { margin-top: clamp(28px, 5vh, 52px); }
-.rows { display: grid; gap: clamp(10px, 1.3vw, 18px); }
+.scene { position: relative; width: 100%; }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.scene span { position: absolute; left: 0; top: 0; pointer-events: none; }
+.flat { display: grid; gap: clamp(10px, 1.3vw, 18px); }
 .row { display: grid; grid-template-columns: 1.6em 1fr 2.6em; align-items: center; }
 .row svg { width: 100%; height: clamp(40px, 4.1vw, 50px); }
 .row-name { font: 600 1rem/1 var(--big); color: var(--quiet); }
@@ -79,7 +84,7 @@ section[id] { scroll-margin-top: 32px; }
 .differ { fill: var(--differ); }
 .none { display: none; }
 
-.controls { display: grid; grid-template-columns: 1fr auto; gap: 16px var(--gap); margin: 20px 2.6em 0 1.6em; align-items: start; }
+.controls { display: grid; grid-template-columns: 1fr auto; gap: 16px var(--gap); margin-top: 12px; align-items: start; }
 .slide { grid-column: 1 / -1; }
 /* Tick s sits above the centre of the slider's 28px thumb when the shift is s. */
 .strip { --step: calc((100% - 28px) / var(--steps, 45)); width: calc(100% - 28px + var(--step)); max-width: none; height: 40px; margin-left: calc(14px - var(--step) / 2); }
@@ -114,6 +119,10 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; background: v
 .method { display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--gap); }
 .method .prose { max-width: 36em; }
 
+/* Studio */
+.studio h2 { max-width: 25em; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.2; font-weight: 500; text-wrap: pretty; }
+main > .studio + section { margin-top: clamp(64px, 8vw, 112px); }
+
 /* TellTours */
 .telltours { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px var(--gap); align-items: center; }
 .telltours .copy { max-width: 37em; }
@@ -125,7 +134,7 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; background: v
 
 /* Recivity */
 .recivity { display: grid; grid-template-columns: 1fr 1fr; gap: 36px var(--gap); }
-.still { grid-column: 1 / -1; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px; }
+.still { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #111611; }
 .recivity .copy { max-width: 36em; }
 
 /* Experience */
@@ -147,12 +156,26 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; background: v
 .about .reach { margin-top: 1.4em; font: 600 clamp(1.35rem, 3vw, 2.2rem)/1.3 var(--big); letter-spacing: -0.015em; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 
+/* Base sequences page */
+.paper { padding-top: clamp(12px, 3vh, 40px); }
+.paper h1 { max-width: 19em; font-size: clamp(2.1rem, 4.2vw, 3.5rem); }
+.paper > p, .paper > ul { max-width: 38em; margin-top: 1.1em; }
+.paper > .lead { max-width: 34em; margin-top: 1.4em; }
+.paper h2 { margin-top: clamp(56px, 7vw, 88px); font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.paper ul { list-style: disc; padding-left: 1.2em; }
+.table { overflow-x: auto; margin-top: 28px; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 40px 10px 0; text-align: left; vertical-align: top; white-space: nowrap; }
+th { font-weight: 500; color: var(--quiet); }
+td:first-child { font-weight: 600; }
+pre { overflow-x: auto; margin: 24px 0 0; font: 400 0.9375rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.paper h3 { margin-top: 40px; }
+
 @media (max-width: 820px) {
   .explain, .method, .telltours, .recivity, .smaller ul, .about { grid-template-columns: minmax(0, 1fr); }
-  .controls { grid-template-columns: 1fr; margin-inline: 0; }
+  .controls { grid-template-columns: 1fr; }
   .verify { text-align: left; }
   .jobs li { grid-template-columns: 1fr; }
-  .still { aspect-ratio: 16 / 9; }
   .about img { max-width: 420px; }
 }
 @media (max-width: 520px) {
