@@ -2,7 +2,7 @@
 // The first line of a page is its settings, as JSON. Run: node tools/pages.mjs
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { SEQUENCES } from '../site/js/sequences.js';
-const V = 13, SITE = 'https://danielgordon.vercel.app', at = (p) => new URL(`../${p}`, import.meta.url), text = (p) => readFileSync(at(p), 'utf8');
+const V = 14, SITE = 'https://danielgordon.vercel.app', at = (p) => new URL(`../${p}`, import.meta.url), text = (p) => readFileSync(at(p), 'utf8');
 const logo = text('pages/_logo.svg'), person = text('pages/_person.html'), rows = SEQUENCES.at(-1).rows;
 const signs = rows.map((r) => `<span>${[...r].map((c) => (c === '+' ? '<b>+</b>' : '<i>−</i>')).join('')}</span>`).join('');
 const seqs = SEQUENCES.map(({ name, rows }) => `  <h3>${name}</h3>\n<pre tabindex="0" aria-label="${name}, four rows">${rows.map((r, i) => `${'ABCD'[i]} ${r}`).join('\n')}</pre>`).join('\n');

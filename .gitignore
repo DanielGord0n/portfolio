@@ -66,3 +66,4 @@ lerna-debug.log*
 
 # Optional npm cache directory
 .npm
+tools/model/.voice/

@@ -1,5 +1,5 @@
 // The TellTours page: Toronto in 3D behind one screen. It moves when you press a button or drag it, never from scrolling.
-import { read, toronto } from './toronto.js?v=13';
+import { read, toronto } from './toronto.js?v=14';
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, day = matchMedia('(prefers-color-scheme: light)');
 const SAID = [[0.12,0.39,0.93,1.47,1.68,2.37,2.52,3.2,3.88,4.71,5.17,5.55,5.93,6.15,6.38,6.61,6.83,7.52,7.85,8.18,8.57,8.74],[9.89,10.4,10.91,11.08,11.59,12.1,12.44,13.03,13.29,13.63,13.97,14.73,15.16,15.92],[16.77,17.04,17.46,17.88,18.16,18.79,19.07,19.34,19.83,20.18,20.67,20.95,21.44,21.59,21.79,22.05,22.31,22.51,22.87,23.18,23.38,23.74,24.18,24.34,24.45,24.72]]; // when each word of a stop is spoken in media/tower-story.mp3
 const view = $('.view'), cv = $('.city'), beats = $$('.beats li'), stops = $$('.stops [aria-pressed]'), tour = $('.tour'), hour = $('.hour input');
@@ -21,7 +21,7 @@ const pose = (u) => { // around the tower, swinging out far enough to miss it
 };
 const spin = (p, o, a) => { const s = Math.sin(a), k = Math.cos(a), x = p[0] - o[0], y = p[1] - o[1]; return [o[0] + x * k - y * s, o[1] + x * s + y * k, p[2]]; };
 const paint = () => {
-  const small = innerWidth <= 900, short = small ? 0 : clamp((800 - innerHeight) / 800, 0, .25), a = (turn + lean + (still ? 0 : Math.sin(clock * .11) * (q.own ? 1.2 : 1.6))) * Math.PI / 180, eye = q.own ? q.eye : spin(q.eye, [0, 0], a), aim = q.own ? spin(q.at, q.eye, a) : spin(q.at, [0, 0], a);
+  const small = innerWidth <= 900, short = small ? 0 : clamp((880 - innerHeight) / 800, 0, .3), a = (turn + lean + (still ? 0 : Math.sin(clock * .11) * (q.own ? 1.2 : 1.6))) * Math.PI / 180, eye = q.own ? q.eye : spin(q.eye, [0, 0], a), aim = q.own ? spin(q.at, q.eye, a) : spin(q.at, [0, 0], a);
   c.draw({ eye, at: aim, fov: q.fov * (small ? 1.12 : 1 + short * .7), sx: small ? 0 : -q.x, sy: small ? 0 : q.y + short * .72, night: ease(night), time: clock });
 };
 // If frames come late, draw fewer pixels; if that isn't enough, keep the picture instead.

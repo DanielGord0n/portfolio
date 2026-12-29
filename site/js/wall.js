@@ -111,7 +111,7 @@ const viewProj = (eye, look, fov, asp) => {
   return o;
 };
 
-export async function wall(cv, { src, still = false, onslow, solo = false, fill = false, shape = 'logo' }) {
+export async function wall(cv, { src, still = false, onslow, solo = false, fill = false, wide = 9, shape = 'logo' }) {
   const gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) throw new Error('no webgl2');
   const im = new Image(); im.src = src; await im.decode();
@@ -138,7 +138,7 @@ export async function wall(cv, { src, still = false, onslow, solo = false, fill 
   const size = () => {
     const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, small ? 1.75 : 1.5) * less; W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
     if (!r.width) return; tall = solo || r.width < 901; const asp = W / H;
-    const viewH = solo ? (fill ? 172 / asp : Math.max(172, 172 / asp)) : tall ? Math.max(168 / asp, 313) : Math.max(196, 320 / asp); dist = viewH / 2 / Math.tan(FOV / 2);
+    const viewH = solo ? (fill ? 172 / asp : Math.max(172 / asp, Math.min(172, 172 * wide / asp))) : tall ? Math.max(168 / asp, 313) : Math.max(196, 320 / asp); dist = viewH / 2 / Math.tan(FOV / 2);
     gw = Math.ceil(viewH * asp * (tall ? 1.35 : 1.22)) + 14; gh = Math.ceil(viewH * (tall ? 1.35 : 1.22)) + 22;
     at = solo ? [Math.round((gw - N) / 2), Math.round((gh - N) / 2)] : tall ? [Math.round((gw - N) / 2), Math.round(gh / 2 - viewH * .5 + 14)] : [Math.round(gw / 2 + viewH * asp * .5 - N - viewH * asp * .045), Math.round(gh / 2 - viewH * .5 + 11)];
     focus = [at[0] + N / 2 - gw / 2, gh / 2 - at[1] - N / 2];
@@ -182,6 +182,7 @@ export async function wall(cv, { src, still = false, onslow, solo = false, fill 
     point(x, y) { s.tx = x - .5; s.ty = .5 - y; [s.px, s.py] = this.ray(x, y, 0); s.wantPress = 1; wake(); },
     drop(x, y) { if (still) return; [s.dx, s.dy] = this.ray(x, y, 0); s.age = .01; wake(); }, // a ring runs out from a click or tap
     leave() { s.wantPress = 0; s.tx = s.ty = 0; wake(); },
+    async drawn() { draw(); const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); while (!gl.isContextLost() && gl.clientWaitSync(f, 0, 0) === gl.TIMEOUT_EXPIRED) await new Promise((r) => setTimeout(r, 30)); }, // the first picture is really there
   };
 }
 

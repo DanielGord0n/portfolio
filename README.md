@@ -18,6 +18,10 @@ Edit the words in `pages/`, never in `site/*.html`: `tools/pages.mjs` adds the m
   `tools/shapes.py` and `tools/face.py`.
 - TellTours: `js/walk.js` moves the camera through `js/toronto.js` (Toronto from map data, plain WebGL2); `js/facts.js` is the fact check.
 - Guidepoint: `js/sort.js` is the page, `js/strands.js` draws the light, and `js/decide.js` runs a small language model (all-MiniLM-L6-v2, Apache 2.0) in a worker, `js/decider.js`.
+- MCG: `js/ask.js` is the page. `js/asker.js` runs the same language model and `js/find.js` picks one of the notes in `tools/model/notes.json`;
+  below a set closeness it picks none. After editing the notes, run `tools/model/notes.mjs` and `tools/model/voice.mjs`.
+- WellnessLiving: `js/servers.js` is the page and `js/yard.js` the server room (plain WebGL2).
+- Math: `js/zero.js` works out the totals and draws them.
 - Home: `js/pins.js` is the pin wall, `js/tiles.js` starts the real scene in each project picture when you point at it.
 
 The small shapes in the project list come from Phosphor Icons (MIT).

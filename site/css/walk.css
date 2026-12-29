@@ -1,7 +1,7 @@
 /* One screen: the city behind, everything you need to know in front */
 .view{position:relative;height:100vh;height:max(100svh,560px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.view:active{cursor:grabbing}.view p{user-select:text;-webkit-user-select:text}.nocity .view{cursor:auto}
 .still,.city,.scrim{position:absolute;inset:0;width:100%;height:100%}.still img{width:100%;height:100%;object-fit:cover;display:block}.city{opacity:0}.city.on{opacity:1;transition:opacity .5s}
-.scrim{background:linear-gradient(0deg,var(--bg) 44px,color-mix(in srgb,var(--bg) 78%,#0000) 140px,color-mix(in srgb,var(--bg) 58%,#0000) 260px,#0000 400px);pointer-events:none}
+.scrim{background:radial-gradient(ellipse 52vw 330px at 84% 100%,color-mix(in srgb,var(--bg) 82%,#0000) 45%,#0000),linear-gradient(0deg,var(--bg) 44px,color-mix(in srgb,var(--bg) 78%,#0000) 140px,color-mix(in srgb,var(--bg) 58%,#0000) 260px,#0000 400px);pointer-events:none}
 .front{position:absolute;inset:auto 0 0;padding:0 var(--pad) clamp(8px,1.6vh,18px);display:grid;grid-template-columns:auto minmax(0,36em);justify-content:space-between;align-items:end;gap:0 5vw}
 .front h1{font-size:clamp(4.4rem,min(11vw,24vh),14rem);line-height:.84}
 .beats{list-style:none;padding:0;display:grid}.beats li{grid-area:1/1;align-self:end;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}.beats li.on{opacity:1;visibility:visible;transition:opacity .4s}

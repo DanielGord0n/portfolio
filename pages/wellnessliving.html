@@ -1,6 +1,13 @@
-{"title":"WellnessLiving, by Daniel Gordon","description":"How I put an internal AI app into production on AWS and found out why its servers wouldn’t scale.","class":"plainpage","nav":"work","next":["/base-sequences","Math research","Three world records"]}
+{"title":"WellnessLiving, by Daniel Gordon","description":"How I put an internal AI app into production on AWS and found out why its servers wouldn’t scale. Send a rush of searches and see the problem.","class":"yardpage","js":["servers"],"css":["servers"],"nav":"work","next":["/base-sequences","Math research","Three world records"]}
 <main id="main">
-<section class="cover"><picture class="pic"><source media="(prefers-color-scheme:light)" srcset="/media/servers-light-1.webp"><img src="/media/servers-dark-1.webp" alt="A row of server racks." width="1600" height="1200" fetchpriority="high"></picture><div><h1>WellnessLiving</h1><p>I was a DevOps and cloud engineering intern from April to September 2026. I turned a prototype AI app into a running product on AWS, and found out why its search servers wouldn’t scale.</p></div></section>
+<section class="yard"><div class="pic"><picture><source media="(max-width:900px) and (prefers-color-scheme:light)" srcset="/media/line-near-light-1.webp"><source media="(max-width:900px)" srcset="/media/line-near-dark-1.webp"><source media="(prefers-color-scheme:light)" srcset="/media/line-light-1.webp"><img src="/media/line-dark-1.webp" alt="A line of waiting searches, drawn as amber balls, in front of eight servers. Only one server is running." width="1600" height="900" fetchpriority="high"></picture></div>
+<div class="what"><h1>WellnessLiving</h1><p>I was a DevOps and cloud engineering intern from April to September 2026. I turned a prototype AI app into a running product on AWS, and found out why its search servers wouldn’t scale.</p></div>
+<div class="play"><dl><div><dt>Searches waiting</dt><dd class="waiting">46</dd></div><div><dt>Servers running</dt><dd class="running">1</dd></div></dl>
+<p class="tells" aria-live="polite">Each ball is a search, and one server is keeping up.</p>
+<div class="do"><button type="button" class="btn live rush">Send a rush of searches</button><label class="flip"><input type="checkbox" role="switch" class="auto"><span>Start extra servers when it’s busy</span></label></div>
+<p class="small tap">You can also press a dark server to start it. This is a simple model, not the real system.</p></div>
+<noscript><p>The model needs JavaScript.</p></noscript>
+</section>
 <article class="story">
 <section class="facts three"><div><h2>What broke</h2><p>When too many searches wait in line, extra servers are supposed to start by themselves. The line was full and none came. I worked out why.</p></div><div><h2>From prototype to product</h2><p>The app was an internal tool that ran as a prototype. I set it up to run properly on AWS.</p></div><div><h2>Releases</h2><p>I also set it up so new versions go out by themselves.</p></div></section>
 </article>

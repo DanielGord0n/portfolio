@@ -39,3 +39,9 @@ First person, plain, short, no em dashes. Say only what is true and checked:
 
 Amber (`--lamp`, `--live` for text) means something is live, or that you can play with it: the story button, sliders, the message box,
 the answer the model picked, a word being spoken, the wall where you press it. Nothing else is amber. Links and the current page stay green.
+
+## One scene per project
+
+Each project page opens on its own scene, and no two share a layout: a city behind the words, a sentence with light running to a team,
+a face in the middle that answers, a server room with controls down the side, a full-width sheet over rows of signs. You can use every one,
+none of them needs scrolling, and the first screen always says what the project is and what I did. Made-up or simplified parts say so on the page.
