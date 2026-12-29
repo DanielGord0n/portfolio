@@ -12,8 +12,9 @@ node tools/write-up.mjs   # copy the sequences into the write-up page
 Vercel deploys `main`; settings and redirects from the old pages are in `vercel.json`.
 CSS and JavaScript carry `?v=N` in the page: raise it when they change. Give changed media a new file name.
 
-The wall at the top is `site/js/wall.js` (plain WebGL2). Its shapes are height maps in `site/media/wall/shapes.png`, made by
-`tools/shapes.py` and `tools/face.py`; the still pictures beside them are screenshots of the wall for browsers that can't run it.
+The wall behind the page is `site/js/wall.js` (plain WebGL2). Its shapes are height maps in `site/media/wall/shapes.png`, made by
+`tools/shapes.py` and `tools/face.py`; the still pictures beside them are for the first moment and for browsers without JavaScript.
+The small shapes in the project list come from Phosphor Icons (MIT).
 The face comes from one photo of me: the height map holds the depth in red and the photo's light and dark in green.
 The working example in each section is in `site/js/demos.js`.
 Typeface: Saira (SIL Open Font License, in `site/fonts`). Only add images whose licence allows them in a public repository.

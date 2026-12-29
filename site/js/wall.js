@@ -1,7 +1,8 @@
 // A wall of metal pins. Each pin is one number from a height map (media/wall/shapes.png); moving the numbers moves the pins.
-// Plain WebGL2, no library. Draws only while something moves.
-const N = 144;
-export const SHAPES = ['logo', 'telltours', 'guidepoint', 'recivity', 'avatars', 'records', 'cloud'];
+// Two more squares, live0 and live1, are filled by the demos. Plain WebGL2, no library. Draws only while something moves.
+export const N = 144;
+export const SHAPES = ['logo', 'telltours', 'guidepoint', 'recivity', 'avatars', 'records', 'cloud', 'bird', 'pill', 'medal', 'palette', 'house', 'crown', 'browser', 'boat', 'file', 'live0', 'live1'];
+const LIVE = SHAPES.length - 2;
 
 const FIELD = `#version 300 es
 precision highp float; precision highp sampler2D;
@@ -108,14 +109,16 @@ const viewProj = (eye, look, fov, asp) => {
   return o;
 };
 
-export async function wall(canvas, { src, still = false, onslow, solo = false, shape = 'logo' }) {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+export async function wall(cv, { src, still = false, onslow, solo = false, shape = 'logo' }) {
+  const gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) throw new Error('no webgl2');
   const im = new Image(); im.src = src; await im.decode();
   const prog = (a, b) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(h)); } gl.linkProgram(p); return { p, u: (n) => gl.getUniformLocation(p, n) }; };
   const A = prog(`#version 300 es\nvoid main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2.-1.,0,1); }`, FIELD), B = prog(VERT, FRAG);
   const tex = (f) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, f], [gl.TEXTURE_MAG_FILTER, f], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
-  const map = tex(gl.NEAREST); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+  const map = tex(gl.NEAREST); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N * SHAPES.length, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, im);
+  const live = [0, 1].map(() => ({ now: new Float32Array(N * N), want: new Float32Array(N * N), px: new Uint8Array(N * N * 4), busy: false, set: false }));
+  const flow = (k) => { let far = false; live.forEach((l, i) => { if (!l.busy) return; let m = 0; for (let j = 0; j < N * N; j++) { const g = l.want[j] - l.now[j]; if (g) { l.now[j] += Math.abs(g) < .004 ? g : g * k; m = Math.max(m, Math.abs(g)); } const o = j * 4; l.px[o] = l.now[j] * 255; l.px[o + 1] = l.now[j] < .5 && l.now[j] > .1 ? 150 : 255; } gl.bindTexture(gl.TEXTURE_2D, map); gl.texSubImage2D(gl.TEXTURE_2D, 0, (LIVE + i) * N, 0, N, N, gl.RGBA, gl.UNSIGNED_BYTE, l.px); l.busy = m > .004; far ||= l.busy; }); return far; };
   const field = tex(gl.LINEAR), fb = gl.createFramebuffer(), empty = gl.createVertexArray();
   const small = matchMedia('(max-width: 900px)').matches;
   const mesh = (seg, k) => { // full pins where the shape is, simpler ones around it
@@ -127,19 +130,19 @@ export async function wall(canvas, { src, still = false, onslow, solo = false, s
 
   const day = matchMedia('(prefers-color-scheme: light)'), sun = norm([-.52, .62, .70]), deep = 17;
   let W, H, gw, gh, at, focus, dist, tall, raf = 0, last = 0;
-  const s = { from: SHAPES.indexOf(shape), to: SHAPES.indexOf(shape), t: 1, mouth: 0, turn: 0, open: 0, press: 0, wantPress: 0, px: -999, py: -999, tx: 0, ty: 0, cx: 0, cy: 0 };
+  const s = { from: SHAPES.indexOf(shape), to: SHAPES.indexOf(shape), t: 1, mouth: 0, turn: 0, open: 0, press: 0, wantPress: 0, lift: 0, wantLift: 0, px: -999, py: -999, tx: 0, ty: 0, cx: 0, cy: 0 };
   const FOV = .42;
   const size = () => {
-    const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, small ? 2 : 1.5); W = canvas.width = Math.round(r.width * dpr); H = canvas.height = Math.round(r.height * dpr);
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, small ? 2 : 1.5); W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
     if (!r.width) return; tall = solo || r.width < 901; const asp = W / H;
     const viewH = solo ? Math.max(172, 172 / asp) : tall ? Math.max(168 / asp, 313) : Math.max(196, 320 / asp); dist = viewH / 2 / Math.tan(FOV / 2);
-    gw = Math.ceil(viewH * asp * (tall ? 1.35 : 1.22)) + 14; gh = Math.ceil(viewH * (tall ? 1.35 : 1.22)) + 10;
+    gw = Math.ceil(viewH * asp * (tall ? 1.35 : 1.22)) + 14; gh = Math.ceil(viewH * (tall ? 1.35 : 1.22)) + 22;
     at = solo ? [Math.round((gw - N) / 2), Math.round((gh - N) / 2)] : tall ? [Math.round((gw - N) / 2), Math.round(gh / 2 - viewH * .5 + 14)] : [Math.round(gw / 2 + viewH * asp * .5 - N - viewH * asp * .045), Math.round(gh / 2 - viewH * .5 + 11)];
     focus = [at[0] + N / 2 - gw / 2, gh / 2 - at[1] - N / 2];
     gl.bindTexture(gl.TEXTURE_2D, field); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gw, gh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, field, 0); wake();
   };
-  const camera = () => { const e = [focus[0] * .0 - dist * .24 + s.cx * 14, -dist * .16 + s.cy * 10, dist * .955]; return [e, viewProj(e, [0, 0, 0], FOV, W / H)]; };
+  const camera = () => { const y = tall ? 0 : s.lift * (focus[1] + 2), e = [-dist * .24 + s.cx * 14, y - dist * .16 + s.cy * 10, dist * .955]; return [e, viewProj(e, [0, y, 0], FOV, W / H), y]; };
   const draw = () => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, gw, gh); gl.disable(gl.DEPTH_TEST); gl.useProgram(A.p); gl.bindVertexArray(empty); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, map);
     gl.uniform2f(A.u('grid'), gw, gh); gl.uniform2f(A.u('at'), ...at); gl.uniform2f(A.u('ptr'), s.px, s.py); gl.uniform1f(A.u('from'), s.from); gl.uniform1f(A.u('to'), s.to); gl.uniform1f(A.u('t'), s.t); gl.uniform1f(A.u('press'), s.press); for (const k of ['mouth', 'turn', 'open']) gl.uniform1f(A.u(k), s[k]);
@@ -155,20 +158,38 @@ export async function wall(canvas, { src, still = false, onslow, solo = false, s
   const tick = (now) => {
     if (s.dead) return;
     const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-    s.t = Math.min(1, s.t + dt / 1.5); if (busy0 && dt > .001) { cost = cost * .85 + (now - prev) * .15; if (++n > 14 && cost > 70) { s.dead = 1; onslow?.(); return; } } prev = now; s.press += (s.wantPress - s.press) * Math.min(1, dt * 7); s.cx += (s.tx - s.cx) * Math.min(1, dt * 4); s.cy += (s.ty - s.cy) * Math.min(1, dt * 4);
-    draw();
-    const busy = s.t < 1 || Math.abs(s.press - s.wantPress) > .004 || Math.abs(s.tx - s.cx) + Math.abs(s.ty - s.cy) > .004;
+    s.t = Math.min(1, s.t + dt / 1.5); if (busy0 && dt > .001) { cost = cost * .85 + (now - prev) * .15; if (++n > 14 && cost > 70) { s.dead = 1; onslow?.(); return; } } prev = now; s.press += (s.wantPress - s.press) * Math.min(1, dt * 7); s.cx += (s.tx - s.cx) * Math.min(1, dt * 4); s.cy += (s.ty - s.cy) * Math.min(1, dt * 4); s.lift = still ? s.wantLift : s.lift + (s.wantLift - s.lift) * Math.min(1, dt * 3.5);
+    const moving = flow(still ? 1 : 1 - Math.exp(-dt * 9)); draw();
+    const busy = moving || s.t < 1 || Math.abs(s.lift - s.wantLift) > .002 || Math.abs(s.press - s.wantPress) > .004 || Math.abs(s.tx - s.cx) + Math.abs(s.ty - s.cy) > .004;
     busy0 = busy; raf = busy ? requestAnimationFrame(tick) : 0;
   };
   const wake = () => { if (!raf) { busy0 = false; last = performance.now(); raf = requestAnimationFrame(tick); } };
-  new ResizeObserver(size).observe(canvas); day.addEventListener('change', wake); size();
+  new ResizeObserver(size).observe(cv); day.addEventListener('change', wake); size();
   return {
     set(o) { Object.assign(s, o); wake(); },
     show(name) { const i = SHAPES.indexOf(name); if (i === s.to) return; s.from = s.t > .5 ? s.to : s.from; s.to = i; s.t = still ? 1 : 0; wake(); },
-    point(x, y) { // 0..1 across the canvas
-      s.tx = x - .5; s.ty = .5 - y; const [e] = camera(), z = norm(e), X = norm(cross([0, 1, 0], z)), Y = cross(z, X), k = Math.tan(FOV / 2), a = (x * 2 - 1) * k * W / H, b = (1 - y * 2) * k;
-      const d = z.map((v, i) => -v + X[i] * a + Y[i] * b), u = -e[2] / d[2]; s.px = e[0] + d[0] * u + gw / 2; s.py = gh / 2 - e[1] - d[1] * u; s.wantPress = 1; wake();
+    lift(v) { s.wantLift = v; wake(); }, // 0 keeps the shape high, as in the opening; 1 centres it
+    live(i, h) { const l = live[i]; l.want.set(h); if (!l.set) { l.set = true; l.now.set(h); } l.busy = true; wake(); },
+    move(box, alone) { if (cv.parentNode === box && solo === alone) return; box.append(cv); solo = alone; size(); },
+    ray(x, y, z) { // 0..1 across the canvas, to a pin at height z
+      const [e, , ly] = camera(), d0 = norm(sub(e, [0, ly, 0])), X = norm(cross([0, 1, 0], d0)), Y = cross(d0, X), k = Math.tan(FOV / 2), a = (x * 2 - 1) * k * W / H, b = (1 - y * 2) * k;
+      const d = d0.map((v, i) => -v + X[i] * a + Y[i] * b), u = (z - e[2]) / d[2]; return [e[0] + d[0] * u + gw / 2, gh / 2 - e[1] - d[1] * u];
     },
+    cell(x, y) { const p = this.ray(x, y, 9); return [p[0] - at[0], p[1] - at[1]]; },
+    point(x, y) { s.tx = x - .5; s.ty = .5 - y; [s.px, s.py] = this.ray(x, y, 0); s.wantPress = 1; wake(); },
     leave() { s.wantPress = 0; s.tx = s.ty = 0; wake(); },
   };
+}
+
+// The same shapes as flat dots, for browsers without WebGL2 or devices too slow for the wall.
+export async function flat(cv, src) {
+  const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = N * SHAPES.length; c.height = N; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+  const live = [0, 1].map(() => new Float32Array(N * N)); let name = 'logo', box = [0, 0, 1]; const day = matchMedia('(prefers-color-scheme: light)');
+  const paint = () => {
+    const r = cv.getBoundingClientRect(); if (!r.width) return; const d = Math.min(devicePixelRatio, 2), i = SHAPES.indexOf(name), p = i < LIVE ? g.getImageData(i * N, 0, N, N).data : null, h = (j) => (p ? p[j * 4] / 255 : live[i - LIVE][j]);
+    cv.width = r.width * d; cv.height = r.height * d; const o = cv.getContext('2d'), wide = r.width > r.height * 1.2, m = Math.min(r.width * (wide ? .46 : .94), r.height * (wide ? .78 : .94)); box = [wide ? r.width * .97 - m : (r.width - m) / 2, (r.height - m) / 2 + (wide ? 20 : 0), m]; o.scale(d, d);
+    for (let j = 0; j < N * N; j++) { const v = h(j); if (v < .06) continue; const x = j % N, y = j / N | 0, k = Math.max(0, Math.min(1, .72 + (v - h(Math.max(0, j - N - 1))) * 1.6)) * (p ? (day.matches && i === 4 ? 1.1 - p[j * 4 + 1] / 255 * .75 : p[j * 4 + 1] / 255) : 1) * (.45 + v * .55), q = day.matches ? [190 - 180 * k, 205 - 115 * k, 197 - 135 * k] : [30 + 205 * k, 48 + 192 * k, 40 + 198 * k]; o.fillStyle = `rgb(${q})`; o.fillRect(box[0] + x * m / N, box[1] + y * m / N, m / N * .82, m / N * .82); }
+  };
+  new ResizeObserver(paint).observe(cv); day.addEventListener('change', paint);
+  return { show(n) { name = n; paint(); }, live(i, v) { live[i].set(v); if (name === `live${i}`) paint(); }, set(o) { if (o.open !== undefined) { const n = o.open > .5 ? 'file' : 'recivity'; if (name !== n && (name === 'file' || name === 'recivity')) { name = n; paint(); } } }, move(b) { if (cv.parentNode !== b) { b.append(cv); paint(); } }, cell(x, y) { const r = cv.getBoundingClientRect(); return [(x * r.width - box[0]) / box[2] * N, (y * r.height - box[1]) / box[2] * N]; }, lift() {}, point() {}, leave() {} };
 }
