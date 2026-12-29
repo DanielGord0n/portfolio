@@ -4,11 +4,6 @@
   "type": "module",
   "scripts": {
     "start": "npx serve site",
-    "build": "esbuild src/main.js --bundle --minify --format=esm --external:/js/logo.js --outfile=site/js/site.js && esbuild src/logo.js --bundle --minify --format=esm --outfile=site/js/logo.js",
     "test": "node --test"
-  },
-  "devDependencies": {
-    "esbuild": "0.28.2",
-    "three": "0.188.0"
   }
 }

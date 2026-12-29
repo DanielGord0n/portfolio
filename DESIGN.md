@@ -2,20 +2,22 @@
 
 ## Idea
 
-Daniel builds AI that picks an option and says how sure it is, so the site does that. Visitors type what they need. A
-small model in the browser scores Daniel's work, and each project's row is as tall as the model is sure. In the type,
-size and width always carry a value: certainty in the opening, distance in TellTours. Never use them as decoration.
+AI turns numbers into things people recognize. The opening shows that: a wall of metal pins where every pin is one
+number from a height map. It forms the DG logo, then the shape of each project: the Colosseum for TellTours, one
+option ahead of the others for Guidepoint, a head for the avatars, the real BS(47,46) sequences, a vault door.
+The same wall can introduce each project further down.
 
 ## Rules
 
-- Every project gets its own composition, taken from what it does, and something real to try. No shared section template.
-- The model is real (`tools/train.py`, `src/model.js`). Below 40% it says it isn't sure and offers Daniel's email. Never
-  fake its numbers.
-- The DG logo is in 3D in the opening and its disc turns when the model decides. To be replaced by a Tripo model.
-- Any other 3D comes from Tripo, not from shapes built in code.
-- One family, Mona Sans, from expanded (small) to condensed (large). Rows have flat colours or real product images.
-- Dark and light follow the system setting. Check both. TellTours is night in dark and day in light.
-- No cards, pills, badges, tag lists, small capital labels, gradients as decoration or fade-ins on scroll.
+- Three colours: graphite, racing green, silver. Dark: silver shapes on green. Light: green shapes on silver. No other accents.
+- One family, Saira: condensed for headings, normal width for text. The original used Saira Condensed.
+- Ordinary navigation and scrolling. Who, what and where to click must be clear in two seconds, with no animation needed.
+- The wall is the only movement in the opening. It runs through the projects once, with a pause button, then answers the
+  pointer. The still image is complete alone, and takes over when WebGL is missing or slow.
+- Each project says the problem, what Daniel built and the result, with a number only where one is checked.
+- Projects lead with real footage or something to try, each composed around what it does. Older work goes in a compact list.
+- No fake dashboards, gauges, terminals, numbered labels, small capital labels, tag pills or rows of equal cards.
+- Dark and light follow the system setting. AA contrast, visible focus, keyboard, reduced motion.
 - Math is one project among the others. Guidepoint examples are invented and say so.
 
 ## Copy
