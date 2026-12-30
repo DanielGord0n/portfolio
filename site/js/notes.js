@@ -61,7 +61,7 @@ export const NOTES = [
   "page": "/mcg",
   "from": "MCG",
   "q": "What’s the hardest bug you’ve fixed?",
-  "a": "At MCG, only 1 question in 11 was getting any result. Thousands of files had been read in as gibberish. I fixed how they were read and tuned the search."
+  "a": "At MCG, only 1 question in 11 was getting any result. Thousands of stored passages had been saved as gibberish. I fixed how they were read and tuned the search."
  },
  {
   "id": "cloud",
@@ -110,6 +110,13 @@ export const NOTES = [
   "page": "/mcg",
   "from": "this page",
   "q": "How does this work?",
-  "a": "I’m a picture made of pins. A small model in your browser finds the note closest to your question, and your own device reads it out loud."
+  "a": "I’m a 3D copy of Daniel, made from photos. I answer from short notes about my work, and the voice is a computer’s."
+ },
+ {
+  "id": "hi",
+  "page": "/about",
+  "from": "About",
+  "q": "Hello",
+  "a": "Hi, I’m Daniel. Ask me about my work."
  }
 ];

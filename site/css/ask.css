@@ -1,18 +1,21 @@
-/* MCG: my face in the middle, what it is on the left, and what it says on the right */
-.talk{position:relative;min-height:100vh;min-height:max(100svh,580px);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) min(44vh,34vw) minmax(0,1fr);gap:0 2vw;padding:calc(var(--bar) + 1vh) var(--pad) 2.4vh}
-.talk .pic{position:absolute;inset:0 0 var(--desk,150px)}.talk .pic img,.talk .pic canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.talk .pic canvas{opacity:0}.talk .pic canvas.on{opacity:1;transition:opacity .5s}
-.talk .pic::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 86%,#0000) 24%,#0000 41%,#0000 59%,color-mix(in srgb,var(--bg) 86%,#0000) 76%),linear-gradient(0deg,var(--bg),#0000 14%)}
-.what,.answer{position:relative;align-self:center;padding-bottom:3vh}.answer{grid-column:3;min-height:min(46vh,20em)}
+/* MCG: I stand behind the counter in the middle, what it is on the left, and what I say on the right */
+.talk{--desk:148px;--me:min(50vw,calc((max(100svh,600px) - var(--bar) - var(--desk))*1.164));position:relative;min-height:100vh;min-height:max(100svh,600px);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) calc(var(--me)*.7) minmax(0,1fr);gap:0 2vw;padding:calc(var(--bar) + 1vh) var(--pad) 0;overflow:hidden}
+.talk .pic{grid-area:1/2;align-self:end;justify-self:center;position:relative;width:var(--me);aspect-ratio:1280/1100;margin:0 -50%}.talk .pic img,.talk .pic canvas{position:absolute;inset:0;width:100%;height:100%}.talk .pic canvas{opacity:0}.talk .pic canvas.on{opacity:1}.live .pic picture{opacity:0;transition:opacity 0s .1s}
+.what,.answer{position:relative;align-self:center;padding-bottom:3vh}.answer{grid-area:1/3;min-height:min(46vh,20em)}.what{grid-area:1/1}
 .what p{font-size:clamp(1.05rem,min(1.35vw,2.6vh),1.45rem);line-height:1.42;margin-top:1em;max-width:24em}
 .asked{color:var(--dim);font-size:clamp(1.05rem,min(1.35vw,2.6vh),1.45rem);line-height:1.35}
 .reply{font-weight:600;font-size:clamp(1.45rem,min(2.25vw,4.2vh),2.5rem);line-height:1.2;margin-top:.45em}.reply span{opacity:.5;transition:opacity .12s,color .12s}.reply .said{opacity:1}.talking .reply .said{color:var(--live)}
 .onto{margin-top:.3em}.onto[hidden]{display:block;visibility:hidden}
-.board{position:relative;grid-column:1/-1}
-.picks{display:flex;flex-wrap:wrap;gap:10px 12px}.picks button{flex:1 1 auto;font:600 1.0625rem/1.3 Familjen,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--live);border-radius:3px;padding:10px clamp(8px,1.05vw,16px);min-height:48px;cursor:pointer;transition:background .15s,color .15s}.picks button:hover{background:var(--lamp);color:var(--on-live)}
+.board{position:relative;grid-column:1/-1;margin:0 calc(var(--pad)*-1);padding:16px var(--pad) 18px;background:var(--low)}
+.picks{display:flex;flex-wrap:wrap;gap:10px 12px}.picks button{flex:1 1 auto;font:600 1.0625rem/1.3 Familjen,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--live);border-radius:3px;padding:10px clamp(6px,1vw,16px);min-height:48px;white-space:nowrap;cursor:pointer;text-wrap:balance;transition:background .15s,color .15s}.picks button:hover{background:var(--lamp);color:var(--on-live)}
 .own{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 20px;align-items:center;margin-top:12px}.own label{font-weight:600}.own div{display:flex;gap:10px}.own input{flex:1;min-width:0;font:400 1.0625rem Familjen,sans-serif;color:var(--ink);background:var(--bg);border:2px solid color-mix(in srgb,var(--ink) 55%,var(--bg));border-radius:3px;padding:8px 14px;min-height:48px}.own input::placeholder{color:var(--dim)}.own .note{min-width:15.5em}.quiet{min-width:7.6em;text-align:right}
 .talkpage h3{margin-top:1.3em;font-size:clamp(1.8rem,2.4vw,2.6rem)}
+@media(max-width:1360px) and (min-width:901px){.picks{gap:8px;flex-wrap:nowrap}.picks button{font-size:1rem;padding-inline:4px}}
+@media(max-width:1160px) and (min-width:901px){.talk{--desk:206px}.picks{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-height:680px) and (min-width:901px){.talk .what,.talk .answer{padding-bottom:0}}
+@media(max-width:340px){.next b{font-size:2.5rem}}
 @media(max-width:1240px) and (min-width:901px){.own .note{min-width:0;max-width:13em;line-height:1.25}}
 /* Phones: what it is, the face, then the questions right under it */
-@media(max-width:900px){.talk{display:flex;flex-direction:column;min-height:0;padding-top:calc(var(--bar) + 6px)}.talk .pic{position:relative;inset:auto;order:1;height:min(32svh,86vw);margin:14px calc(var(--pad)*-1) 0}.talk .pic::after{background:linear-gradient(0deg,var(--bg),#0000 16%,#0000 84%,var(--bg))}
-.what,.answer{align-self:stretch;padding:0}.what h1{font-size:min(15vw,5rem)}.what p{font-size:1.0625rem;margin-top:.5em;max-width:none}.answer{order:2;min-height:9.4em;margin-top:4px}.reply{font-size:1.4rem;margin-top:.2em}.board{order:3;margin-top:10px}.picks{gap:8px}.picks button{font-size:1rem;padding:9px 12px;flex:1 1 auto}.own{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.own label{grid-column:1}.own div{grid-column:1/-1}.quiet{grid-column:2;grid-row:1;padding:6px 0}.own .note{min-width:0;grid-column:1/-1}}
+@media(max-width:900px){.talk{--me:min(100vw,calc(38svh*1.164));display:flex;flex-direction:column;min-height:0;padding-top:calc(var(--bar) + 6px)}.talk .pic{order:1;align-self:center;margin:6px 0 0}
+.what,.answer{align-self:stretch;padding:0}.what h1{font-size:min(15vw,5rem)}.what p{font-size:1.0625rem;margin-top:.5em;max-width:none}.answer{order:2;background:var(--low);margin:0 calc(var(--pad)*-1);padding:16px var(--pad) 10px;min-height:11.6em}.reply{font-size:1.4rem;margin-top:.2em}.board{order:3;padding-top:4px}.picks{gap:8px}.picks button{font-size:1rem;padding:9px 12px;flex:1 1 auto;white-space:normal}.own{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.own label{grid-column:1}.own div{grid-column:1/-1}.quiet{grid-column:2;grid-row:1;padding:6px 0}.own .note{min-width:0;grid-column:1/-1}}
 @media(scripting:none){.answer,.board{display:none}}

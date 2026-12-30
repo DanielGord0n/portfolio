@@ -1,39 +1,42 @@
-// MCG: my face in pins answers questions out loud. A small model in this browser finds which of my notes answers yours.
-import { NOTES } from './notes.js?v=15';
-import { SAID, DUNNO } from './said.js?v=15';
-const $ = (q) => document.querySelector(q), el = (t, x = '') => Object.assign(document.createElement(t), { textContent: x }), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// MCG: a 3D me answers questions out loud. A small model in this browser finds which of my notes answers yours.
+import { NOTES } from './notes.js?v=16';
+import { SAID, DUNNO } from './said.js?v=16';
+const $ = (q) => document.querySelector(q), el = (t, x = '') => Object.assign(document.createElement(t), { textContent: x });
 const stage = $('.talk'), box = $('.talk .pic'), asked = $('.asked'), reply = $('.reply'), more = $('.onto'), hint = $('.own .note'), own = $('#ask'), quiet = $('.quiet'), picks = [...document.querySelectorAll('.picks button')];
 
-/* The face. It turns towards the pointer, and its mouth follows the sound. */
-let w = null;
+/* Me. The still picture is there first, and the 3D one takes its place in the same pose. I look at whatever you're pointing at. */
+let p = null;
 (async () => {
-  if (still) return; document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 150)))); // the still picture first
-  const cv = el('canvas'); cv.setAttribute('aria-hidden', 'true'); box.append(cv); const off = () => { cv.remove(); w = null; };
-  try { const { wall } = await import('./wall.js?v=15'), api = await wall(cv, { src: '/media/wall/shapes-3.png', solo: true, wide: 1440 / 640, shape: 'avatars', onslow: off }); await api.drawn(); if (!cv.isConnected) return; w = api; cv.classList.add('on'); } catch { return off(); }
-  if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect(); w?.point((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }, { passive: true }); stage.addEventListener('pointerleave', () => w?.leave());
+  document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); if (navigator.connection?.saveData) return;
+  try { const { person } = await import('./person.js?v=16'), q = person(box); await q.ready; p = q; stage.classList.add('live'); q.feel('smile', 2.2); q.canvas.addEventListener('webglcontextlost', () => { p = null; stage.classList.remove('live'); }); } catch { stage.classList.remove('live'); box.querySelector('canvas')?.remove(); }
 })();
+stage.addEventListener('pointermove', (e) => p?.look(e.clientX, e.clientY), { passive: true });
+const lookAt = (n) => { const r = n.getBoundingClientRect(); p?.look(r.left + r.width / 2, r.top); };
+[...picks, own].forEach((n) => n.addEventListener('focus', () => lookAt(n))); own.addEventListener('input', () => lookAt(own));
 
-/* Speaking: the recording plays, each word lights up when it's said, and the loudness opens the mouth. With the sound off, it runs on a clock. */
-const sound = new Audio(); let turn = 0, muted = false, mouth = 0;
+/* Speaking: the recording plays, the mouth follows its sounds, and each word lights up when it's said. With the sound off, it runs on a clock. */
+const alone = new Audio(); let turn = 0, muted = false;
+const link = (note) => { const a = more.firstElementChild; more.hidden = false; a.href = !note ? 'mailto:gordondan2@gmail.com' : note.page === '/mcg' ? '#more' : note.page; a.textContent = !note ? 'Email me' : note.id === 'how' ? 'How it works' : note.page === '/mcg' ? 'More below' : note.id === 'mail' ? 'Go to Contact' : `More on the ${note.from} page`; };
 const say = async (id, question) => {
-  const me = ++turn, note = NOTES.find((n) => n.id === id), text = note ? note.a : DUNNO, { t, loud } = SAID[note ? id : 'dunno']; sound.pause();
-  asked.textContent = question; reply.replaceChildren(...text.split(' ').map((x) => el('span', `${x} `))); more.hidden = false; const a = more.firstElementChild; a.href = note ? note.page : 'mailto:gordondan2@gmail.com'; a.textContent = !note ? 'Email me' : note.id === 'how' ? 'How it works' : note.page === '/mcg' ? 'More below' : note.id === 'mail' ? 'Go to Contact' : `More on the ${note.from} page`; if (note?.page === '/mcg') a.href = '#more';
-  const spans = [...reply.children]; sound.src = `/audio/mcg/${note ? id : 'dunno'}-1.mp3`; sound.muted = muted; const heard = await sound.play().then(() => true, () => false); if (me !== turn) return;
-  const from = performance.now(), end = loud.length / 25; stage.classList.add('talking');
-  const step = () => {
-    if (me !== turn) return; const now = heard ? sound.currentTime : (performance.now() - from) / 1000, over = heard ? sound.ended : now > end; spans.forEach((s, i) => s.classList.toggle('said', over || t[i] <= now + .04));
-    const k = over ? 0 : +loud[Math.floor(now * 25)] / 9 || 0; mouth += (k - mouth) * .45; w?.set({ mouth: over ? 0 : Math.min(1, mouth * 1.15) }); if (over) { mouth = 0; stage.classList.remove('talking'); } else requestAnimationFrame(step);
-  };
-  step();
+  const me = ++turn, note = NOTES.find((n) => n.id === id), key = note ? id : 'dunno', text = note ? note.a : DUNNO, { t, loud } = SAID[key]; alone.pause(); p?.hush();
+  asked.textContent = question; reply.replaceChildren(...text.split(' ').map((x) => el('span', `${x} `))); link(note); stage.classList.add('talking');
+  const top = box.getBoundingClientRect().top; if (top < 0 || reply.getBoundingClientRect().bottom > innerHeight) scrollBy({ top: top - 64 });
+  const spans = [...reply.children], light = (now) => { if (me === turn) spans.forEach((s, i) => s.classList.toggle('said', t[i] <= now + .04)); };
+  if (p) await p.say(key, { muted, loud, each: light });
+  else { // no 3D here: the words and the recording still work
+    alone.src = `/audio/mcg/${key}-1.mp3?v=16`; alone.muted = muted; const heard = await alone.play().then(() => true, () => false), from = performance.now();
+    while (me === turn) { const now = heard ? alone.currentTime : (performance.now() - from) / 1000; light(now); if (heard ? alone.ended : now > loud.length / 25) break; await new Promise(requestAnimationFrame); }
+  }
+  if (me !== turn) return; spans.forEach((s) => s.classList.add('said')); stage.classList.remove('talking');
 };
 picks.forEach((b) => b.addEventListener('click', () => { own.value = ''; say(b.dataset.id, b.textContent); }));
-quiet.addEventListener('click', () => { muted = !muted; sound.muted = muted; quiet.textContent = muted ? 'Turn sound on' : 'Turn sound off'; });
+quiet.addEventListener('click', () => { muted = !muted; alone.muted = muted; if (p) p.sound.muted = muted; quiet.textContent = muted ? 'Turn sound on' : 'Turn sound off'; });
 
 /* Your own question. The model loads the first time you click into the box. */
 let worker = null, ready = false, waiting = '', last = 0;
-const send = () => { const q = own.value.trim(); if (!q) return own.focus(); start(); if (!ready) { waiting = q; return; } waiting = ''; worker.postMessage([++last, q]); };
+const send = () => { const q = own.value.trim(); if (!q) return own.focus(); start(); p?.feel('think', 8); if (!ready) { waiting = q; return; } waiting = ''; worker.postMessage([++last, q]); };
 const start = () => {
-  if (worker) return; hint.textContent = 'Loading the model'; worker = new Worker('/js/asker.js?v=15', { type: 'module' });
+  if (worker) return; hint.textContent = 'Loading the model'; worker = new Worker('/js/asker.js?v=16', { type: 'module' });
   worker.onmessage = ({ data: [kind, a, id] }) => {
     if (kind === 'load') hint.textContent = `Loading the model, ${Math.round(a * 100)}%`;
     else if (kind === 'ready') { ready = true; hint.textContent = 'It’s running here. Your question stays in your browser.'; if (waiting) send(); }
