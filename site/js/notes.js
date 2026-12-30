@@ -75,7 +75,7 @@ export const NOTES = [
   "page": "/base-sequences",
   "from": "Math research",
   "q": "What are the world records?",
-  "a": "I wrote a search that ran on Canada’s national supercomputers and found the first known examples of three base sequences. The paper is submitted, and it hasn’t been peer reviewed yet."
+  "a": "I built a search that ran on Canada’s national supercomputers and found the first known examples of three base sequences. The paper is submitted, and it hasn’t been peer reviewed yet."
  },
  {
   "id": "langs",

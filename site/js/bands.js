@@ -1,5 +1,5 @@
 // The five projects on the home page. One is open at a time, and its own scene runs in it: these are the real scenes, not videos.
-import { slide } from './slide.js?v=16'; import { traffic } from './traffic.js?v=16'; import { trays } from './trays.js?v=16'; import { MAIL } from './mail.js?v=16'; import { SEQUENCES } from './sequences.js?v=16';
+import { slide } from './slide.js?v=19'; import { traffic } from './traffic.js?v=19'; import { trays } from './trays.js?v=19'; import { MAIL } from './mail.js?v=19'; import { SEQUENCES } from './sequences.js?v=19';
 const $$ = (q) => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, calm = still || navigator.connection?.saveData, light = matchMedia('(prefers-color-scheme: light)'), mouse = matchMedia('(hover: hover) and (pointer: fine)').matches, wide = matchMedia('(min-width: 901px)');
 const canvas = (box) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); box.append(c); return c; };
 
@@ -7,7 +7,7 @@ const canvas = (box) => { const c = document.createElement('canvas'); c.setAttri
 const city = (box) => { // TellTours: the camera follows you around the harbour
   let c = null, cv, raf = 0, on = false, last = 0, clock = 12, used = 0, x = .5, a = 0, slow = 0, dead = false; const tick = (now) => { raf = 0; if (!on) return; if (now - used < 5000) raf = requestAnimationFrame(tick); const dt = Math.min(.1, (now - last) / 1000), ease = Math.min(1, Math.max(0, (5000 - now + used) / 1200)); last = now; clock += dt * ease; a += ((mouse ? (x - .5) * -34 : Math.sin(clock * .25) * 9) - a) * (1 - Math.exp(-dt * 3)); if (dt > .06 && ++slow > 12) { dead = true; cv.classList.remove('on'); return stop(); } const r = a * Math.PI / 180, s = Math.sin(r), k = Math.cos(r); c.draw({ eye: [-330 * k + 1330 * s, -330 * s - 1330 * k, 40], at: [40 * k, 40 * s, 190], fov: .7, sx: wide.matches ? -.3 : 0, sy: wide.matches ? -.12 : .05, night: light.matches ? 0 : 1, time: clock }); };
   const stop = () => { on = false; cancelAnimationFrame(raf); };
-  return { async start() { if (dead || on) return; on = true; if (!c) { cv = canvas(box); try { const m = await import('./toronto.js?v=16'); c = m.toronto(cv, await m.read('/media/toronto-1.bin.gz'), true); } catch { dead = true; return stop(); } } if (!on) return; last = used = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); cv.classList.add('on'); }, stop, move(u) { x = u; used = performance.now(); if (!raf && on) { last = used; raf = requestAnimationFrame(tick); } } };
+  return { async start() { if (dead || on) return; on = true; if (!c) { cv = canvas(box); try { const m = await import('./toronto.js?v=19'); c = m.toronto(cv, await m.read('/media/toronto-1.bin.gz'), true); } catch { dead = true; return stop(); } } if (!on) return; last = used = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); cv.classList.add('on'); }, stop, move(u) { x = u; used = performance.now(); if (!raf && on) { last = used; raf = requestAnimationFrame(tick); } } };
 };
 const mail = (box) => { // Guidepoint: the model gets stricter and looser, and slips move to a person and back
   const el = box.querySelector('.trays'), t = trays(el); (innerWidth < 640 ? MAIL.slice(0, 7) : MAIL).forEach(([m, p]) => t.add(m, p)); t.need(.6); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('ready'))); let timer = 0, k = 0; const TRY = [.9, .99, .9, .3, .6];
@@ -15,7 +15,7 @@ const mail = (box) => { // Guidepoint: the model gets stricter and looser, and s
 };
 const face = (box) => { // MCG: the 3D me looks at you
   const me = box.querySelector('.stand'); let p = null, busy = false;
-  return { async start() { if (p || busy) return p?.feel('smile', 2); busy = true; try { const { person } = await import('./person.js?v=16'), q = person(me); await q.ready; p = q; me.classList.add('live'); p.feel('smile', 2.4); } catch { me.querySelector('canvas')?.remove(); } }, stop() {}, move(x, y) { const r = box.getBoundingClientRect(); p?.look(r.left + x * r.width, r.top + y * r.height); } };
+  return { async start() { if (p || busy) return p?.feel('smile', 2); busy = true; try { const { person } = await import('./person.js?v=19'), q = person(me); await q.ready; p = q; me.classList.add('live'); p.feel('smile', 2.4); } catch { me.querySelector('canvas')?.remove(); } }, stop() {}, move(x, y) { const r = box.getBoundingClientRect(); p?.look(r.left + x * r.width, r.top + y * r.height); } };
 };
 const queue = (box) => { // WellnessLiving: the extra servers start and the line clears, then they stop and it builds up again
   const t = traffic(box.querySelector('canvas')); let timer = 0; return { start() { clearTimeout(timer); timer = setTimeout(() => { t.extra(true); timer = setTimeout(() => t.extra(false), 3000); }, 1100); }, stop() { clearTimeout(timer); t.extra(false); }, move() {} };

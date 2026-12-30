@@ -1,7 +1,7 @@
 // The home page's opening and the MCG page: a 3D me answers questions out loud. A small model in this browser finds which of my notes answers yours.
-import { NOTES } from './notes.js?v=16';
-import { SAID, DUNNO } from './said.js?v=16';
-import { timing, guess } from './speech.js?v=16';
+import { NOTES } from './notes.js?v=19';
+import { SAID, DUNNO } from './said.js?v=19';
+import { timing, guess } from './speech.js?v=19';
 const $ = (q) => document.querySelector(q), el = (t, x = '') => Object.assign(document.createElement(t), { textContent: x });
 const stage = $('.talk'), box = $('.talk .pic'), home = document.body.classList.contains('home'), asked = $('.asked'), reply = $('.reply'), more = $('.onto'), hint = $('.own .note'), own = $('#ask'), quiet = $('.quiet'), picks = [...document.querySelectorAll('.picks button')];
 
@@ -9,7 +9,7 @@ const stage = $('.talk'), box = $('.talk .pic'), home = document.body.classList.
 let p = null;
 (async () => {
   document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); if (navigator.connection?.saveData) return stage.dispatchEvent(new Event('nome'));
-  try { const { person } = await import('./person.js?v=16'), q = person(box); await q.ready; p = q; stage.classList.add('live'); stage.dispatchEvent(new CustomEvent('me', { detail: q })); if (!home) q.feel('smile', 2.2); q.canvas.addEventListener('webglcontextlost', () => { p = null; stage.classList.remove('live'); }); } catch { stage.dispatchEvent(new Event('nome')); stage.classList.remove('live'); box.querySelector('canvas')?.remove(); }
+  try { const { person } = await import('./person.js?v=19'), q = person(box, { open: home ? .6 : 1 }); await q.ready; p = q; stage.classList.add('live'); stage.dispatchEvent(new CustomEvent('me', { detail: q })); if (!home) q.feel('smile', 2.2); q.canvas.addEventListener('webglcontextlost', () => { p = null; stage.classList.remove('live'); }); } catch { stage.dispatchEvent(new Event('nome')); stage.classList.remove('live'); box.querySelector('canvas')?.remove(); }
 })();
 stage.addEventListener('pointermove', (e) => p?.look(e.clientX, e.clientY), { passive: true });
 const lookAt = (n) => { const r = n.getBoundingClientRect(); p?.look(r.left + r.width / 2, r.top); };
@@ -31,7 +31,7 @@ const tell = async (question, note, what, run) => {
   }
   if (me !== turn) return; spans.forEach((s) => s.classList.add('said')); stage.classList.remove('talking');
 };
-const say = (id, question) => { const note = NOTES.find((n) => n.id === id), key = note ? id : 'dunno'; return tell(question, note, { text: note ? note.a : DUNNO, ...SAID[key], src: `/audio/mcg/${key}-1.mp3?v=16` }, (q, o) => q.say(key, o)); };
+const say = (id, question) => { const note = NOTES.find((n) => n.id === id), key = note ? id : 'dunno'; return tell(question, note, { text: note ? note.a : DUNNO, ...SAID[key], src: `/audio/mcg/${key}-1.mp3?v=19` }, (q, o) => q.say(key, o)); };
 picks.forEach((b) => b.addEventListener('click', () => { own.value = ''; say(b.dataset.id, b.textContent); }));
 quiet.addEventListener('click', () => { muted = !muted; alone.muted = muted; if (p) p.sound.muted = muted; quiet.textContent = muted ? 'Turn sound on' : 'Turn sound off'; });
 
@@ -51,7 +51,7 @@ const write = async (q) => {
 const local = () => { const q = own.value.trim(); if (!q) return; start(); p?.feel('think', 8); if (!ready) { waiting = q; return; } waiting = ''; worker.postMessage([++last, q]); };
 const send = async () => { const q = own.value.trim(); if (!q) return own.focus(); if (await online()) { try { return await write(q); } catch { server = Promise.resolve(false); explain(false); hint.textContent = 'Using my short notes for now.'; } } local(); };
 const start = () => {
-  if (worker) return; hint.textContent = 'Loading the model'; worker = new Worker('/js/asker.js?v=16', { type: 'module' });
+  if (worker) return; hint.textContent = 'Loading the model'; worker = new Worker('/js/asker.js?v=19', { type: 'module' });
   worker.onmessage = ({ data: [kind, a, id] }) => {
     if (kind === 'load') hint.textContent = `Loading the model, ${Math.round(a * 100)}%`;
     else if (kind === 'ready') { ready = true; hint.textContent = 'It’s running here. Your question stays in your browser.'; if (waiting) local(); }

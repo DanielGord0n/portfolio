@@ -1,5 +1,5 @@
 // The home page's opening. A wall of metal pins makes my face, then the pins sink and the 3D me is standing there.
-import { wall, flat } from './wall.js?v=16';
+import { wall, flat } from './wall.js?v=19';
 const $ = (q) => document.querySelector(q), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const box = $('.wallbox'), hero = $('.hero'), me = $('.hero .pic'), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // where the pins' face goes, so it sits exactly where my real one will: tile point 71.8, 84.5 is the middle of my face
