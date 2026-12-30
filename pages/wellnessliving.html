@@ -1,4 +1,4 @@
-{"title": "WellnessLiving, by Daniel Gordon", "description": "How I put an internal AI app into production on AWS and worked out why the company’s search servers had stopped scaling. Draw your own traffic and see the problem.", "class": "yardpage", "js": ["servers"], "css": ["servers"], "nav": "work", "next": ["/base-sequences", "Math research", "Three world records"]}
+{"title": "WellnessLiving, by Daniel Gordon", "description": "How I put an internal AI app into production on AWS and worked out why the company’s search servers had stopped scaling. Draw your own traffic and see the problem.", "class": "yardpage", "js": ["servers"], "css": ["servers"], "nav": "work", "next": ["/base-sequences", "Math research", "Three new base sequences"]}
 <main id="main">
 <section class="day pic">
 <div class="top"><h1>WellnessLiving</h1><p>I was a DevOps and cloud engineering intern from April to September 2026. I took an internal AI app from prototype to production on AWS, and worked out why the company’s search servers had stopped scaling.</p></div>
@@ -10,7 +10,7 @@
 </section>
 <article class="story">
 <section class="lead"><p class="big">A search queue had grown to nine times the limit that should have started more servers. None had started.</p>
-<div><p>The extra servers and the thing that was meant to start them were each waiting for the other, so nothing moved. I traced it while I was comparing two AI tools for running infrastructure on live incidents.</p></div></section>
+<div><p>KEDA, the autoscaler meant to add servers as the queue grows, and the new servers were each waiting for the other. It was a deadlock, so nothing moved. I traced it during a comparison of two AI DevOps tools, which we ran on live incidents across eight AWS accounts.</p></div></section>
 <section class="built"><h2>The app I put into production</h2>
 <figure><svg viewBox="0 0 1120 250" role="img" aria-label="A code change is built and released automatically to the app, which sits between a load balancer and a database.">
 <g class="wire"><path d="M150 70H262M490 70H602M830 70H942"/><path d="M716 184V116"/><path d="M490 215H602"/></g>
@@ -22,6 +22,6 @@
 <g class="box"><rect x="0" y="70" width="172" height="72"/><rect x="0" y="186" width="172" height="72" class="main"/><rect x="0" y="302" width="172" height="72"/><rect x="206" y="70" width="154" height="72"/><rect x="206" y="186" width="154" height="72"/></g>
 <g class="word"><text x="0" y="22">Employees</text><text x="16" y="102">Load balancer</text><text x="16" y="125" class="sub">AWS ALB</text><text x="16" y="218" class="on">The AI app</text><text x="16" y="241" class="sub on">containers on ECS</text><text x="16" y="334">Database</text><text x="16" y="357" class="sub">RDS</text><text x="222" y="112">Code change</text><text x="222" y="217">Built and</text><text x="222" y="238">released</text></g>
 </svg></figure>
-<p>It had only run as a proof of concept. I wrote all of this as code in Terraform, and fixed the release pipeline so that a change goes live without anyone doing it by hand. That was the project’s first fully automatic release.</p></section>
+<p>It had only run as a proof of concept. I wrote all of this as code in Terraform, and fixed five faults in how the release pipeline signs in to AWS, so a change goes live without anyone doing it by hand. That was the project’s first fully automatic release.</p></section>
 </article>
 </main>

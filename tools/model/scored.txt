@@ -1,0 +1,120 @@
+IT|The wifi keeps dropping in meeting room 4
+IT|My screen went black halfway through a call
+IT|Can someone reset my two-factor code?
+IT|The site shows a 500 error when I save
+IT|I need access to the shared drive
+IT|Outlook won’t open since the update
+IT|Export to Excel gives me an empty file
+IT|My keyboard types the wrong letters
+IT|I’m locked out of my account
+IT|The app is really slow this morning
+IT|How do I connect to the VPN from home?
+IT|The camera doesn’t work in video calls
+IT|I deleted a folder by accident, can you get it back?
+IT|Notifications stopped arriving on my phone
+IT|I got an email that looks like phishing
+IT|Can you install Python on my work laptop?
+IT|The login page just reloads
+IT|My mouse is broken
+IT|Search returns nothing even for my own name
+IT|The dashboard hasn’t updated since Tuesday
+IT|My badge doesn’t open the front door
+IT|I can’t download my receipt, the button does nothing
+IT|The demo environment is down
+IT|I started today and my laptop isn’t set up
+Billing|I was billed after I cancelled
+Billing|Can I pay by bank transfer?
+Billing|The tax on this invoice looks wrong
+Billing|Please change the card on our account
+Billing|Why did my bill go up this month?
+Billing|I need a receipt for March
+Billing|You refunded the wrong amount
+Billing|Our purchase order number is missing from the invoice
+Billing|When is the next payment due?
+Billing|Can we switch from monthly to yearly payments?
+Billing|There’s a charge I don’t recognise
+Billing|Please send the invoice to our accountant
+Billing|My payment failed but the money left my bank
+Billing|Do you charge VAT for customers in Germany?
+Billing|We paid twice for the same seat
+Billing|I’d like my deposit back
+Billing|Can you extend our payment deadline by a week?
+Billing|The discount you promised isn’t on the bill
+Billing|How do I update our billing address?
+Billing|Cancel my subscription and refund the rest
+Billing|We’ve been charged for users who left last year
+Billing|Is the late fee negotiable?
+Billing|What does this 40 dollar line mean?
+Billing|My statement and my invoice don’t match
+Sales|Do you have a plan for schools?
+Sales|We’re comparing you with two other tools
+Sales|How much is it for a team of 200?
+Sales|Can I talk to someone about buying this?
+Sales|Is there a discount for charities?
+Sales|Could we get a trial for next month?
+Sales|Does it work with Salesforce?
+Sales|What’s the difference between Pro and Business?
+Sales|We’d like to add another department
+Sales|Can you send me a quote?
+Sales|Do you sell in Canada?
+Sales|I saw your talk and want to know more about the product
+Sales|Our contract ends in June, what are our options?
+Sales|Is there a free version?
+Sales|We need it for 12 offices
+Sales|Who do I speak to about a partnership?
+Sales|Can you show my manager how it works?
+Sales|Do you offer training with the big plan?
+Sales|We’re ready to sign
+Sales|How soon could we start?
+Sales|What would it cost to upgrade?
+Sales|Do bigger teams pay less per person?
+Sales|Can we keep our price if we grow?
+Sales|Would this suit a small law firm?
+Hiring|Are you still looking for a designer?
+Hiring|I sent my resume last week, any news?
+Hiring|Can I move my interview to Thursday?
+Hiring|Do you take interns in the summer?
+Hiring|What should I bring to the interview?
+Hiring|I’d like to withdraw my application
+Hiring|Is the engineering job remote?
+Hiring|Who will I be meeting on Monday?
+Hiring|My friend would be great for the support role
+Hiring|What’s the salary for the analyst position?
+Hiring|I haven’t heard back since the second round
+Hiring|Do you sponsor visas?
+Hiring|Can I apply for two roles at once?
+Hiring|When does the graduate programme open?
+Hiring|I accept, where do I sign?
+Hiring|Could I get feedback on why I was rejected?
+Hiring|Is the job in Toronto still open?
+Hiring|My start date needs to change
+Hiring|Do I need a degree for this role?
+Hiring|Here are my references
+Hiring|The video interview link doesn’t work
+Hiring|Are you hiring in sales?
+Hiring|How many interviews are there?
+Hiring|Can I speak to someone about working there?
+A person|There’s a leak in the kitchen
+A person|Thanks, that’s everything
+A person|My colleague is being rude to me
+A person|The heating is off again
+A person|I want to sue you
+A person|Someone parked in my spot
+A person|Happy birthday to the whole team!
+A person|A journalist wants a comment by noon
+A person|I found a wallet in the lobby
+A person|Please delete all the data you hold on me
+A person|The fire alarm is beeping
+A person|Hello?
+A person|You’re the worst company I’ve ever dealt with
+A person|Can I book the big room for a party?
+A person|The coffee machine is empty
+A person|I feel unsafe walking to the station at night
+A person|Is the office open on the holiday?
+A person|asdfgh
+A person|Tell Maria I’m running late
+A person|My mother is in hospital, I’ll be away this week
+A person|What do you think about the election?
+A person|The lift is stuck between floors
+A person|Can you recommend a good dentist?
+A person|A package came for someone who doesn’t work here
