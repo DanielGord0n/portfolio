@@ -1,5 +1,5 @@
 // Runs the model away from the page: a message comes in, who fits it goes out.
-import { fetchModel } from './decide.js?v=32'; import { match, asks } from './match.js?v=32'; import { KNOWN } from './known.js?v=32';
+import { fetchModel } from './decide.js?v=33'; import { match, asks } from './match.js?v=33'; import { KNOWN } from './known.js?v=33';
 let model = null; const m = match(KNOWN);
 fetchModel((k) => postMessage(['load', k])).then((x) => { model = x; postMessage(['ready']); }, () => postMessage(['fail']));
 onmessage = ({ data: [id, text] }) => { if (!model) return; const e = model.embed(text); postMessage(['who', id, asks(KNOWN, e), m.score(e)]); };

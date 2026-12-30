@@ -1,5 +1,5 @@
 // WellnessLiving: draw a day of traffic and see what one stuck server does to the line, then let the others start.
-import { traffic, MOST, STEPS } from './traffic.js?v=32';
+import { traffic, MOST, STEPS } from './traffic.js?v=33';
 const $ = (q) => document.querySelector(q), cv = $('.chart canvas'), tally = $('.tally'), fix = $('.fix'), back = $('.back'), worst = $('.worst'), hour = $('.hour'), num = (v) => (Math.round(v) * 10).toLocaleString('en-CA'); let on = false;
 // The number goes inside the queue, as close to its deepest part as it fits. If it fits nowhere inside, it goes in the space underneath.
 let waiting = null;
