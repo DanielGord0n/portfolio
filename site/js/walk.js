@@ -1,5 +1,5 @@
 // The TellTours page: Toronto in 3D behind one screen. It moves when you press a button or drag it, never from scrolling.
-import { read, toronto } from './toronto.js?v=24';
+import { read, toronto } from './toronto.js?v=25';
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, day = matchMedia('(prefers-color-scheme: light)');
 const SAID = [[0.12,0.39,0.93,1.47,1.68,2.37,2.52,3.2,3.88,4.71,5.17,5.55,5.93,6.15,6.38,6.61,6.83,7.52,7.85,8.18,8.57,8.74],[9.89,10.4,10.91,11.08,11.59,12.1,12.44,13.03,13.29,13.63,13.97,14.73,15.16,15.92],[16.77,17.04,17.46,17.88,18.16,18.79,19.07,19.34,19.83,20.18,20.67,20.95,21.44,21.59,21.79,22.05,22.31,22.51,22.87,23.18,23.38,23.74,24.18,24.34,24.45,24.72]]; // when each word of a stop is spoken in media/tower-story.mp3
 const view = $('.view'), cv = $('.city'), beats = $$('.beats li'), stops = $$('.stops [aria-pressed]'), tour = $('.tour'), hour = $('.hour input');
@@ -9,9 +9,9 @@ document.body.classList.add('moves');
 // Each stop: where the camera is, what it looks at, how wide it sees, how far the picture moves right and up to clear the words, and what a drag turns around.
 const STOPS = [
   { eye: [-330, -1330, 40], at: [40, 0, 190], fov: .7, x: .06, y: .11 },
-  { eye: [84, -106, 580], at: [0, 0, 462], fov: .8, x: .12, y: .16 },
+  { eye: [141, -254, 520], at: [0, 0, 479], fov: .8, x: .12, y: .16 },
   { eye: [14, 6, 330.5], at: [170, 233, 60], fov: 1.05, x: 0, y: .2, own: true },
-  { eye: [27, -22, 362], at: [60, 120, 318], fov: .95, x: 0, y: .22, own: true },
+  { eye: [25.6, -9.5, 359.8], at: [10, 40, 346], fov: .95, x: 0, y: .2, own: true },
 ];
 const polar = ({ eye: [x, y, z] }) => [Math.atan2(y, x), Math.hypot(x, y), z];
 let c = null, at = 0, q = { ...STOPS[0] }, trip = null, turn = 0, wantTurn = 0, lean = 0, wantLean = 0, raf = 0, last = 0, clock = 0, seenNow = true, playing = false, night = day.matches ? 0 : 1, wantNight = night;
@@ -36,7 +36,7 @@ const tick = (now) => {
 const wake = () => { used = performance.now(); if (!raf && c && seenNow) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 const show = (i) => beats.forEach((b, k) => b.classList.toggle('on', k === i)), mark = (i) => stops.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 // with no 3D, each stop has its own picture
-const NAME = ['', 'antenna', 'floor', 'edge'], photo = $('.view picture img'), first = [...$$('.view picture source')]; const picture = () => { const n = NAME[at], mode = wantNight > .5 ? 'dark' : 'light'; photo.src = n ? `/media/stop-${n}-${mode}-${n === 'floor' ? 2 : 1}.webp` : `/media/toronto-${innerWidth <= 900 ? 'small-' : ''}${mode}-2.webp`; first.forEach((s) => s.remove()); };
+const NAME = ['', 'antenna', 'floor', 'edge'], photo = $('.view picture img'), first = [...$$('.view picture source')]; const picture = () => { const n = NAME[at], mode = wantNight > .5 ? 'dark' : 'light'; photo.src = n ? `/media/stop-${n}-${mode}-2.webp` : `/media/toronto-${innerWidth <= 900 ? 'small-' : ''}${mode}-2.webp`; first.forEach((s) => s.remove()); };
 const go = (i, time = 3) => {
   mark(i); wantTurn = 0; clearTimeout(go.t); if (at === i) return show(i); at = i; if (!c && document.body.classList.contains('nocity')) picture();
   if (!c || still) { q = STOPS[i]; show(i); return wake(); } trip = { from: { ...q }, to: STOPS[i], u: 0, time }; show(-1); go.t = setTimeout(() => show(i), time * 380); wake();

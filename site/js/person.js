@@ -1,7 +1,7 @@
 // Puts the 3D me in a box: it looks around, blinks, follows the pointer, and says the recorded answers.
-import { load } from './head.js?v=24';
-import { MOUTH } from './mouth.js?v=24';
-import { MOVE, PARTS, HEAD } from './move.js?v=24';
+import { load } from './head.js?v=25';
+import { MOUTH } from './mouth.js?v=25';
+import { MOVE, PARTS, HEAD } from './move.js?v=25';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const both = (o) => { const r = {}; for (const k in o) if (/^(jaw|tongue|lips_|chin)/.test(k)) r[k] = o[k]; else if (/^lip_(funneler|suck)/.test(k)) for (const s of k.endsWith('_b') ? ['lb', 'rb'] : k.endsWith('_t') ? ['lt', 'rt'] : ['lb', 'rb', 'lt', 'rt']) r[`${k.replace(/_[bt]$/, '')}_${s}`] = o[k]; else { r[`${k}_l`] = o[k]; r[`${k}_r`] = o[k]; } return r; };
 // what the face does for each kind of sound: averages measured from five minutes of someone speaking
@@ -45,7 +45,7 @@ const headAt = (hd, now, end) => {
 
 export const person = (box, { base, audio = '/audio/mcg/', frame = [-30, 84, 1250, 1184], light = matchMedia('(max-width:900px)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches } = {}) => {
   const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); box.append(cv);
-  const sound = new Audio(); let R = null, raf = 0, dead = false, seen = true, talk = null, turn = 0, last = 0, t = 0, scale = 1, slow = [], aim = null, aimAt = -9;
+  const sound = new Audio(); let R = null, raf = 0, dead = false, seen = true, talk = null, turn = 0, last = 0, t = 0, scale = 1, slow = [], late = 0, stuck = 0, flat = false, aim = null, aimAt = -9;
   const lean = [0, 0], pos = { yaw: 0, pitch: 0, roll: 0, gx: 0, gy: 0 }, vel = { yaw: 0, pitch: 0, roll: 0 }, w = {}; let blink = 1.2 + Math.random() * 1.8, blinkT = -1, twice = false, sac = [0, 0], sacAt = 0, mood = 'calm', moodUntil = 0, push = 0, loudS = 0;
   const size = () => { const r = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, light ? 1.75 : 2) * scale; const W = Math.max(2, Math.round(r.width * d)), H = Math.max(2, Math.round(r.height * d)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } };
   const near = (k, to, tau, dt) => { w[k] = mix(w[k] || 0, to, 1 - Math.exp(-dt / tau)); };
@@ -68,24 +68,26 @@ export const person = (box, { base, audio = '/audio/mcg/', frame = [-30, 84, 125
     const f = S.w = { ...w }; for (const s of 'lr') { f[`eyes_closed_${s}`] = Math.max(shut, .06); const open = 1 - shut; f[`eyes_look_down_${s}`] = clamp(pos.gy / .35) * open * .8; f[`eyes_look_up_${s}`] = clamp(-pos.gy / .35) * open * .8; }
     Object.assign(S, pos, { yaw: pos.yaw + hd[0], pitch: pos.pitch + hd[1], roll: pos.roll + hd[2], open: clamp((w.jaw_drop || 0) * 2.2), sway: still ? 0 : noise(t * .3, 3) * .014 + lean[0], breath: still ? 0 : Math.sin(t * 1.5) + lean[1], time: t, frame, anchor: 'bottom' });
   };
+  // No graphics card: after a few very late frames the picture under the canvas takes over. The voice and the words carry on.
   const loop = (now) => {
     raf = 0; if (dead || !seen) { last = 0; return; } const dt = last ? Math.min(.05, (now - last) / 1000) : .016, gone = last ? now - last : 16;
-    if (light && !talk && gone < 30 && last) { raf = requestAnimationFrame(loop); return; } last = now; size(); step(dt); R.draw();
+    if (light && !talk && gone < 30 && last) { raf = requestAnimationFrame(loop); return; } last = now; if (flat) { step(dt); if (talk) raf = requestAnimationFrame(loop); return; } size(); step(dt); R.draw();
+    if (gone > 180) { late += gone; stuck++; } else late = stuck = 0; if (stuck > 2 && late > 2000) { flat = true; cv.classList.remove('on'); box.closest('.live')?.classList.remove('live'); setTimeout(() => cv.remove(), 700); if (talk) raf = requestAnimationFrame(loop); return; }
     slow.push(gone); if (slow.length === 40) { const s = slow.sort((a, b) => a - b)[20]; slow = []; if (s > 45 && scale > .55) scale *= .75; }
     raf = requestAnimationFrame(loop);
   };
-  const wake = () => { if (R && !raf && !dead && seen && (!still || talk)) { last = 0; raf = requestAnimationFrame(loop); } };
+  const wake = () => { if (R && !raf && !dead && seen && ((!still && !flat) || talk)) { last = 0; raf = requestAnimationFrame(loop); } };
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting && !document.hidden; wake(); }); io.observe(box); const vis = () => { seen = !document.hidden; wake(); }; document.addEventListener('visibilitychange', vis);
-  const ro = new ResizeObserver(() => { if (R && !raf) { size(); R.draw(); } }); ro.observe(box);
+  const ro = new ResizeObserver(() => { if (R && !raf && !flat) { size(); R.draw(); } }); ro.observe(box);
   const ready = load(cv, { light, ...(base ? { base } : {}) }).then((r) => { if (dead) return; R = r; size(); step(.016); R.draw(); cv.classList.add('on'); wake(); });
   cv.addEventListener('webglcontextlost', () => { api.stop(); });
   /** Moves the mouth to a track of sounds. clock() gives the time in seconds. */
   const play = (ev, end, { clock, level = () => .6, each, feel = 'calm', mv, hd = HEAD.tours } = {}) => new Promise((done) => { talk?.over(); const t0 = performance.now(); mood = feel; talk = { ev, end, mv, hd, now: clock || (() => (performance.now() - t0) / 1000), level, each, over: () => { done(); } }; wake(); });
   const api = {
-    ready, canvas: cv, sound, get R() { return R; }, step: (dt) => { size(); step(dt); R.draw(); },
+    ready, canvas: cv, sound, get R() { return R; }, step: (dt) => { size(); step(dt); if (!flat) R.draw(); },
     look(x, y) { if (x === undefined) { aim = null; return; } const r = box.getBoundingClientRect(), k = r.height || 1; aim = [(x - r.left - r.width / 2) / (k * .8), (y - r.top - k * .38) / (k * .8)]; aimAt = t; },
     feel(name, s = 2) { mood = name; moodUntil = t + s; wake(); }, play,
-    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=24`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', mv: MOVE[id], hd: HEAD[id], ...o }); },
+    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=25`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', mv: MOVE[id], hd: HEAD[id], ...o }); },
     /** Plays src (or nothing) while the mouth follows ev, a list of [seconds, sound]. Resolves to false if something else was said meanwhile. */
     async speak(src, ev, end, { muted = false, loud = '', each, feel = 'calm', mv, hd } = {}) {
       const me = ++turn; sound.pause(); let heard = false; if (src) { sound.src = src; sound.muted = muted; heard = await sound.play().then(() => true, () => false); } if (me !== turn) return false; const t0 = performance.now();

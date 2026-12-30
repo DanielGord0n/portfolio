@@ -10,15 +10,15 @@
 </section>
 <article class="story">
 <section class="tall"><p class="big">For each tool I have to choose how sure the model must be before it decides on its own.</p>
-<div><p>I sit down with a team that isn’t technical, choose with them what’s worth automating, write the tests that check the tool, and train the people who’ll use it. I joined in September 2026.</p><p>Most of my work uses decision models from Perplexity, OpenAI and Microsoft, and I’ve worked with Gemini and Jev too. A decision model doesn’t write anything. It scores a fixed list of answers, so you can test it, and you can tell when it isn’t sure.</p>
+<div><p>I sit down with a team that isn’t technical, choose with them what’s worth automating, write the tests that check the tool, and train the people who’ll use it. I joined in September 2026.</p><p>Most of my work uses decision models from Perplexity, OpenAI and Microsoft, and I’ve used the ones from Gemini and Jev too. A decision model doesn’t write anything. It scores a fixed list of answers, so you can test it, and you can tell when it isn’t sure.</p>
 <p>The team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions.</p></div></section>
 <section class="scores"><h2>Where do you set the number?</h2>
-<p>Here are 120 more made&#8209;up messages, each marked with the team it belongs to and scored by the same small model. They stand in order of how sure it was.</p>
+<p>Here are 120 more made&#8209;up messages, each marked with the team it belongs to and scored by the same small model. They’re sorted by how sure it was.</p>
 <div class="bars" aria-hidden="true"></div>
 <p class="key"><span>Right team</span><span class="k2">Wrong team</span><span class="k3">Goes to a person</span></p>
 <p class="pick" aria-hidden="true">Point at the bars, or slide a finger across them, to read each message.</p>
 <div class="turn"><div><label for="line">How sure must the model be? <output for="line">60%</output></label><input type="range" id="line" min="0" max="99" value="60"><p class="says" aria-live="polite"></p></div><ul class="wrongs" aria-label="Messages that went to the wrong team"></ul></div>
-<div class="lead"><p class="big">60% sure doesn’t mean right 60% of the time.</p><div><p>Of the 13 messages this model scored between 60 and 80%, it got 6 right. Above 95% it got 51 of 52. You only find that out by testing on real cases where someone knows the answer, and it has to happen before the number means anything.</p></div></div>
+<div class="lead"><p class="big">“60% sure” isn’t always right 60% of the time.</p><div><p>Of the 13 messages this model scored between 60 and 80%, it got 6 right. Above 95% it got 51 of 52. I can only say that because each message was already marked with the right team. A real tool needs the same test on real cases before anyone picks a number.</p></div></div>
 </section>
 </article>
 </main>

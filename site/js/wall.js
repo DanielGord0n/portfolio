@@ -1,5 +1,6 @@
 // A wall of metal pins. Each pin is one number from a height map (media/wall/shapes.png); moving the numbers moves the pins.
 // Two more squares, live0 and live1, are filled by the demos. Plain WebGL2, no library. Draws only while something moves.
+import { webgl2 } from './gl.js?v=25';
 export const N = 144;
 export const SHAPES = ['logo', 'telltours', 'guidepoint', 'recivity', 'avatars', 'records', 'cloud', 'bird', 'pill', 'medal', 'palette', 'house', 'crown', 'browser', 'boat', 'file', 'live0', 'live1'];
 const LIVE = SHAPES.length - 2;
@@ -113,7 +114,7 @@ const viewProj = (eye, look, fov, asp) => {
 };
 
 export async function wall(cv, { src, still = false, onslow, solo = false, fill = false, wide = 9, shape = 'logo', fit }) {
-  const gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+  const gl = webgl2(cv, { antialias: true, alpha: false });
   if (!gl) throw new Error('no webgl2');
   const im = new Image(); im.src = src; await im.decode();
   const made = [], prog = (a, b) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } gl.linkProgram(p); made.push(p); return { p, u: (n) => gl.getUniformLocation(p, n) }; };
@@ -173,7 +174,7 @@ export async function wall(cv, { src, still = false, onslow, solo = false, fill 
   const tick = (now) => {
     if (s.dead) return;
     const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-    s.t = Math.min(1, s.t + dt / 1.5); if (busy0 && dt > .001) { cost = cost * .85 + (now - prev) * .15; if (++n > 14 && cost > 26 || n > 5 && cost > 110) { if (less > .6 && cost < 110) { less -= .25; n = 0; cost = 16; size(); } else if (cost > 40) { s.dead = 1; onslow?.(); return; } } } prev = now; s.press += (s.wantPress - s.press) * Math.min(1, dt * 7); if (s.age) { s.age += dt; if (s.age > 3) s.age = 0; } s.cx += (s.tx - s.cx) * Math.min(1, dt * 4); s.cy += (s.ty - s.cy) * Math.min(1, dt * 4); s.lift = still ? s.wantLift : s.lift + (s.wantLift - s.lift) * Math.min(1, dt * 3.5);
+    s.t = Math.min(1, s.t + dt / 1.5); if (busy0 && dt > .001) { cost = cost * .85 + (now - prev) * .15; if (++n > 14 && cost > 26 || n > 5 && cost > 110 || n > 1 && now - prev > 700) { if (less > .6 && cost < 110) { less -= .25; n = 0; cost = 16; size(); } else if (cost > 40) { s.dead = 1; onslow?.(); return; } } } prev = now; s.press += (s.wantPress - s.press) * Math.min(1, dt * 7); if (s.age) { s.age += dt; if (s.age > 3) s.age = 0; } s.cx += (s.tx - s.cx) * Math.min(1, dt * 4); s.cy += (s.ty - s.cy) * Math.min(1, dt * 4); s.lift = still ? s.wantLift : s.lift + (s.wantLift - s.lift) * Math.min(1, dt * 3.5);
     dry(dt); const moving = flow(still ? 1 : 1 - Math.exp(-dt * 9)); draw();
     const busy = moving || wet > 0 || s.t < 1 || s.age > 0 || Math.abs(s.lift - s.wantLift) > .002 || Math.abs(s.press - s.wantPress) > .004 || Math.abs(s.tx - s.cx) + Math.abs(s.ty - s.cy) > .004;
     busy0 = busy; raf = busy ? requestAnimationFrame(tick) : 0;

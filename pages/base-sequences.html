@@ -30,13 +30,13 @@
   <h2>How the search works</h2>
   <p>The mathematics comes from Wang and Zhu and from Đoković and Kotsireas. My C++ search adds a way to pick which candidates to visit first and when to give up on one. It used more than two million core&#8209;hours on four clusters, with about 7,700 cores running at the busiest point.</p>
   <ul>
-    <li>It builds the shorter pair, C and D, first, and keeps only pairs that pass the known necessary conditions. Many pairs are the same up to symmetry, and skipping the repeats cuts the work by up to 29 times.</li>
-    <li>It scores each pair by how much correlation A and B would still have to cancel. Pairs with little left over are far more likely to work, so they go first. That made the search 7 to 10 times faster.</li>
+    <li>It builds the shorter pair, C and D, first, and keeps only pairs that pass the known necessary conditions. Many pairs are the same one reversed, swapped or with its signs flipped. Skipping those repeats cuts the work by up to 29 times.</li>
+    <li>It scores each pair by how far its totals still are from zero, because A and B have to cancel whatever is left. Pairs with little left over are far more likely to work, so they go first. That made the search 7 to 10 times faster.</li>
     <li>It tries to complete each pair exactly, with a budget of two million search steps. A pair that runs out is recorded as unresolved, not ruled out.</li>
   </ul>
 
   <h2>What didn’t work</h2>
-  <p>I first tried simulated annealing, which improves a random guess bit by bit, and moved to the exact search. I also ported the inner part of the search to a GPU. I had set the speed it needed to reach before I ran it on an H100, it missed, and I dropped it.</p>
+  <p>I first tried simulated annealing, which improves a random guess bit by bit, and moved to the exact search. I also ported the inner part of the search to a GPU. I set a target speed before testing it on an H100, a data&#8209;centre GPU. It was too slow, so I dropped it.</p>
 
   <h2>What AI did</h2>
   <p>An AI agent, Anthropic’s Claude Code, ran the daily routine. It read the finished jobs, checked any hit with a separate program, sent out more, and kept a log for me to review. A model from OpenAI proposed ways to prune the search. Each one was tested against small cases that can be searched completely before it was used.</p>

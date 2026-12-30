@@ -1,5 +1,5 @@
 // WellnessLiving: draw a day of traffic and see what one stuck server does to the line, then let the others start.
-import { traffic, MOST, STEPS } from './traffic.js?v=24';
+import { traffic, MOST, STEPS } from './traffic.js?v=25';
 const $ = (q) => document.querySelector(q), cv = $('.chart canvas'), tally = $('.tally'), fix = $('.fix'), back = $('.back'), worst = $('.worst'), hour = $('.hour'), num = (v) => (Math.round(v) * 10).toLocaleString('en-CA'); let on = false;
 // The number goes inside the queue, as close to its deepest part as it fits. If it fits nowhere inside, it goes in the space underneath.
 let waiting = null;
@@ -28,4 +28,4 @@ document.body.classList.add('ready');
 
 /* The deadlock: let one of the two go first, and the queue clears */
 const knot = document.querySelector('.knot'), untie = knot.querySelector('.untie'), [first, second] = knot.querySelectorAll('.loop span'); knot.querySelectorAll('.pile li').forEach((n, i) => n.style.setProperty('--i', i));
-untie.addEventListener('click', () => { const on = knot.classList.toggle('free'); first.textContent = on ? 'Starting more servers' : 'Waiting for the new servers'; second.textContent = on ? 'Working through the queue' : 'Waiting for KEDA'; untie.textContent = on ? 'Tie it again' : 'Break the loop'; knot.querySelector('.do p').textContent = on ? 'Once one of them moves, the queue clears.' : 'Each one is waiting for the other.'; });
+untie.addEventListener('click', () => { const on = knot.classList.toggle('free'); first.textContent = on ? 'Starting more servers' : 'Waiting for the new servers'; second.textContent = on ? 'Working through the queue' : 'Waiting for KEDA'; untie.textContent = on ? 'Tie it again' : 'Break the loop'; knot.querySelector('.do p').textContent = on ? 'Now KEDA doesn’t wait. It starts servers, and the queue clears.' : 'Each one is waiting for the other.'; });

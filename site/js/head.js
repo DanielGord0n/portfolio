@@ -1,5 +1,6 @@
 // The 3D head: loads the packed model and draws it. Based on Google GNM v4 (Apache License 2.0), see tools/head/README.md.
 // A 3D me, drawn with WebGL 2. The face is a mesh with 62 shapes it can blend; the hair, skin and jacket carry their own pictures.
+import { webgl2 } from './gl.js?v=25';
 const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t;
 
 const NOISE = `float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -86,7 +87,7 @@ const picture = async (gl, url, aniso) => {
 };
 
 export async function load(canvas, { base = '/media/me/', light = false } = {}) {
-  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); if (!gl) throw Error('no webgl2');
+  const gl = webgl2(canvas, { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl) throw Error('no webgl2');
   const small = light, an = gl.getExtension('EXT_texture_filter_anisotropic');
   const [buf, tSkin, tHair, tCloth, tLids] = await Promise.all([fetch(`${base}head-4.bin.gz`).then(r => { if (!r.ok) throw Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }), ...[small ? 'skin-s' : 'skin', 'hair', 'cloth', 'lids'].map(n => picture(gl, `${base}${n}-4.webp`, an))]);
   const hl = new Uint32Array(buf, 0, 1)[0], H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), T = { u1: Uint8Array, u2: Uint16Array, i2: Int16Array };

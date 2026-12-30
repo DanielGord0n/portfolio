@@ -1,5 +1,5 @@
 // Math: slide a copy of the four rows along. In a base sequence, the pairs that match and the pairs that don't always tie. Flip a sign and they stop.
-import { SEQUENCES } from './sequences.js?v=24'; import { slide, count } from './slide.js?v=24';
+import { SEQUENCES } from './sequences.js?v=25'; import { slide, count } from './slide.js?v=25';
 const $ = (q) => document.querySelector(q), el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c }), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = $('.rows canvas'), grid = $('.grid'), by = $('.by'), verdict = $('.zero .verdict'), back = $('.back'), which = $('.which'), bars = [...document.querySelectorAll('.bars p')]; let seq = 0, rows = [], keys = [], flips = 0, moved = false;
 const show = (k = Math.round(s.want)) => {
@@ -7,10 +7,10 @@ const show = (k = Math.round(s.want)) => {
   let bad = 0; if (flips) for (let j = 1; j < rows[0].length; j++) { const [a, b] = count(rows, j); if (a !== b) bad++; } back.hidden = !flips;
   verdict.textContent = n[0] !== n[1] ? `${n[0]} match and ${n[1]} don’t. ${flips === 1 ? 'One wrong sign' : `${flips} wrong signs`} broke ${bad} of the ${rows[0].length - 1} ties.` : flips ? `Still a tie here, but ${bad} of the other places are broken.` : moved ? `Moved by ${k}: ${n[0]} match, and ${n[1]} don’t. It’s a tie wherever you stop.` : 'Drag the amber copy. Wherever you stop, as many signs match as don’t.'; void top;
 };
-const s = slide(cv, { onchange: show });
+const s = slide(cv, { onchange: show, onpaint: () => fit?.() });
 const name = (r, i) => `Row ${'ABCD'[r]}, place ${i + 1}, ${rows[r][i] > 0 ? 'plus' : 'minus'}`;
 const flip = (r, i) => { rows[r][i] *= -1; const b = keys[r][i]; b.ariaLabel = name(r, i); b.classList.toggle('hit'); flips += b.classList.contains('hit') ? 1 : -1; s.paint(); show(); };
-const fit = () => { const { cell, tall, tops } = s.box; if (!tops.length) return; [...grid.children].forEach((d, k) => { d.style.cssText = `top:${tops[k]}px;height:${tall}px;width:${cell * rows[k].length}px`; }); };
+let fit = null; fit = () => { const { cell, tall, tops } = s.box; if (!tops.length) return; [...grid.children].forEach((d, k) => { d.style.cssText = `translate:${s.box.left}px;top:${tops[k]}px;height:${tall}px;width:${cell * rows[k].length}px`; }); };
 const load = (k) => { seq = k; flips = 0; rows = SEQUENCES[k].rows.map((r) => [...r].map((c) => (c === '+' ? 1 : -1))); by.max = rows[0].length - 1; s.rows(rows); grid.replaceChildren(...rows.map((r) => { const d = el('div'); d.append(...r.map(() => { const b = el('button'); b.type = 'button'; b.tabIndex = -1; return b; })); return d; })); keys = [...grid.children].map((d) => [...d.children]); keys[0][0].tabIndex = 0; rows.forEach((r, y) => r.forEach((_, x) => { keys[y][x].ariaLabel = name(y, x); })); [...which.children].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); fit(); show(); };
 const spot = (b) => { const r = keys.findIndex((k) => k.includes(b)); return r < 0 ? null : [r, keys[r].indexOf(b)]; };
 grid.addEventListener('keydown', (e) => { const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key], at = spot(e.target); if (!step || !at) return; e.preventDefault(); const b = keys[at[0] + step[0]]?.[at[1] + step[1]]; if (b) { e.target.tabIndex = -1; b.tabIndex = 0; b.focus(); } });
