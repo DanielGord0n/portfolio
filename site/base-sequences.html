@@ -19,10 +19,10 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/familjen-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=25">
-<link rel="stylesheet" href="/css/rows.css?v=25">
-<link rel="stylesheet" href="/css/zero.css?v=25">
-<script type="module" src="/js/zero.js?v=25"></script>
+<link rel="stylesheet" href="/css/site.css?v=26">
+<link rel="stylesheet" href="/css/rows.css?v=26">
+<link rel="stylesheet" href="/css/zero.css?v=26">
+<script type="module" src="/js/zero.js?v=26"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":"The first base sequences BS(45,44), BS(46,45) and BS(47,46)","url":"https://danielgordon.vercel.app/base-sequences","datePublished":"2026-12-29","inLanguage":"en-CA","image":"https://danielgordon.vercel.app/media/og-2027-02.jpg","author":{"@type":"Person","@id":"https://danielgordon.vercel.app/#daniel","name":"Daniel Gordon","url":"https://danielgordon.vercel.app/"},"about":["Base sequences","Combinatorics","High-performance computing"],"citation":["https://arxiv.org/abs/2506.20296","https://arxiv.org/abs/1003.1454"],"isBasedOn":"https://github.com/DanielGord0n/base-sequence-search"}
@@ -63,7 +63,7 @@
   <p>The mathematics comes from Wang and Zhu and from Đoković and Kotsireas. My C++ search adds a way to pick which candidates to visit first and when to give up on one. It used more than two million core&#8209;hours on four clusters, with about 7,700 cores running at the busiest point.</p>
   <ul>
     <li>It builds the shorter pair, C and D, first, and keeps only pairs that pass the known necessary conditions. Many pairs are the same one reversed, swapped or with its signs flipped. Skipping those repeats cuts the work by up to 29 times.</li>
-    <li>It scores each pair by how far its totals still are from zero, because A and B have to cancel whatever is left. Pairs with little left over are far more likely to work, so they go first. That made the search 7 to 10 times faster.</li>
+    <li>A and B have to cancel whatever C and D leave over, so it scores each C and D pair by how much that is. Pairs with little left over are far more likely to work, so they go first. That made the search 7 to 10 times faster.</li>
     <li>It tries to complete each pair exactly, with a budget of two million search steps. A pair that runs out is recorded as unresolved, not ruled out.</li>
   </ul>
 
@@ -76,24 +76,24 @@
   <h2>The sequences</h2>
   <!-- sequences -->
   <h3>BS(45,44)</h3>
-<details class="raw"><summary>Show as text</summary><pre tabindex="0" aria-label="BS(45,44), four rows">A ++++-+------+---+-+-+-+++-+----++--+----++---
+<details class="raw"><summary>Show as text</summary><button type="button" class="txt copy" hidden>Copy</button><pre tabindex="0" aria-label="BS(45,44), four rows">A ++++-+------+---+-+-+-+++-+----++--+----++---
 B +++-----+--+-++---+--+----+-+-+--+-++--++---+
 C ---+---++++--++-+-++-++-++-+--+-+-+--++++---
 D ---+-+++----++-+++-++--++-++++++++-+---++---</pre></details>
   <h3>BS(46,45)</h3>
-<details class="raw"><summary>Show as text</summary><pre tabindex="0" aria-label="BS(46,45), four rows">A ++++---+++-+---++++--+-------+--++-+++--+-+--+
+<details class="raw"><summary>Show as text</summary><button type="button" class="txt copy" hidden>Copy</button><pre tabindex="0" aria-label="BS(46,45), four rows">A ++++---+++-+---++++--+-------+--++-+++--+-+--+
 B +++++++-+++++-+++-+-+---++--++-++---++++-++---
 C +++++---++--+--++++-++-+---++---+-+---++-+-++
 D ++++++---+-+-+-++--+--+-+++-+--+-++-+-+--+-++</pre></details>
   <h3>BS(47,46)</h3>
-<details class="raw"><summary>Show as text</summary><pre tabindex="0" aria-label="BS(47,46), four rows">A ++++--+---+-+--+-+-+-+-++++-+--+--+++---++----+
+<details class="raw"><summary>Show as text</summary><button type="button" class="txt copy" hidden>Copy</button><pre tabindex="0" aria-label="BS(47,46), four rows">A ++++--+---+-+--+-+-+-+-++++-+--+--+++---++----+
 B ++++++----+++-++--++--+---+--+-++-+-+-----+----
 C ++++--+-+------++-+--++--+++-+-+-+++--++--++++
 D +++++-++-+++----++-+-++--+--++++-+--++-+-+++++</pre></details>  <!-- end -->
 
   <h2>Check one yourself</h2>
   <p>Save this as a file, paste in four rows from above, and run it with Python 3. It prints True if every total is zero.</p>
-<details class="raw"><summary>Show the program</summary><pre tabindex="0" aria-label="Python program that checks a base sequence">rows = """
+<details class="raw"><summary>Show the program</summary><button type="button" class="txt copy" hidden>Copy</button><pre tabindex="0" aria-label="Python program that checks a base sequence">rows = """
 paste the four rows here, without the letters
 """.split()
 

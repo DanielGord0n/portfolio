@@ -1,5 +1,5 @@
 // Math: slide a copy of the four rows along. In a base sequence, the pairs that match and the pairs that don't always tie. Flip a sign and they stop.
-import { SEQUENCES } from './sequences.js?v=25'; import { slide, count } from './slide.js?v=25';
+import { SEQUENCES } from './sequences.js?v=26'; import { slide, count } from './slide.js?v=26';
 const $ = (q) => document.querySelector(q), el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c }), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = $('.rows canvas'), grid = $('.grid'), by = $('.by'), verdict = $('.zero .verdict'), back = $('.back'), which = $('.which'), bars = [...document.querySelectorAll('.bars p')]; let seq = 0, rows = [], keys = [], flips = 0, moved = false;
 const show = (k = Math.round(s.want)) => {
@@ -26,3 +26,6 @@ if (still) s.to(7, true); else setTimeout(() => { if (!moved) s.to(7); }, 900); 
 
 /* The three sequences further down, drawn as signs */
 document.querySelectorAll('pre[aria-label^="BS"]').forEach((pre) => { const f = el('div', '', 'signs rowsigns'); f.setAttribute('aria-hidden', 'true'); for (const line of pre.textContent.trim().split('\n')) { const d = el('div'); f.style.setProperty('--n', Math.max(f.style.getPropertyValue('--n'), line.slice(2).trim().length)); d.append(...[...line.slice(2).trim()].map((c) => el('i', '', c === '+' ? '' : 'm'))); f.append(d); } pre.closest('details').before(f); });
+
+/* Copy the rows, or the program that checks them */
+document.querySelectorAll('.copy').forEach((b) => { if (!navigator.clipboard) return; b.hidden = false; b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.parentElement.querySelector('pre').textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Couldn’t copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 1800); }); });

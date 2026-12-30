@@ -1,5 +1,5 @@
 // Guidepoint: messages sorted into trays by a small language model. The slider sets how sure it has to be.
-import { odds } from './decide.js?v=25'; import { MAIL } from './mail.js?v=25'; import { trays, best, cent } from './trays.js?v=25'; import { TEAMS } from './decide.js?v=25';
+import { odds } from './decide.js?v=26'; import { MAIL } from './mail.js?v=26'; import { trays, best, cent } from './trays.js?v=26'; import { TEAMS } from './decide.js?v=26';
 const $ = (q) => document.querySelector(q), sure = $('#sure'), out = $('output[for=sure]'), own = $('#own'), note = $('.note'), tally = $('.tally'), plain = note.textContent; let said = '';
 const t = trays($('.trays'), { onchange: ({ sorted, person, wrong }) => { const s = said || `The model sorts ${sorted}. A person gets\u00a0${person}. ${wrong ? `${['', 'One goes', 'Two go', 'Three go', 'Four go', 'Five go', 'Six go'][wrong] ?? `Another ${wrong} go`} to the wrong team.` : 'None go to the wrong team.'}`; if (s !== tally.textContent) tally.textContent = s; } });
 (innerWidth < 640 ? MAIL.slice(0, 11).concat(MAIL.slice(14, 15)) : MAIL).forEach(([text, p]) => t.add(text, p)); t.place();
@@ -9,7 +9,7 @@ const set = () => { said = ''; out.textContent = sure.ariaValueText = `${sure.va
 let worker = null, ready = false, asked = 0, wants = null, mine = null;
 const ask = (text) => { wants = text; if (ready) worker.postMessage([++asked, text.split(/\s+/)]); else note.textContent ||= ''; };
 const start = () => {
-  if (worker) return; note.textContent = 'Loading the model, 11 MB.'; worker = new Worker('/js/decider.js?v=25', { type: 'module' });
+  if (worker) return; note.textContent = 'Loading the model, 11 MB.'; worker = new Worker('/js/decider.js?v=26', { type: 'module' });
   worker.onmessage = ({ data: [kind, a, b] }) => {
     if (kind === 'load') note.textContent = `Loading the model, ${Math.round(a * 100)}% of 11 MB.`; else if (kind === 'ready') { ready = true; note.textContent = `Nothing you type leaves your browser. ${plain}`; if (wants) ask(wants); } else if (kind === 'fail') { note.textContent = 'The model didn’t load. Press “Sort it” to try again.'; worker.terminate(); worker = null; } else if (a === asked && wants) {
       const p = odds(b), k = best(p), ok = p[k] >= sure.value / 100; if (mine) t.drop(mine); mine = t.add(wants, p, true); said = ok ? `“${wants}” goes to ${TEAMS[k]}. The model is ${cent(p[k])}% sure.` : `The model is only ${cent(p[k])}% sure “${wants}” is for ${TEAMS[k]}, so a person gets it.`; mine.li.classList.add('new'); t.place(); requestAnimationFrame(() => requestAnimationFrame(() => mine.li.classList.remove('new'))); if (innerWidth <= 900) setTimeout(() => mine?.li.scrollIntoView({ block: 'center' }), 60); wants = null; } };

@@ -24,3 +24,4 @@ body:not(.ready) .zero :is(.keys,.verdict){visibility:hidden}
 @media(pointer:coarse){.grid{pointer-events:none}.rows{touch-action:pan-y}}
 @media(max-width:899px){.rows canvas{mask-image:linear-gradient(90deg,#000 88%,#0000)}}
 .rows{overflow:clip}
+@media(max-width:900px){.raw pre{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 36px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 36px),#0000);padding-right:36px}}.copy{padding:8px 0}

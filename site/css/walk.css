@@ -24,3 +24,4 @@
 @media(max-width:900px){.ride,.desk{grid-template-columns:minmax(0,1fr);gap:36px}.lines li{display:block}.lines small{display:block}}
 @media(max-width:960px) and (max-height:480px) and (orientation:landscape){.front h1{font-size:3.4rem}.still,.city,.scrim{height:72svh}}
 .beats p{max-width:38em}
+@media(max-width:900px){.walkpage .bar{animation:none}}

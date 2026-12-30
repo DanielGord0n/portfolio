@@ -47,3 +47,6 @@ the answer the model picked, a word being spoken, the wall where you press it. N
 
 No two pages share a layout: Toronto behind the words; paper slips sorted into trays; Daniel in 3D, standing behind a counter, answering; a chart with the queue hanging
 under it; four rows of signs across the full width. Made-up or simplified parts say so on the page.
+
+## No graphics card
+All three 3D scenes get their context from `site/js/gl.js`. It returns null when the browser draws WebGL in software, and the page then keeps its still pictures (voice, captions and the ask box still work). Without it, one frame of the home page took more than 30 seconds in a browser with no graphics card. Add `?gl` (or `?test`) to the address to draw the scenes anyway, for testing. When a TellTours camera in `STOPS` changes, remake `site/media/stop-*` with a new number.

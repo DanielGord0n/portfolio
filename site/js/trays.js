@@ -1,6 +1,6 @@
 // Messages as paper slips in five trays. How sure the model has to be decides which slips go to a person instead.
 // Used on the Guidepoint page and on the home page.
-import { TEAMS } from './decide.js?v=25';
+import { TEAMS } from './decide.js?v=26';
 const el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c });
 export const PERSON = TEAMS.length, cent = (v) => Math.min(99, Math.round(v * 100)); // never quite certain
 export const best = (p) => p.slice(0, PERSON).reduce((m, v, i, a) => (v > a[m] ? i : m), 0);
@@ -10,7 +10,7 @@ export function trays(box, { onchange } = {}) {
   const heads = [...TEAMS, 'Needs a person'].map((t) => { const h = el('p', '', 'tray'); h.append(el('b', t), el('i')); box.append(h); return h; }), slips = []; let need = .6, narrow = null;
   const place = () => {
     const W = box.clientWidth, small = W < 640, gap = small ? 0 : Math.max(10, W * .014), cols = small ? 1 : heads.length, w = (W - gap * (cols - 1)) / cols, head = small ? 34 : 44, most = Math.max(...heads.map((_, k) => slips.filter((q) => { const b = best(q.p); return (q.p[b] >= need ? b : PERSON) === k; }).length), 4), step = small ? 31 : Math.min(96, Math.max(23, (box.clientHeight - head - 26) / most)); let y = 0, sorted = 0, wrong = 0; const piles = heads.map(() => []);
-    if (small !== narrow) { narrow = small; box.classList.toggle('narrow', small); } box.classList.toggle('roomy', !small && step > 38); box.classList.toggle('snug', step <= 47); box.style.setProperty('--w', `${w}px`); box.style.setProperty('--step', `${step}px`);
+    if (small !== narrow) { narrow = small; box.classList.toggle('narrow', small); } box.classList.toggle('roomy', !small && step > 38); box.classList.toggle('snug', step <= 54); box.style.setProperty('--w', `${w}px`); box.style.setProperty('--step', `${step}px`);
     for (const s of slips) { const b = best(s.p), sure = s.p[b] >= need; s.at = sure ? b : PERSON; piles[s.at].push(s); if (sure) sorted++; s.bad = sure && s.right && !s.right.includes(b); if (s.bad) wrong++; }
     piles.forEach((pile, k) => {
       const x = small ? 0 : k * (w + gap); heads[k].style.translate = `${x}px ${small ? y : 0}px`; heads[k].lastChild.textContent = pile.length || ''; if (small) y += head;

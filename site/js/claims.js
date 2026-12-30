@@ -16,5 +16,5 @@ export function claim(sentence, source) {
   const name = (s.replace(/^\s*(The|A|An|In|On|At|It|When|After|Before)\s/, '').match(/\b[A-Z][\w'-]+(?:\s+[A-Z][\w'-]+)+/g) || []).find((v) => !low.includes(v.toLowerCase())); if (name) return `${name} isn’t in the source`;
   const top = [...s.matchAll(SUPER)].map((m) => m[1].toLowerCase()).find((w) => !low.includes(w) && !SAME.some((g) => g.includes(w) && g.some((v) => low.includes(v)))); if (top) return `The source never says “${top}”`;
   const all = words(s); if (all.length < SHORT) return ''; const known = new Set(words(src).map(stem)), hit = all.filter((w) => known.has(stem(w))).length;
-  return hit / all.length < ENOUGH ? `${hit ? `Only ${hit}` : 'None'} of its ${all.length} main words ${hit === 1 ? 'is' : 'are'} in the source` : '';
+  return hit / all.length < ENOUGH ? `${hit || 'None'} of ${all.length} main words in the source` : '';
 }

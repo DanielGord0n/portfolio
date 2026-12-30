@@ -19,9 +19,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/familjen-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=25">
-<link rel="stylesheet" href="/css/servers.css?v=25">
-<script type="module" src="/js/servers.js?v=25"></script>
+<link rel="stylesheet" href="/css/site.css?v=26">
+<link rel="stylesheet" href="/css/servers.css?v=26">
+<script type="module" src="/js/servers.js?v=26"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="yardpage">
@@ -40,7 +40,7 @@
 <section class="knot"><p class="big">A search queue had grown to nine times the limit that should have started more servers, but none had started.</p><div class="pile"><ol aria-label="The queue, nine times as long as the limit"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><p><b>The limit</b><span class="long">Nine times the limit</span></p></div>
 <div class="loop"><p><b>KEDA</b><span>Waiting for the new servers</span></p><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M14 48C60 8 140 8 180 42M184 22v24h-24"/><path class="back" d="M186 102C140 142 60 142 20 108M16 128v-24h24"/></svg><p><b>The new servers</b><span>Waiting for KEDA</span></p></div>
 <div class="do"><button type="button" class="btn live untie">Break the loop</button><p aria-live="polite">Each one is waiting for the other.</p></div>
-<div class="cols"><p>KEDA is the autoscaler that adds servers as the queue grows. It was waiting for the new servers, and the new servers were waiting for it. That’s called a deadlock, and no new servers could start.</p><p>I traced it during a comparison of two AI DevOps tools, which we ran on live incidents across eight AWS accounts.</p></div></section>
+<div class="cols"><p>KEDA is the autoscaler that adds servers as the queue grows. It was waiting for the new servers, and the new servers were waiting for it. That’s called a deadlock, and no new servers could start.</p><p>I found the deadlock while we were comparing two AI DevOps tools on real incidents, across eight AWS accounts.</p></div></section>
 <section class="lead app"><h2>The app I put into production</h2><div><p>It was only a prototype when I got it. I wrote its AWS setup as code in Terraform: the containers, the database, the load balancer and who is allowed to do what.</p><p>Then I rebuilt how it gets released, and fixed five faults in how the release pipeline signs in to AWS. Changes now go live without anyone releasing them by hand, which the project had never had before.</p><p>I also checked 455 storage buckets with Python, then set up 151,892 stored files so AWS moves each one to cheaper storage when it isn’t being used. That took four days, with no incidents.</p></div></section>
 </article>
 </main>
