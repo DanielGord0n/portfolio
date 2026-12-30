@@ -20,13 +20,13 @@ const SKIN_V = COMMON + `layout(location=0)in vec3 p;layout(location=1)in vec3 n
 centroid out vec2 vU;centroid out vec3 vN,vN0,vP,vW;centroid out vec4 vA;out vec3 vR;
 void main(){float w=mix(1.,smoothstep(-.165,-.075,p0.y),a.x);vec3 q=turn(p+n*.0004*uDeep*(1.-a.w)-vec3(0.,.0022*(a.z+.62*uOpen*(1.-a.z))*uDeep,0.),w);vW=q;vP=p;vR=p0;vN=turnN(n,w);vN0=n0;vU=uv;vA=a;gl_Position=toClip(q);float in_=max(uDeep,a.z);if(in_>0.){vec4 g=toClip(q+normalize(q+transpose(uR)*uT)*.018*in_);gl_Position.z=g.z/g.w*gl_Position.w;}}`;
 const SKIN_F = FRAG + `centroid in vec2 vU;centroid in vec3 vN,vN0,vP,vW;centroid in vec4 vA;uniform sampler2D uTex,uLids;uniform vec4 uBox;uniform vec2 uShut;uniform float uPart;uniform vec3 uC0,uC1;uniform vec2 uEnd;in vec3 vR;
-void main(){vec3 n=normalize(vN),n0=normalize(vN0);vec3 t=texture(uTex,vU).rgb;vec2 lb=(vU-uBox.xy)/(uBox.zw-uBox.xy);vec4 ld=texture(uLids,lb);if(lb.x>0.&&lb.y>0.&&lb.x<1.&&lb.y<1.)t=mix(t,ld.rgb,ld.a*smoothstep(.12,.75,vP.x>0.?uShut.x:uShut.y));vec3 c=lin(t);float cs=min(length((vR-uC0)*vec3(.8,1.,.6)),length((vR-uC1)*vec3(.8,1.,.6)));c*=mix(vec3(1.),vec3(1.75,1.95,1.95),uPart*(1.-smoothstep(.003,.011,cs))*(1.-smoothstep(.07,.27,dot(c,vec3(.3,.5,.2))))*1.25);
-vec3 r=clamp(light(n)/light(n0),.45,1.7);r=pow(r,vec3(mix(1.,1.7,smoothstep(.02,.05,vP.z+.03))));vec3 v=normalize(uEye0-vW);
+void main(){vec3 n=normalize(vN),n0=normalize(vN0);vec3 t=texture(uTex,vU).rgb;vec2 lb=(vU-uBox.xy)/(uBox.zw-uBox.xy);vec4 ld=texture(uLids,lb);if(lb.x>0.&&lb.y>0.&&lb.x<1.&&lb.y<1.)t=mix(t,ld.rgb,ld.a*smoothstep(.12,.75,vP.x>0.?uShut.x:uShut.y));vec3 c=lin(t);float cs=min(length((vR-uC0)*vec3(.8,1.,.6)),length((vR-uC1)*vec3(.8,1.,.6)));vec3 k0=(vR-uC0-vec3(-.0045,.0035,0.))*vec3(.62,.8,.2),k1=(vR-uC1-vec3(.0045,.0035,0.))*vec3(.62,.8,.2);float cq=1.-smoothstep(.003,.0125,min(length(k0),length(k1)));cq*=smoothstep(-.004,.001,max(uC0.x-vR.x,vR.x-uC1.x)+.35*max(0.,vR.y-uC0.y));vec3 lo=lin(textureLod(uTex,vU,log2(float(textureSize(uTex,0).x))-6.5).rgb);c*=mix(vec3(1.),clamp(vec3(.50,.27,.175)/lo,1.,4.),cq*.9);
+vec3 r=clamp(light(n)/light(n0),.45,1.7);r=pow(r,vec3(mix(1.,1.7,smoothstep(.02,.05,vP.z+.03))));r=mix(r,clamp(r,.93,1.03),(1.-smoothstep(.006,.019,min(length((vR-uC0)*vec3(.9,1.,.5)),length((vR-uC1)*vec3(.9,1.,.5)))))*.9);vec3 v=normalize(uEye0-vW);
 vec3 h=normalize(v+normalize(vec3(-.25,.55,.8))),h0=h;float s=pow(max(dot(n,h),0.),26.)-pow(max(dot(n0,h),0.),26.);
-c*=r;c+=vec3(.05)*s*(1.-vA.z);
+c*=r;c*=1.-vec3(.22,.28,.30)*smoothstep(-.05,.75,-n0.y)*smoothstep(-.018,-.04,vR.y-uC0.y);c+=vec3(.05)*s*(1.-vA.z);
 float f=pow(1.-max(dot(n,v),0.),4.);c+=uRim*f*(1.-vA.z)*smoothstep(-.2,.5,n.y+.35*abs(n.x));
 c=mix(c,vec3(.012,.008,.006),vA.y);
-float rim=vA.w*uPart;c*=mix(vec3(1.),vec3(.55,.30,.30),rim*rim);c=mix(c,min(c,vec3(.23,.075,.07)),smoothstep(.12,.6,rim));float deep=vA.z*(1.-smoothstep(-.004,.016,vP.z));float nos=step(-.055,vP.y);c=mix(c,mix(mix(vec3(.018,.0050,.0042),vec3(.085,.024,.022),1.-smoothstep(.001,.0125,min(vP.x-uEnd.x,uEnd.y-vP.x))),vec3(.040,.013,.011),nos),nos>.5?smoothstep(.1,1.,vA.z)*.8:clamp(deep*1.2+smoothstep(.3,1.,vA.z)*.95,0.,1.));
+float rim=vA.w*uPart*smoothstep(.0005,.0075,min(vR.x-uC0.x,uC1.x-vR.x));c*=mix(vec3(1.),vec3(.55,.30,.30),rim*rim);c=mix(c,min(c,vec3(.23,.075,.07)),smoothstep(.12,.6,rim));float deep=vA.z*(1.-smoothstep(-.004,.016,vP.z));float nos=step(-.055,vP.y);c=mix(c,mix(mix(vec3(.018,.0050,.0042),vec3(.085,.024,.022),1.-smoothstep(.001,.0125,min(vP.x-uEnd.x,uEnd.y-vP.x))),vec3(.040,.013,.011),nos),nos>.5?smoothstep(.1,1.,vA.z)*.8:clamp(deep*1.2+smoothstep(.3,1.,vA.z)*.95,0.,1.));
 o=put(c,1.);}`;
 const EYE_F = FRAG + `centroid in vec2 vU;centroid in vec3 vN,vN0,vP,vW;centroid in vec4 vA;uniform vec3 uJ;uniform mat3 uGaze;uniform vec2 uLid;uniform mat3 uHeadF;
 void main(){vec3 d=normalize(vP-uJ);vec3 e=transpose(uGaze)*d;vec3 v=normalize(uEye0-vW);vec3 ve=transpose(uGaze)*(transpose(uHeadF)*v);
@@ -50,8 +50,8 @@ o=put(c,1.);}`;
 const MOUTH_F = FRAG + `centroid in vec2 vU;centroid in vec3 vN,vN0,vP,vW;centroid in vec4 vA;in vec3 vR;uniform vec3 uC0,uC1;uniform float uTongue;uniform vec2 uLip;
 void main(){vec3 n=normalize(vN);vec3 v=normalize(uEye0-vW);vec3 t=mix(vec3(.80,.67,.53),vec3(.42,.14,.12),vA.w);if(uTongue>.5)t=vec3(.52,.19,.165)*(.85+.3*noise(vP.xz*1800.));
 t*=mix(1.,.58,uTongue>.5?0.:smoothstep(.62,1.,vA.y)*(1.-vA.w));float low=vA.z,dt=(uLip.x-vP.y)*1000.,db=(vP.y-uLip.y)*1000.,gap=clamp((uLip.x-uLip.y)*1000.,0.,14.);
-float ao=smoothstep(-.034,.014,vP.z);ao*=ao;float a1=mix(.34,1.,smoothstep(-.5,3.,dt)),a2=mix(.10,.5,smoothstep(-.5,6.5,db));
-ao*=uTongue>.5?.30*mix(.25,1.,smoothstep(1.,9.,dt)):mix(a1,a2,low);float wd=uTongue>.5?1.-smoothstep(.003,.0165,abs(vP.x)):1.-smoothstep(.006,.021,abs(vP.x));ao*=mix(uTongue>.5?.085:.3,1.,wd);ao*=mix(.6,1.,smoothstep(0.,5.,gap));
+float ao=smoothstep(-.034,.014,vP.z);ao*=ao;float a1=mix(.34,1.,smoothstep(-.5,3.,dt)),a2=mix(.30,.82,smoothstep(-.6,3.2,db));
+ao*=uTongue>.5?.85*mix(.35,1.,smoothstep(1.,7.,dt)):mix(a1,a2,low);float wd=uTongue>.5?1.-smoothstep(.004,.019,abs(vP.x)):1.-smoothstep(.007,.023,abs(vP.x));ao*=mix(uTongue>.5?.085:.3,1.,wd);ao*=mix(.6,1.,smoothstep(0.,5.,gap));
 float nz=max(dot(n,normalize(v+vec3(0.,.25,0.))),0.);float k=uTongue>.5?ao*(.3+.7*nz):ao*(.55+.45*nz);vec3 c=t*pow(vec3(k),vec3(.86,1.08,1.16));c=max(c,vec3(.018,.005,.0042));
 float s=pow(max(dot(n,normalize(v+vec3(-.1,.5,.6))),0.),40.);c+=vec3(.06)*s*ao;float ed=min(vP.x-uC0.x,uC1.x-vP.x);c=mix(vec3(.085,.024,.022),c,smoothstep(.004,.0125,ed));o=put(c,1.);}`;
 const SHEET_V = COMMON + `layout(location=0)in vec3 p;layout(location=2)in vec2 uv;uniform float uIsHead,uScale,uTime;out vec2 vU;out vec3 vW;out vec3 vP;
@@ -88,7 +88,7 @@ const picture = async (gl, url, aniso) => {
 export async function load(canvas, { base = '/media/me/', light = false } = {}) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); if (!gl) throw Error('no webgl2');
   const small = light, an = gl.getExtension('EXT_texture_filter_anisotropic');
-  const [buf, tSkin, tHair, tCloth, tLids] = await Promise.all([fetch(`${base}head-3.bin.gz`).then(r => { if (!r.ok) throw Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }), ...[small ? 'skin-s' : 'skin', 'hair', 'cloth', 'lids'].map(n => picture(gl, `${base}${n}-3.webp`, an))]);
+  const [buf, tSkin, tHair, tCloth, tLids] = await Promise.all([fetch(`${base}head-4.bin.gz`).then(r => { if (!r.ok) throw Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }), ...[small ? 'skin-s' : 'skin', 'hair', 'cloth', 'lids'].map(n => picture(gl, `${base}${n}-4.webp`, an))]);
   const hl = new Uint32Array(buf, 0, 1)[0], H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), T = { u1: Uint8Array, u2: Uint16Array, i2: Int16Array };
   // numbers are stored as steps from the last one, low bytes then high bytes, because that zips well
   const steps = (n, k, sum = true) => { const b = part(n), c = b.length / 2, m = c / k, o = new Int32Array(c); for (let a = 0; a < k; a++) for (let i = 0, v = 0; i < m; i++) { const j = a * m + i, x = (b[j] | b[c + j] << 8) << 16 >> 16; v = sum ? v + x << 16 >> 16 : x; o[i * k + a] = v; } return o; };

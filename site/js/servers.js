@@ -1,5 +1,5 @@
 // WellnessLiving: draw a day of traffic and see what one stuck server does to the line, then let the others start.
-import { traffic, MOST, STEPS } from './traffic.js?v=20';
+import { traffic, MOST, STEPS } from './traffic.js?v=21';
 const $ = (q) => document.querySelector(q), cv = $('.chart canvas'), tally = $('.tally'), fix = $('.fix'), back = $('.back'), worst = $('.worst'), hour = $('.hour'), num = (v) => (Math.round(v) * 10).toLocaleString('en-CA'); let on = false;
 // the number sits in the deepest part of the queue, or right under it when there's no room inside
 let deepest = [0, 0]; const pin = () => { const [when, peak] = deepest, W = cv.clientWidth, H = cv.clientHeight, w = worst.offsetWidth, h = worst.offsetHeight, deep = Math.min(H / 2, peak * H / 2 / 158), few = deep < h + 34; worst.classList.toggle('few', few); const x = Math.max(16, Math.min(W - w - 16, (when + .5 / 120) * W - w / 2)), y = cv.offsetTop + H / 2 + (few ? deep + 12 : Math.max(12, (deep - h) * .42)); worst.style.translate = `${x}px ${Math.min(y, cv.offsetTop + H - h)}px`; };

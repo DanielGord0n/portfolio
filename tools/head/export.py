@@ -40,7 +40,7 @@ for lo in (False,True):
     tk=[a for a in TK if a[1]==lo]; ref=np.mean([a[4] for a in tk if abs(a[2][0])<.007])
     for m_,_,c_,tan,tip_ in tk:
         q_=P[m_]; sg_=1. if lo else -1.; y=q_[:,1]*sg_; b0=y.min(); u_=(y-b0)/(tip_-b0); u_=np.where(u_>.45,.45+.55*(1-(1-(u_-.45)/.55)**1.7),u_); goal=ref-.0016*(c_[0]/.02)**2; ny_=b0+u_*(goal-b0); d_=(q_-c_)@tan; P[m_]=q_+tan*(d_*(.08+.17*np.clip(u_*1.3,0,1)))[:,None]; P[m_,1]=ny_*sg_; tooth_[m_]=np.clip(np.abs(d_)/np.abs(d_).max(),0.004,1); nt+=1
-print('teeth',nt,len(np.unique(lab[tth])))
+upt=[a for a in TK if not a[1]]; print('tips low',P[TKL:=np.concatenate([a[0] for a in TK if a[1] and abs(a[2][0])<.007])][:,1].max().round(4),'up',P[np.concatenate([a[0] for a in upt if abs(a[2][0])<.007])][:,1].min().round(4)); lift_=float(-.0694-P[TKL][:,1].max()); lw_=lowt; P[lw_,1]+=lift_; tg_=grp('tongue')[used]; P[tg_,1]-=.0012*np.clip((P[tg_,2]+.01)/.02,0,1); P[tg_,2]-=.002; print('lift',lift_); print('teeth',nt,len(np.unique(lab[tth])))
 
 lips_=(grp('upper_lip')|grp('lower_lip'))[used]; nl=N[used]; Pq,_d=ov.project(P,'main'); zv=RZ[Pq[:,1].astype(int).clip(0,H-1),Pq[:,0].astype(int).clip(0,W-1)]; hid=((_d-zv)>.0006)&sk_&(P[:,2]>-.005)&(np.abs(P[:,0])<.034)&(np.abs(P[:,1]-P[lips_][:,1].mean())<.016)
 A_=idx; near=hid.astype(float); I3=src[A_][sk_[src[A_]].all(1)]
@@ -51,7 +51,20 @@ for _ in range(2):
 print('rim',hid.sum(),(near>.1).sum()); rim=np.where(sk_,near,gum); roots=np.where(tooth_>0,tooth_,roots); attr=np.stack([sw[0],roots,np.where(lowt,1,inside),rim],1)
 mid=np.abs(V[:,0])<.0016; ul=np.where(grp('upper_lip')&mid&(V[:,2]>V[grp('upper_lip')&mid][:,2].max()-.006))[0]; ll=np.where(grp('lower_lip')&mid&(V[:,2]>V[grp('lower_lip')&mid][:,2].max()-.006))[0]; LIP=[int(re[ul[np.argmin(V[ul,1])]]),int(re[ll[np.argmax(V[ll,1])]])]; print('lips',V[used][LIP].round(4))
 # ---- the shapes the face can make
-ox=np.load('models/gnm-v4/v4_0/gnm_openxr_head.npz',allow_pickle=True); names=[str(n) for n in ox['expression_names']]; X=ox['expression_basis'][:,used]; shp=[]; dv=[]; di=[]
+ox=np.load('models/gnm-v4/v4_0/gnm_openxr_head.npz',allow_pickle=True); names=[str(n) for n in ox['expression_names']]; X=np.array(ox['expression_basis'][:,used]); shp=[]; dv=[]; di=[]
+# lips stay together near the corners of the mouth, the way real ones do
+def corners_shut(x):
+    ulm,llm=np.where(grp('upper_lip')[used])[0],np.where(grp('lower_lip')[used])[0]; base=P; d_,n__=cKDTree(base[llm]).query(base[ulm]); ok_=d_<.0013; a_,b_=ulm[ok_],llm[n__[ok_]]; xs_=np.linspace(-.0265,.0285,56)
+    x0_=(base[a_,0]+base[b_,0])/2; w_=np.exp(-((xs_[:,None]-x0_)/.0011)**2); pr_=(w_@(x[a_,1]-x[b_,1]))/(w_.sum(1)+1e-9); pr_[w_.sum(1)<.05]=0; pr_=np.maximum(pr_,0)
+    xc_=np.abs(base[:,0]-.0012); u_=np.clip((xc_-.0115)/(.0232-.0115),0,1); k_=u_*u_*(3-2*u_); g_=np.interp(base[:,0],xs_,pr_,left=0,right=0)*k_
+    y0_=-.0708; dy_=base[:,1]-y0_; isl=np.zeros(len(P),bool); isl[llm]=1; isu=np.zeros(len(P),bool); isu[ulm]=1; low_=isl|(~isu&(dy_<0)); fall=np.exp(-(np.maximum(0,np.abs(dy_)-.004)/.011)**2)*np.clip((base[:,2]+.012)/.012,0,1)*sk_; out=x.copy(); out[:,1]+=np.where(low_,.62,-.38)*g_*fall; return out
+for n_ in ('jaw_drop','lower_lip_depressor_l','lower_lip_depressor_r','upper_lip_raiser_l','upper_lip_raiser_r'):
+    i_=names.index(n_); X[i_]=corners_shut(X[i_])
+    if n_=='jaw_drop': # the underside of the chin goes down with the chin
+        r2_=(P[:,0]/.036)**2+((P[:,1]+.126)/.020)**2+((P[:,2]-.002)/.034)**2; w_=np.exp(-r2_**1.5)*sk_*(P[:,1]<-.095); pog=sk_&(np.abs(P[:,0])<.006)&(np.abs(P[:,1]+.114)<.005)&(P[:,2]>.015); tgt=X[i_][pog].mean(0); print('chin',tgt.round(4),pog.sum()); add=np.maximum(0,X[i_][:,1]-tgt[1]*.95)*w_; X[i_][:,1]-=add; X[i_][:,2]+=np.minimum(0,tgt[2]*.8-X[i_][:,2])*w_
+    if n_=='jaw_drop': # and the corners themselves drop less than the model's
+        for sx_ in (-1,1):
+            c_=np.array([.0012+sx_*.0240,-.0705]); w_=np.exp(-(((P[:,0]-c_[0])/.015)**2+((P[:,1]-c_[1])/.013)**2))*sk_*np.clip((P[:,2]+.012)/.012,0,1); m_=w_>.85; X[i_][:,1]-=.62*X[i_][m_,1].mean()*w_
 skip={'tongue_left','tongue_right','jaw_sideways_left','jaw_sideways_right','cheek_suck_l','cheek_suck_r'}
 for n,x in zip(names,X):
     if n in skip: continue
@@ -113,6 +126,23 @@ earY=V[grp('ears')][:,1]; print('ears',earY.min().round(3),earY.max().round(3));
 BS=hz['BS']; nb=min(len(BS),2600); BS=BS[rng.permutation(len(BS))[:nb]][:,np.linspace(0,9,8).round().astype(int)]
 q,d=ov.project(BS.reshape(-1,3).astype('f8'),'main'); cover=smp(cv2.dilate(ha,np.ones((3,3))),q)>.25; lim=smp(zs,q)+.008; bad=cover&(d<lim); q3=np.concatenate([q*0,d[:,None]],1); BSf=BS.reshape(-1,3).astype('f8'); BSf[bad]=unp(q[bad,0],q[bad,1],lim[bad]); BSf[:,0]*=.95; BSf[:,1]=np.where(BSf[:,1]>.03,.03+(BSf[:,1]-.03)*.95,BSf[:,1]); BS=nd.gaussian_filter1d(BSf.reshape(BS.shape),1.1,axis=1,mode='nearest'); sg=np.diff(BS,axis=1); sl=np.linalg.norm(sg,axis=2,keepdims=True); cs_=(sg[:,1:]*sg[:,:-1]/(sl[:,1:]*sl[:,:-1]+1e-12)).sum(2).min(1); q9,_=ov.project(BS[:,-1],'main'); BS=BS[(cs_>.55)&(sl[...,0].max(1)<.03)&(q9[:,1]<600)&(BS[...,1].min(1)>eY+.016)&~((np.abs(BS[...,0])>.05)&(BS[...,1]<-.03)&(BS[...,2]>-.075)).any(1)]; print('kept',len(BS)); print('pushed back',bad.mean())
 sk=cv2.imread('work/skin.png'); 
+# the photo's shading beside the mouth reads as smudges once the mouth moves; the ears are redder than the face
+_T=sk.shape[0]; _S=(skin[used])[src]; _uv=UV*_T
+from scipy.interpolate import LinearNDInterpolator as _LI
+_lab=cv2.cvtColor(sk.astype('f4')/255,cv2.COLOR_BGR2LAB)
+for _c in [V[np.argmin(np.linalg.norm(px-np.array(q_),axis=1)+1e3*(~skin)+1e3*(V[:,2]<.005))] for q_ in ((474,673),(636,673))]:
+    _k=_S&(np.linalg.norm(P[src]-_c,axis=1)<.03); _b0=np.maximum(_uv[_k].min(0)-4,0).astype(int); _b1=(_uv[_k].max(0)+4).astype(int); X_,Y_=np.meshgrid(np.arange(_b0[0],_b1[0]),np.arange(_b0[1],_b1[1])); D_=np.nan_to_num(_LI(_uv[_k],P[src][_k]-_c)(X_+.5,Y_+.5),nan=.05)
+    cov=np.zeros(X_.shape,'u1'); [cv2.fillConvexPoly(cov,(_uv[_t]-_b0).round().astype('i4'),1) for _t in idx[_k[idx].all(1)] if np.ptp(_uv[_t],axis=0).max()<60]; D_=np.where(cov[...,None]>0,D_,.05)
+    out_=D_[...,0]*np.sign(_c[0]); up_=D_[...,1]; R_=_lab[_b0[1]:_b1[1],_b0[0]:_b1[0]]; st=lambda x,a,b:(lambda q:q*q*(3-2*q))(np.clip((x-a)/(b-a),0,1))
+    r_=np.hypot((out_-.001)/1.15,(up_-.003)/1.05); m_=1-st(r_,.0085,.0165); lip_=(1-st(out_,-.0060,-.0022))*(1-st(np.abs(up_-.0008),.0008-.30*np.minimum(out_,0),.0028-.30*np.minimum(out_,0)))
+    bl=cv2.GaussianBlur(R_[...,0],(0,0),2); far=(out_>.004)&(up_>.009)&(up_<.024)&(out_<.02); dk=np.where(far,bl-cv2.GaussianBlur(R_[...,0],(0,0),14),99); mo=np.unravel_index(dk.argmin(),dk.shape); print('mole',dk.min().round(1),D_[mo].round(4))
+    if dk.min()<-7: m_*=st(np.linalg.norm(D_-D_[mo],axis=2),.0022,.0042)
+    m_*=1-lip_; lo_=cv2.GaussianBlur(R_,(0,0),4); ring=(r_>.0125)&(r_<.019)&(out_>.002)&(np.abs(D_[...,2])<.02)&(np.abs(up_)<.02)&(R_[...,0]>40); tg=np.percentile(lo_[ring],55,axis=0); dl_=np.clip(tg[0]-lo_[...,0],0,30); k_=np.clip(dl_/10,0,1)[...,None]
+    crease=np.exp(-(np.minimum(out_,0)**2*.2+np.maximum(out_+.001,0)**2*4+(2.4*up_)**2)/.0016**2); w_=(m_*(.88-.35*crease))[...,None]; print('corner',tg,dl_[m_>.5].mean(),ring.sum()); R_+=(np.dstack([dl_[...,None],k_*(tg[1:]-lo_[...,1:])])*w_+(lo_-R_)*w_*k_*.3).astype('f4')
+ek=np.zeros((_T,_T),'f4'); _er=(grp('ears')[used])[src]
+for _t in idx[_er[idx].all(1)]: cv2.fillConvexPoly(ek,_uv[_t].round().astype('i4'),1.)
+ek=cv2.GaussianBlur(ek,(0,0),9); _face=_lab[int(_T*.45):int(_T*.55),int(_T*.45):int(_T*.55)].mean((0,1)); print('ear',_lab[ek>.9].mean(0),'face',_face); _lab[...,1]-=ek*np.maximum(0,_lab[...,1]-_face[1]-2)*.6
+sk=(cv2.cvtColor(_lab,cv2.COLOR_LAB2BGR)*255).clip(0,255).round().astype('u1')
 for s,n in ((2048,'skin'),): 
     cv2.imwrite(f'out/{n}.png',sk)
 SH=np.load('work/skin.npz')['SH']

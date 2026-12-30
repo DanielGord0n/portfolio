@@ -11,3 +11,9 @@ Run in this order from a working folder holding `models/` (the GNM download and 
 4. `export.py` writes `out/`: the head, 62 face shapes and the textures.
 
 Photos are private and stay out of this repository. The mouth timings come from `tools/model/mouth.py`.
+
+## How it moves
+
+`speech/` measures how two people move their lips, jaw, head and brows in public recordings of speeches (about nine minutes), and learns which movement goes with which sound. For each recorded answer it picks stretches of that movement whose sound matches best, then makes sure every vowel opens, every "oo" is round and every p, b and m closes. `track.py`, `an.py`, `mj.py` and `fitw.py` do the measuring, `af.py` the sound, `us.py` the mouth, `hd.py` the head and brows, and `pack.py` writes `site/js/move.js`.
+
+Only the movement is used. The recordings are not in this repository or on the site, and no one's face or voice is copied from them. After recording a new answer, run `af.py`, `us.py`, `hd.py` and `pack.py`.
