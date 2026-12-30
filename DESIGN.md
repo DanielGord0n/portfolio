@@ -3,7 +3,7 @@
 ## Idea
 
 **Every project on this site is something you can use, not a picture of it.** You give the sorting model your own message, draw the traffic
-that broke the servers, slide the sequences to check the claim and walk around Toronto. The home page opens on Daniel's face in metal pins, which turn into a 3D Daniel you can put a question to.
+that broke the servers, slide the sequences to check the claim and walk around Toronto. The home page opens on Daniel's face in metal pins, which stay until someone asks a question. Then they sink and a 3D Daniel answers (Daniel’s choice, 2026-12-30).
 
 Get to the point, then impress. The first screen of every page says what it is, what Daniel built and how it turned out.
 
