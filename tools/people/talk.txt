@@ -1,0 +1,83 @@
+# Is the writer asking for something? tune teaches the sorter, test checks it. set | 1 asks, 0 doesn't | message
+tune|0|Thanks, see you Thursday
+tune|0|Great, that works for me
+tune|0|Happy birthday to Mia
+tune|0|I'm out of the office until Monday
+tune|0|Lunch was lovely today
+tune|0|Got it, thank you so much
+tune|0|The meeting moved to three
+tune|0|Sounds good, talk soon
+tune|0|I loved the new trailer
+tune|0|My train is late again
+tune|0|Congratulations on the award
+tune|0|We finished the scene last night
+tune|0|Here are the photos from Friday
+tune|0|Just letting you know I'm on my way
+tune|0|No worries, take your time
+tune|0|The coffee machine is fixed
+tune|0|It was nice to meet you
+tune|0|See attached for the new schedule
+tune|0|I sent the script to everyone
+tune|0|The horse scene looks great
+tune|0|Our surgeon scene went well
+tune|0|I had fish for dinner
+tune|0|Good morning everyone
+tune|0|Ok
+tune|0|The boat shoot is done
+tune|0|Never mind, I found the answer
+tune|1|How fast can a horse run?
+tune|1|Can you find someone who knows about ships
+tune|1|I need to talk to a surgeon
+tune|1|Who knows how to pick a lock?
+tune|1|We need help with a courtroom scene
+tune|1|What would a pilot say here?
+tune|1|Looking for someone who has been in prison
+tune|1|Is this how a chef holds a knife?
+tune|1|Please check if the sword is right
+tune|1|Do bees attack at night?
+tune|1|Would a nurse do this?
+tune|1|I want to know how bombs are defused
+tune|1|Does anyone understand steam trains?
+tune|1|Could you ask a farmer about the harvest
+tune|1|Find me an expert on ancient Rome
+tune|1|Tell me what a boxer eats
+tune|1|Why do ships float?
+tune|1|We're writing a bank robbery and need advice
+tune|1|Someone who can explain opera to me
+tune|1|When do sheep have lambs?
+tune|1|Which knots do sailors use?
+tune|1|Need an expert in poison for episode two
+tune|1|Has anyone here ever driven a train?
+tune|1|Are owls out in winter?
+tune|1|Help me make the fight look real
+tune|1|How deep is too deep for a diver?
+test|0|Thanks for lunch yesterday
+test|0|See you at the premiere
+test|0|I'll be ten minutes late
+test|0|That was the best scene so far
+test|0|The dog on set was adorable
+test|0|Perfect, thank you
+test|0|I'm on holiday next week
+test|0|The new office is lovely
+test|0|We wrapped the ship scene today
+test|0|Just saw the poster and I love it
+test|0|My daughter started school today
+test|0|All good here
+test|0|The baker sent us cakes
+test|0|It rained the whole shoot
+test|0|I read the script on the plane
+test|1|How do you stop a runaway train?
+test|1|I need someone who knows medieval castles
+test|1|Can a dog smell fear?
+test|1|We need a real detective to read this
+test|1|Who can teach our actor to box?
+test|1|Is there anyone who has flown a jet?
+test|1|Would a judge say that?
+test|1|Please help us get the operation right
+test|1|What does a bank vault look like inside?
+test|1|Looking for a ballet dancer to check our script
+test|1|Do gardeners wear gloves?
+test|1|Can you ask how wine is made
+test|1|Our writer wants to meet a burglar
+test|1|Where do owls sleep?
+test|1|Explain how a corset works

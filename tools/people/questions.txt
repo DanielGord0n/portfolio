@@ -1,0 +1,87 @@
+# Marked by hand before scoring. set | who could answer: names split by commas, or nobody | question
+tune|Marta,Owen|Could a small boat sail in a hurricane?
+tune|Amara,Leo|How long can someone survive a stab wound?
+tune|Ruth|How do you open a safe without the code?
+tune|Pia|Can a horse jump a wall that high?
+tune|Vikram|What does the pilot say when an engine fails?
+tune|Cosima,Barnaby|Did knights really sleep in castles this cold?
+tune|Marco,Yuki|How would a chef hold the knife?
+tune|Renee,Malik|Would a judge allow that question?
+tune|Trevor|How do you cheat at cards?
+tune|Beatrix|What would a rich woman wear in 1890?
+tune|Noor|Is this piano piece too hard for a child?
+tune|Ilse|Which wire do you cut on a bomb?
+tune|nobody|What does lava sound like?
+tune|nobody|How do astronauts sleep in space?
+tune|nobody|What would a robot dream about?
+tune|nobody|How do you win a chess tournament?
+tune|nobody|How does a spy satellite work?
+tune|nobody|What do you say at a Hindu wedding?
+tune|nobody|How do you land a spaceship on Mars?
+tune|nobody|How do tattoos heal?
+tune|nobody|How do you write computer code that quickly?
+tune|nobody|What happens inside a tornado?
+tune|Mikkel|Could an avalanche bury a whole village?
+tune|Kit|Would touching that wire kill him?
+tune|Hollis|What month do they harvest the wheat?
+tune|Anouk|How do dancers stand on their toes?
+test|Marta,Owen,Tomas,Isla|Would they still leave port in thick fog?
+test|Keiko|How deep can a diver go before passing out?
+test|Isla|How long would she last in freezing water?
+test|Owen|What do sailors shout when they raise a sail?
+test|Amara|Would a surgeon really work by candlelight?
+test|Leo|How do you restart someone's heart?
+test|Sunita|What would a midwife bring to a birth in 1950?
+test|Henrik|How many sleeping pills would be dangerous?
+test|Renee,Malik,Felix|Can a lawyer shout objection like that?
+test|Dora|Who gets the house when they split up?
+test|Colm|Can you get fingerprints off a wet glass?
+test|Ruth|How would a thief get past this alarm?
+test|Andre|What time do the lights go out in prison?
+test|Nadia|How would a detective question the husband?
+test|Pia|How fast can a horse gallop in snow?
+test|Gus|Could a dog follow his scent through a river?
+test|Lena|Is it safe to put an actor near a lion?
+test|Abel|What happens if she knocks over a beehive?
+test|Wren|Which owl would you hear in this forest?
+test|Marco|What is a busy restaurant kitchen like at eight?
+test|Bettina|How early does a baker start work?
+test|Clem|How does a bartender throw a bottle like that?
+test|Hollis|Could two people hide in a corn field?
+test|Siobhan|What does a lambing shed look like in March?
+test|Edda|Which garden plant could poison him?
+test|Dmitra|Can you start an old car without a key?
+test|Bo|How do you spin a car around on ice?
+test|Vikram|Would the captain leave the cockpit?
+test|Greta|How long does a steam train take to stop?
+test|Sol|What is inside a pocket watch?
+test|Raf|How much dynamite would it take to drop this tower?
+test|Teo|What happens if the lift cable snaps?
+test|Barnaby|How heavy is a real sword?
+test|Ilse|What does a landmine look like?
+test|Farah|How do we fake a punch to the jaw?
+test|Aldo|What did gladiators eat before a fight?
+test|Beatrix|How long did it take to lace up a corset?
+test|Emeka|How did they break enemy codes in the war?
+test|Violeta|Could shouting ruin a singer's voice?
+test|Hamish|What wood is a violin made from?
+test|Priya|How would you rob a bank vault?
+test|Stellan|How does a trader lose everything in a day?
+test|Odile|How do you spot a fake painting?
+test|Zola|How long does it take to get up after a knockout?
+test|Mikkel|Can you ski with a broken leg?
+test|Carmen|What does a coach say at half time?
+test|nobody|What does the surface of the moon feel like?
+test|nobody|How do you hack into a phone?
+test|nobody|What does a volcano smell like?
+test|nobody|How do you do a magic trick with a coin?
+test|nobody|How would aliens talk to us?
+test|nobody|What does a priest say at a funeral?
+test|nobody|How do you put on a sari?
+test|nobody|How does a telescope find a planet?
+test|nobody|How fast does a skateboard go downhill?
+test|nobody|What do people do at a yoga retreat?
+test|nobody|How do you become a famous influencer?
+test|nobody|What did dinosaurs sound like?
+test|nobody|How do you run a school classroom?
+test|nobody|How do you clean graffiti off a subway train?

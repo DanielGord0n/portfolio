@@ -68,7 +68,7 @@ input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-w
 /* Moving between pages: the project's picture grows into its page */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 .bar{view-transition-name:bar}::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
-.b1 .pic,[data-page=telltours] .still{view-transition-name:telltours}.b2 .pic,[data-page=guidepoint] .trays{view-transition-name:guidepoint}.b3 .pic,[data-page=mcg] .pic{view-transition-name:mcg}.b4 .pic,[data-page=wellnessliving] .chart{view-transition-name:wellnessliving}.b5 .pic,[data-page=base-sequences] .rows{view-transition-name:records}
+.tt .pic,[data-page=telltours] .still{view-transition-name:telltours}.floor{view-transition-name:guidepoint}.mcg .stand,[data-page=mcg] .pic{view-transition-name:mcg}.wl .pic,[data-page=wellnessliving] .chart{view-transition-name:wellnessliving}.math .pic,[data-page=base-sequences] .rows{view-transition-name:records}
 @media(max-width:379px){.bar{gap:12px}.bar nav{gap:11px}.bar nav a{font-size:.92rem}}@media(max-width:340px){.bar nav{gap:8px}.bar nav a{font-size:.84rem}}
 @media(max-width:960px) and (max-height:480px) and (orientation:landscape){.me{display:grid;grid-template-columns:36vw minmax(0,1fr);gap:0}.me img{height:calc(100svh - var(--bar));aspect-ratio:auto;object-position:50% 12%}.me>div{padding:12px var(--pad) 0 24px}}
 @media(max-width:900px){.more li a{padding:10px 8px;margin:-10px -8px;min-width:48px;text-align:center}}

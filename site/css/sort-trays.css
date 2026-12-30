@@ -1,8 +1,0 @@
-/* The trays, on the Guidepoint page and on the home page */
-.trays{position:relative;flex:1;min-height:236px;margin-top:3vh}.trays ul{list-style:none;padding:0;position:absolute;inset:0}
-.tray{position:absolute;left:0;top:0;width:var(--w);display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(1.3rem,1.7vw,1.8rem);line-height:1;font-weight:600;letter-spacing:-.02em}.tray b{font-weight:600}.tray i{font-style:normal;font-weight:400}
-.trays li{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--step) + 40px);padding:9px 12px 0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:#fbfcfb;color:#0b2a1e;font-size:clamp(.9375rem,1.05vw,1.35rem);line-height:1.15;font-weight:500;box-shadow:0 -1px 0 #0002,0 -3px 9px #0003;transform-origin:50% 0}
-.trays.ready li{transition:translate .6s cubic-bezier(.3,.8,.2,1),rotate .6s}.trays.ready .tray{transition:translate .4s}
-.trays li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.roomy.snug li{padding-top:5px;font-size:.875rem;line-height:1.14;align-items:start}.roomy li span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance}.trays li small{font-size:.875em;font-weight:400;color:#4b6358;white-space:nowrap}.trays .bad small{color:#b3261e;font-weight:600}.trays .mine{background:var(--lamp)}.trays .mine small{color:#3d2500}.trays .new{translate:0 -180px!important}
-.narrow li{height:31px;padding-top:5px;box-shadow:0 1px 0 #0b2a1e22}
-@media(max-width:400px){.narrow li{font-size:min(3.75vw,.92rem);padding-inline:9px;gap:6px}.narrow li small{font-size:.85em}}

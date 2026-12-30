@@ -1,0 +1,62 @@
+# Everyone here is invented. field | name | job | what they know
+Sea|Marta|harbour pilot|steers cargo ships into port in storms, tides, fog and wind
+Sea|Owen|tall ship sailor|sails, rigging, knots and masts on old sailing ships
+Sea|Keiko|deep sea diver|diving, breathing gas, the bends and shipwrecks
+Sea|Tomas|trawler fisherman|catching cod with nets, fishing boats and winters at sea
+Sea|Isla|lifeboat volunteer|drowning, cold water survival and rescue at sea
+Medicine|Amara|trauma surgeon|operating on gunshot and stab wounds, blood loss and stitches
+Medicine|Leo|paramedic|ambulances, CPR, heart attacks and emergency calls
+Medicine|Sunita|midwife|pregnancy, labour and delivering babies at home
+Medicine|Henrik|pharmacist|medicines, doses, overdoses and side effects
+Medicine|Joy|night nurse|hospital wards, patients at night and changing dressings
+Law|Renee|defence lawyer|criminal trials, juries, objections and cross examination
+Law|Malik|judge|sentencing, evidence and what happens in a courtroom
+Law|Dora|divorce lawyer|custody, wills, marriage contracts and settlements
+Law|Felix|court clerk|oaths, court records and warrants
+Police|Nadia|homicide detective|murder investigations, interviews and suspects
+Police|Colm|fingerprint examiner|fingerprints, DNA and forensic evidence at a crime scene
+Police|Ruth|retired burglar|picking locks, safes, alarms and breaking into houses
+Police|Andre|prison guard|life in jail, cells, riots and escapes
+Animals|Pia|horse trainer|riding, galloping, saddles and stunt horses
+Animals|Gus|dog handler|training dogs, tracking scents and police dogs
+Animals|Lena|zoo vet|treating lions, elephants, snakes and sick animals
+Animals|Abel|beekeeper|bees, hives, stings and honey
+Animals|Wren|bird watcher|owls, crows, bird calls and migration
+Kitchen|Marco|head chef|restaurant kitchens, knives, sauces and cooking dinner under pressure
+Kitchen|Yuki|sushi chef|raw fish, rice and Japanese cooking
+Kitchen|Bettina|baker|bread, dough, ovens and wedding cakes
+Kitchen|Clem|bartender|cocktails, whisky, beer and running a bar
+Farm|Hollis|wheat farmer|tractors, harvest, crops and soil
+Farm|Siobhan|sheep farmer|lambing, shearing and sheepdogs on a hill farm
+Farm|Paulo|vineyard keeper|grapes, picking and making wine
+Farm|Edda|gardener|flowers, roses, trees and poisonous plants
+Machines|Dmitra|car mechanic|engines, brakes, gears and fixing old cars
+Machines|Bo|rally driver|car chases, drifting, crashes and driving fast on ice
+Machines|Vikram|airline pilot|flying jets, cockpits, take-off, landing and turbulence
+Machines|Greta|train driver|locomotives, signals, rails and steam trains
+Machines|Sol|clockmaker|old watches, springs and gear trains
+Buildings|Ines|architect|houses, plans, staircases and old buildings
+Buildings|Raf|demolition engineer|explosives, bringing down towers and controlled blasts
+Buildings|Kit|electrician|wiring, fuses, power cuts and electric shocks
+Buildings|Mona|bricklayer|walls, mortar, scaffolding and building sites
+Buildings|Teo|lift engineer|elevators, cables and people stuck in lifts
+Soldiers|Barnaby|sword maker|swords, armour, blades and forging steel
+Soldiers|Ilse|bomb disposal officer|defusing bombs, mines and wires
+Soldiers|Jonah|infantry sergeant|soldiers, rifles, trenches and orders in battle
+Soldiers|Farah|fight director|punches, falls and stage fights that look real
+History|Cosima|medieval historian|castles, knights, plague and peasants in the Middle Ages
+History|Aldo|Roman historian|ancient Rome, gladiators, emperors and Latin
+History|Beatrix|costume historian|corsets, gowns, hats and what people wore in the past
+History|Emeka|war historian|the First and Second World Wars, spies and codes
+Music|Noor|concert pianist|playing piano, Chopin, practice and stage fright
+Music|Dez|drummer|rock bands, touring, drums and recording an album
+Music|Violeta|opera singer|singing, breath, arias and losing your voice
+Music|Hamish|violin maker|carving violins, wood, varnish and strings
+Money|Priya|bank manager|loans, vaults, bank robberies and accounts
+Money|Stellan|stock trader|shares, crashes, trading floors and losing millions
+Money|Odile|auctioneer|art auctions, bids, paintings and forgeries
+Money|Trevor|poker player|cards, bluffing, casinos and betting
+Sport|Zola|boxer|boxing matches, knockouts, training and weight cuts
+Sport|Mikkel|ski racer|downhill skiing, snow, avalanches and broken legs
+Sport|Carmen|football coach|soccer tactics, penalties and dressing rooms
+Sport|Anouk|ballet dancer|ballet, pointe shoes, rehearsals and injuries

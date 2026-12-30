@@ -17,7 +17,7 @@ Edit the words in `pages/`, never in `site/*.html`: `tools/pages.mjs` adds the m
 - Home: `js/pins.js` runs the opening: the wall of pins in `js/wall.js` (plain WebGL2) sinks and the 3D me takes its place. `js/ask.js` handles the questions, here and on the MCG page. Its shapes are height maps in `site/media/wall/`, made by
   `tools/shapes.py` and `tools/face.py`.
 - TellTours: `js/walk.js` moves the camera through `js/toronto.js` (Toronto from map data, plain WebGL2); `js/facts.js` is the fact check.
-- Guidepoint: `js/sort.js` is the page, `js/trays.js` the slips and trays, and `js/decide.js` runs a small language model (all-MiniLM-L6-v2, Apache 2.0) in a worker, `js/decider.js`.
+- Guidepoint: `js/map.js` is the page, `js/rise.js` the floor of pins (plain WebGL2, with a flat version for browsers without a graphics card) and `js/match.js` picks who fits. `js/finder.js` runs a small language model (all-MiniLM-L6-v2, Apache 2.0) in a worker. The studio's people and the test questions are in `tools/people/`; run `node tools/people/build.mjs` after changing them.
 - MCG: `js/ask.js` is the page. `js/person.js` runs the 3D me (looking around, blinking, talking) and `js/head.js` draws it (plain WebGL2, files in `media/me/`).
   `js/asker.js` runs the same language model and `js/find.js` picks one of the notes in `tools/model/notes.json`; below a set closeness it picks none.
   After editing the notes, run `tools/model/notes.mjs`, `tools/model/voice.mjs` and `tools/model/mouth.py`, which times the mouth to the sounds in each recording.
@@ -25,7 +25,7 @@ Edit the words in `pages/`, never in `site/*.html`: `tools/pages.mjs` adds the m
   Until then, or if Gemini fails, typed questions go to the notes. Set a monthly spending limit on the key in Google AI Studio: the limit in the code is only a light one per visitor.
 - WellnessLiving: `js/servers.js` is the page and `js/traffic.js` the queue model and its chart (2D canvas).
 - Math: `js/zero.js` is the page and `js/slide.js` draws the rows and counts matching signs.
-- Home, lower down: `js/bands.js` runs the same scenes, small, in the five project bands.
+- Home, lower down: `js/scenes.js` starts each project's own scene when you reach it. `media/tt-*` are stills of the TellTours one, drawn by `js/toronto.js` with the name in the sky.
 
 The small shapes in the project list come from Phosphor Icons (MIT).
 The 3D me is Google's open GNM head model (Apache License 2.0), changed to fit photos of me: `tools/head/` has the steps. The photos aren't in this repository.

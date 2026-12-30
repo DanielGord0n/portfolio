@@ -1,5 +1,0 @@
-// Scores the 120 labelled messages in scored.txt ("team|message" on each line) and writes site/js/scored.js.
-import { load, odds, TEAMS } from '../../site/js/decide.js'; import { readFileSync, writeFileSync } from 'node:fs'; import { gunzipSync } from 'node:zlib';
-const here = (p) => new URL(p, import.meta.url), b = gunzipSync(readFileSync(here('../../site/media/minilm-1.bin.gz'))), near = await load(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), NAMES = [...TEAMS, 'A person'];
-const rows = readFileSync(here('scored.txt'), 'utf8').trim().split('\n').map((l) => { const [team, text] = l.split('|'), p = odds(near(text)).slice(0, TEAMS.length), k = p.indexOf(Math.max(...p)); return [text, NAMES.indexOf(team), k, +p[k].toFixed(3)]; }).sort((a, b) => b[3] - a[3]);
-writeFileSync(here('../../site/js/scored.js'), `// 120 made-up messages: the text, where it belongs (0 to 4), the team the model picked, and its score. Made by tools/model/score.mjs.\nexport const SCORED = ${JSON.stringify(rows)};\n`);

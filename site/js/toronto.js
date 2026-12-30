@@ -1,6 +1,6 @@
 // Toronto and its harbour, drawn from OpenStreetMap footprints and heights (tools/city). Plain WebGL2, no library.
 // Metres from the CN Tower: x east, y north, z up. The tower itself is built from its published heights.
-import { webgl2 } from './gl.js?v=29';
+import { webgl2 } from './gl.js?v=30';
 const NOISE = `float h1(float n){return fract(sin(n)*43758.5453);}float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+7.1;a*=.5;}return s;}`;
@@ -75,9 +75,9 @@ precision highp float;in vec4 col;out vec4 o;uniform float night;void main(){flo
 const QV = `#version 300 es
 layout(location=0) in vec2 q;out vec2 uv;void main(){uv=q*.5+.5;gl_Position=vec4(q,.99999,1.);}`;
 const SF = `#version 300 es
-precision highp float;in vec2 uv;out vec4 o;uniform mat4 inv;${NOISE}${AIR}
+precision highp float;in vec2 uv;out vec4 o;uniform mat4 inv;uniform sampler2D word;uniform vec4 at;${NOISE}${AIR}
 void main(){vec4 a=inv*vec4(uv*2.-1.,1.,1.);vec3 d=normalize(a.xyz/a.w-eye),c=sky(d);if(d.z>0.){vec2 p=d.xy/(d.z+.16);float f=smoothstep(.42,.86,fbm(p*1.1+time*.004))*smoothstep(.02,.22,d.z);c=mix(c,mix(vec3(.92,.88,.82),vec3(.012,.022,.036)+vec3(.26,.095,.035)*exp(-d.z*5.)*(.25+.75*smoothstep(.2,-.8,d.x)),night),f*.62);
-vec2 g=floor(d.xy/(1.+d.z)*560.);float s=step(.9994,h2(g))*smoothstep(.12,.5,d.z);c+=s*vec3(.20,.24,.22)*night*(1.-f)*h2(g+3.);}o=vec4(c,1.);}`;
+vec2 g=floor(d.xy/(1.+d.z)*560.);float s=step(.9994,h2(g))*smoothstep(.12,.5,d.z);c+=s*vec3(.20,.24,.22)*night*(1.-f)*h2(g+3.);}if(at.z>0.){vec2 q=(uv-at.xy)/at.zw;if(all(greaterThan(q,vec2(0.)))&&all(lessThan(q,vec2(1.))))c=mix(c,mix(vec3(.008,.040,.030),vec3(.40,.44,.42),night),texture(word,vec2(q.x,1.-q.y)).a);}o=vec4(c,1.);}`;
 const DF = `#version 300 es
 precision highp float;in vec2 uv;out vec4 o;uniform sampler2D a;uniform vec2 px;uniform float cut;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 k=vec2(i&1,i>>1)*2.-1.;c+=min(texture(a,uv+k*px).rgb,vec3(6.));}c*=.25;float l=max(c.r,max(c.g,c.b));o=vec4(c*max(0.,l-cut)/max(l,1e-4),1.);}`;
 const UF = `#version 300 es
@@ -130,7 +130,8 @@ function tower(sides) {
 }
 
 // lite, for phones: fewer buildings, a smaller reflection, no multisampling.
-export function toronto(cv, data, lite = false) {
+// word: a name to write across the sky, so the skyline stands in front of it
+export function toronto(cv, data, lite = false, word = '') {
   const gl = webgl2(cv, { antialias: false, alpha: false }); if (!gl) throw new Error('no webgl2');
   const hdr = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float'); gl.getExtension('OES_texture_float_linear');
   const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getAttachedShaders(p).map((s) => gl.getShaderInfoLog(s)).join('') + gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
@@ -162,6 +163,7 @@ export function toronto(cv, data, lite = false) {
   // one shadow map for the morning sun, drawn once
   const sun = norm([.62, -.42, .36]), SM = lite ? 2048 : 4096, light = mul(new Float32Array([1 / 1700, 0, 0, 0, 0, 1 / 1100, 0, 0, 0, 0, -1 / 3200, 0, 0, 0, 0, 1]), look([sun[0] * 10, sun[1] * 10, sun[2] * 10], [0, 0, 0], [0, 0, 1])), shade = gl.createTexture();
   { gl.bindTexture(gl.TEXTURE_2D, shade); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM); for (const [k, v] of [['MIN_FILTER', gl.LINEAR], ['MAG_FILTER', gl.LINEAR], ['COMPARE_MODE', gl.COMPARE_REF_TO_TEXTURE], ['WRAP_S', gl.CLAMP_TO_EDGE], ['WRAP_T', gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shade, 0); gl.viewport(0, 0, SM, SM); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); for (const [p, m] of [[P.zb, B], [P.zt, T]]) { gl.useProgram(p.p); gl.uniformMatrix4fv(p.u.vp, false, light); if (p.u.flip) gl.uniform1f(p.u.flip, 1); gl.bindVertexArray(m.a); gl.drawArrays(gl.TRIANGLES, 0, m.n); } gl.deleteFramebuffer(f); }
+  let sign = null, wide = 1; if (word) { const c = Object.assign(document.createElement('canvas'), { width: 2048, height: 512 }), t = c.getContext('2d'); t.font = '600 400px Familjen'; t.letterSpacing = '-20px'; const m = t.measureText(word), k = 2020 / m.width; t.font = `600 ${400 * k}px Familjen`; t.letterSpacing = `${-20 * k}px`; const h = Math.ceil(400 * k * .76); c.height = h; t.font = `600 ${400 * k}px Familjen`; t.letterSpacing = `${-20 * k}px`; t.fillText(word, 4, h - 400 * k * .03); wide = c.width / h; sign = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, sign); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
   let W = 0, H = 0, R = {}; const fmt = hdr ? [gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT] : [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE];
   const target = (w, h, depth) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt[0], w, h, 0, fmt[1], fmt[2], null); for (const k of ['MIN_FILTER', 'MAG_FILTER']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl.LINEAR); for (const k of ['WRAP_S', 'WRAP_T']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl.CLAMP_TO_EDGE); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); let d = null; if (depth) { d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); } return { t, f, d, w, h }; };
   const free = (r) => { if (!r) return; gl.deleteTexture(r.t); gl.deleteFramebuffer(r.f); r.d && gl.deleteRenderbuffer(r.d); };
@@ -184,7 +186,7 @@ export function toronto(cv, data, lite = false) {
       if (s.eye[2] < 700 && s.at[2] > 5) { gl.bindFramebuffer(gl.FRAMEBUFFER, R.mir.f); gl.viewport(0, 0, R.mir.w, R.mir.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); solids(-1); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, R.ms.f); gl.viewport(0, 0, W, H); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); solids(1);
       let u = use(P.g, vp); tex(u.map, map, 0); tex(u.mir, R.mir.t, 1); gl.uniform4fv(u.box, box); gl.uniform2f(u.res, W, H); gl.bindVertexArray(G.a); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      gl.useProgram(P.s.p); gl.uniformMatrix4fv(P.s.u.inv, false, inv); gl.uniform1f(P.s.u.night, s.night); gl.uniform1f(P.s.u.time, s.time); gl.uniform3fv(P.s.u.eye, s.eye); gl.bindVertexArray(Q.a); gl.depthFunc(gl.LEQUAL); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.useProgram(P.s.p); gl.uniformMatrix4fv(P.s.u.inv, false, inv); gl.uniform1f(P.s.u.night, s.night); gl.uniform1f(P.s.u.time, s.time); gl.uniform3fv(P.s.u.eye, s.eye); if (sign) { const w = s.word[2], h = w * W / H / wide; tex(P.s.u.word, sign, 0); gl.uniform4f(P.s.u.at, s.word[0], 1 - s.word[1] - h, w, h); } else gl.uniform4f(P.s.u.at, 0, 0, 0, 0); gl.bindVertexArray(Q.a); gl.depthFunc(gl.LEQUAL); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (s.night > .02) { u = use(P.p, vp); gl.uniform1f(u.px, H / Math.tan(s.fov / 2) / 2); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.bindVertexArray(C.a); gl.drawArrays(gl.POINTS, 0, C.n); gl.disable(gl.BLEND); gl.depthMask(true); }
       const on = 1 - Math.hypot(s.eye[0] - 14, s.eye[1] - 6, s.eye[2] - 330.5) / 7; if (on > 0) { use(P.t, vp); gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, Math.min(1, on * 1.6)); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); gl.bindVertexArray(PANE.a); gl.drawArrays(gl.TRIANGLES, 0, PANE.n); gl.disable(gl.BLEND); }
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, R.ms.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, R.main.f); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);

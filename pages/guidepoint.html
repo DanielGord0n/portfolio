@@ -1,24 +1,24 @@
-{"title": "Guidepoint, by Daniel Gordon", "description": "What I build as an AI intern at Guidepoint, and how a decision model knows when to ask a person.", "class": "sortpage", "js": ["sort","scores"], "css":["sort-trays","sort","scores"], "nav": "work", "next": ["/mcg", "MCG", "A 3D person who answers website visitors"]}
+{"title": "Guidepoint, by Daniel Gordon", "description": "What I build as an AI intern at Guidepoint, and how a decision model knows when to ask a person.", "class": "mappage", "js": ["map","scores"], "css":["map","scores"], "nav": "work", "next": ["/mcg", "MCG", "A 3D person who answers website visitors"]}
 <main id="main">
-<section class="gp pic">
-<div class="top"><h1>Guidepoint</h1><p>I’m an AI intern, and I’ve built two AI tools that took over work a team was doing by hand. When the model isn’t sure enough, a person decides.</p></div>
-<div class="trays" role="group" aria-label="Messages, sorted into teams"></div>
-<div class="rule"><p class="tally" aria-live="polite">18 messages to sort.</p><div class="ask"><label for="sure">How sure must the model be? <output for="sure">60%</output></label><input type="range" id="sure" min="26" max="99" value="60"></div>
-<form class="own"><label for="own">Add your own message</label><div><input id="own" type="text" autocomplete="off" maxlength="90" placeholder="The printer is broken"><button class="btn live">Sort it</button></div></form></div>
-<p class="note small">The real tools are internal, so these messages are made up and sorted by a small open model in your browser.</p>
+<section class="gp">
+<div class="top"><h1>Guidepoint</h1><p>I’m an AI intern, and I’ve built two AI tools that took over work a team was doing by hand. My tools are internal, so here’s a film studio I made up. Ask it something, and the floor rises under whoever knows.</p></div>
+<div class="floor"><canvas aria-hidden="true"></canvas></div>
+<div class="desk"><p class="found" aria-live="polite"></p>
+<form class="asks"><label for="own">What does your film need to know?</label><div><input id="own" type="text" autocomplete="off" maxlength="120" placeholder="Would a ship leave port in thick fog?"><button class="btn live">Ask</button></div></form>
+<div class="try" role="group" aria-label="Questions to try"></div><p class="note small">A small open model in your browser does the picking.</p></div>
 <noscript><p>This demo needs JavaScript.</p></noscript>
 </section>
 <article class="story">
 <section class="tall"><p class="big">For each tool I have to choose how sure the model must be before it decides on its own.</p>
 <div><p>I sit down with a team that isn’t technical, choose with them what’s worth automating, write the tests that check the tool, and train the people who’ll use it. I joined in September 2026.</p><p>I mostly use decision models from Perplexity, OpenAI and Microsoft. I’ve used Gemini’s and Jev’s too. A decision model doesn’t write anything. It scores a fixed list of answers, so you can test it, and you can tell when it isn’t sure.</p>
 <p>The team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions.</p></div></section>
-<section class="scores"><h2>Where do you set the number?</h2>
-<p>Here are 120 more made&#8209;up messages, each marked with the team it belongs to and scored by the same small model. They’re sorted by how sure it was.</p>
+<section class="scores"><h2>When should it say “nobody”?</h2>
+<p>A model always has a best guess, even when nobody fits. I asked the studio 60 more questions with the right answers marked beforehand. Each bar is one question, and its height is how well the model’s pick fits.</p>
 <div class="bars" aria-hidden="true"></div>
-<p class="key"><span>Right team</span><span class="k2">Wrong team</span><span class="k3">Goes to a person</span></p>
-<p class="pick" aria-hidden="true">Point at the bars, or slide a finger across them, to read each message.</p>
-<div class="turn"><div><label for="line">How sure must the model be? <output for="line">60%</output></label><input type="range" id="line" min="26" max="99" value="60"><p class="says" aria-live="polite"></p></div><ul class="wrongs" aria-label="Messages that went to the wrong team"></ul></div>
-<div class="lead"><p class="big">“60% sure” isn’t always right 60% of the time.</p><div><p>Of the 13 messages this model scored between 60 and 80%, it got 6 right. Above 95% it got 51 of 52. I can only say that because each message was already marked with the right team. A real tool needs the same test on real cases before anyone picks a number.</p></div></div>
+<p class="key"><span>Picked someone who knows</span><span class="k2">Picked someone who doesn’t</span><span class="k3">Said “nobody”</span></p>
+<p class="pick" aria-hidden="true">Point at the bars, or slide a finger across them, to read each question.</p>
+<div class="turn"><div><label for="line">How well must a person fit? <output for="line"></output></label><input type="range" id="line" min="20" max="70"><p class="says" aria-live="polite"></p></div><ul class="wrongs" aria-label="Questions that went to the wrong person"></ul></div>
+<div class="lead"><p class="big">When it picked someone, it was right 37 times out of 40.</p><div><p>Nobody at the studio could answer 14 of the questions, and it said so for 12 of them. It also said “nobody” 7 times when it had the right person. I set the line on 26 other questions first, then left it alone for these 60. Set it too low and people get questions they can’t answer. Set it too high and good questions go nowhere. A real tool needs the same test on real cases before anyone picks a number.</p></div></div>
 </section>
 </article>
 </main>
