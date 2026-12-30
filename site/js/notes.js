@@ -54,7 +54,7 @@ export const NOTES = [
   "page": "/mcg",
   "from": "MCG",
   "q": "Have you led a team?",
-  "a": "Yes, at MCG. I led the team of six, and I was its solution architect and one of its developers."
+  "a": "I led a team of six at MCG. I was also its solution architect and one of its developers."
  },
  {
   "id": "fix",
@@ -68,7 +68,7 @@ export const NOTES = [
   "page": "/wellnessliving",
   "from": "WellnessLiving",
   "q": "Have you used AWS?",
-  "a": "At WellnessLiving I took a prototype AI app and got it running properly on AWS. I also found out why its search servers wouldn’t scale."
+  "a": "At WellnessLiving I took a prototype AI app and got it running properly on AWS. I also found out why the company’s search servers wouldn’t scale."
  },
  {
   "id": "math",
@@ -118,5 +118,19 @@ export const NOTES = [
   "from": "About",
   "q": "Hello",
   "a": "Hi, I’m Daniel. Ask me about my work."
+ },
+ {
+  "id": "users",
+  "page": "/telltours",
+  "from": "TellTours",
+  "q": "How many people use TellTours?",
+  "a": "TellTours is in beta on iPhone and Android. I don’t have a user number to give you."
+ },
+ {
+  "id": "tools",
+  "page": "/base-sequences",
+  "from": "Math research",
+  "q": "How do you use AI in your own work?",
+  "a": "For the math search, an agent built on Claude Code ran the daily routine, and an OpenAI model suggested ways to cut the search. Each idea was tested on small cases first."
  }
 ];
