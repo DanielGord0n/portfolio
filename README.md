@@ -21,6 +21,8 @@ Edit the words in `pages/`, never in `site/*.html`: `tools/pages.mjs` adds the m
 - MCG: `js/ask.js` is the page. `js/person.js` runs the 3D me (looking around, blinking, talking) and `js/head.js` draws it (plain WebGL2, files in `media/me/`).
   `js/asker.js` runs the same language model and `js/find.js` picks one of the notes in `tools/model/notes.json`; below a set closeness it picks none.
   After editing the notes, run `tools/model/notes.mjs`, `tools/model/voice.mjs` and `tools/model/mouth.py`, which times the mouth to the sounds in each recording.
+  `api/ask.js` lets it answer any question in its own words, from `api/_facts.js`. It is off until `GEMINI_API_KEY` is set in Vercel's settings (project, Settings, Environment Variables, then redeploy).
+  Until then, or if Gemini fails, typed questions go to the notes. Set a monthly spending limit on the key in Google AI Studio: the limit in the code is only a light one per visitor.
 - WellnessLiving: `js/servers.js` is the page and `js/traffic.js` the queue model and its chart (2D canvas).
 - Math: `js/zero.js` is the page and `js/slide.js` draws the rows and counts matching signs.
 - Home: `js/pins.js` is the pin wall, `js/bands.js` runs the same scenes, small, in the five project bands.
