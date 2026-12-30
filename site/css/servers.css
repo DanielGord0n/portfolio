@@ -15,4 +15,7 @@
 @media(prefers-reduced-motion:reduce){.pile li,.loop svg{transition:none!important;animation:none!important}}
 @media(max-width:900px){.day{min-height:0}.day .rule{order:1}.day .chart{order:2;margin-top:18px}.day .rule .small{margin-top:4px}.top{display:block}.top p{margin-top:.7em}.chart{flex:none;height:46svh;min-height:300px}.day .rule{display:block}.day .rule>*+*{margin-top:12px}.tally{min-height:3.4em;font-size:1.3rem}.legend{gap:2px 18px}.day:not(.fixed) .idle{display:none}.chart canvas{inset:56px 0 0;height:calc(100% - 56px)}}
 @media(scripting:none){.chart,.day .rule{display:none}.day{min-height:0}}
-.knot .big{max-width:24em;margin:0 0 5vh}.knot .do p{margin:0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 5vw;margin:5vh 0 0}@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.knot .big{max-width:24em;margin:0 0 5vh}.knot .do p{margin:0}.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 40px;margin:5vh 0 0}@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.loop p b{white-space:nowrap;font-size:clamp(2rem,4.2vw,4rem)}
+.worst i{font-style:normal}@media(max-width:900px){.worst i{display:none}}
+@media(max-width:900px){.legend{column-gap:14px}.legend .come::before{width:1em}}

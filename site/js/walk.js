@@ -1,5 +1,5 @@
 // The TellTours page: Toronto in 3D behind one screen. It moves when you press a button or drag it, never from scrolling.
-import { read, toronto } from './toronto.js?v=22';
+import { read, toronto } from './toronto.js?v=23';
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, day = matchMedia('(prefers-color-scheme: light)');
 const SAID = [[0.12,0.39,0.93,1.47,1.68,2.37,2.52,3.2,3.88,4.71,5.17,5.55,5.93,6.15,6.38,6.61,6.83,7.52,7.85,8.18,8.57,8.74],[9.89,10.4,10.91,11.08,11.59,12.1,12.44,13.03,13.29,13.63,13.97,14.73,15.16,15.92],[16.77,17.04,17.46,17.88,18.16,18.79,19.07,19.34,19.83,20.18,20.67,20.95,21.44,21.59,21.79,22.05,22.31,22.51,22.87,23.18,23.38,23.74,24.18,24.34,24.45,24.72]]; // when each word of a stop is spoken in media/tower-story.mp3
 const view = $('.view'), cv = $('.city'), beats = $$('.beats li'), stops = $$('.stops [aria-pressed]'), tour = $('.tour'), hour = $('.hour input');
@@ -10,7 +10,7 @@ document.body.classList.add('moves');
 const STOPS = [
   { eye: [-330, -1330, 40], at: [40, 0, 190], fov: .7, x: .06, y: .11 },
   { eye: [84, -106, 580], at: [0, 0, 462], fov: .8, x: .12, y: .16 },
-  { eye: [-20, -11, 330.5], at: [14, 8, 0], fov: 1.05, x: 0, y: .2, own: true },
+  { eye: [14, 6, 330.5], at: [170, 233, 60], fov: 1.05, x: 0, y: .2, own: true },
   { eye: [27, -22, 362], at: [60, 120, 318], fov: .95, x: 0, y: .22, own: true },
 ];
 const polar = ({ eye: [x, y, z] }) => [Math.atan2(y, x), Math.hypot(x, y), z];
@@ -36,7 +36,7 @@ const tick = (now) => {
 const wake = () => { used = performance.now(); if (!raf && c && seenNow) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 const show = (i) => beats.forEach((b, k) => b.classList.toggle('on', k === i)), mark = (i) => stops.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 // with no 3D, each stop has its own picture
-const NAME = ['', 'antenna', 'floor', 'edge'], photo = $('.view picture img'), first = [...$$('.view picture source')]; const picture = () => { const n = NAME[at], mode = wantNight > .5 ? 'dark' : 'light'; photo.src = n ? `/media/stop-${n}-${mode}-1.webp` : `/media/toronto-${innerWidth <= 900 ? 'small-' : ''}${mode}-2.webp`; first.forEach((s) => s.remove()); };
+const NAME = ['', 'antenna', 'floor', 'edge'], photo = $('.view picture img'), first = [...$$('.view picture source')]; const picture = () => { const n = NAME[at], mode = wantNight > .5 ? 'dark' : 'light'; photo.src = n ? `/media/stop-${n}-${mode}-${n === 'floor' ? 2 : 1}.webp` : `/media/toronto-${innerWidth <= 900 ? 'small-' : ''}${mode}-2.webp`; first.forEach((s) => s.remove()); };
 const go = (i, time = 3) => {
   mark(i); wantTurn = 0; clearTimeout(go.t); if (at === i) return show(i); at = i; if (!c && document.body.classList.contains('nocity')) picture();
   if (!c || still) { q = STOPS[i]; show(i); return wake(); } trip = { from: { ...q }, to: STOPS[i], u: 0, time }; show(-1); go.t = setTimeout(() => show(i), time * 380); wake();
@@ -44,12 +44,13 @@ const go = (i, time = 3) => {
 
 /* The story in the app's own voice. The camera goes where the voice is, and each word lights up as it's said. */
 const parts = beats.slice(1).map((b) => { const p = b.querySelector('p'); p.replaceChildren(...p.textContent.split(' ').flatMap((t) => [Object.assign(document.createElement('span'), { textContent: t }), ' '])); return [...p.children]; });
+const spoken = (on) => { parts[0][0].textContent = on ? 'Its' : 'The'; parts[2][0].textContent = on ? 'And since' : 'Since'; }; // the voice tells it as one story
 let audio = null, saying = 0;
-const hush = () => { if (!playing) return; playing = false; audio.pause(); cancelAnimationFrame(saying); view.classList.remove('telling'); tour.textContent = 'Hear the CN Tower’s story'; };
-const speak = () => { const t = audio.currentTime + .05, i = t < 8.9 ? 0 : t < 16.3 ? 1 : 2; if (at !== i + 1) go(i + 1, 2.6); parts.forEach((p, k) => p.forEach((s, n) => s.classList.toggle('said', SAID[k][n] <= t))); saying = requestAnimationFrame(speak); };
+const hush = () => { if (!playing) return; playing = false; spoken(false); audio.pause(); cancelAnimationFrame(saying); view.classList.remove('telling'); tour.textContent = 'Hear the CN Tower’s story'; };
+const speak = () => { const t = audio.currentTime + .05, i = t < 8.9 ? 0 : t < 16.3 ? 1 : 2; if (at !== i + 1) go(i + 1, 2.6); parts.forEach((p, k) => p.forEach((s, n) => s.classList.toggle('said', SAID[k][k === 2 && n ? n + 1 : n] <= t))); saying = requestAnimationFrame(speak); };
 tour.addEventListener('click', async () => {
   if (playing) return hush(); audio ??= Object.assign(new Audio('/media/tower-story.mp3'), { onended: () => { hush(); setTimeout(() => { if (!playing && at === 3) go(0, 3.6); }, 1600); } });
-  try { audio.currentTime = 0; playing = true; tour.textContent = 'Stop'; view.classList.add('telling'); go(1, 3.2); await audio.play(); speak(); } catch { hush(); tour.textContent = 'The sound didn’t load. Try again'; }
+  try { audio.currentTime = 0; playing = true; tour.textContent = 'Stop'; spoken(true); view.classList.add('telling'); go(1, 3.2); await audio.play(); speak(); } catch { hush(); tour.textContent = 'The sound didn’t load. Try again'; }
 });
 stops.forEach((b, i) => b.addEventListener('click', () => { hush(); go(i); }));
 

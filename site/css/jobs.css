@@ -5,3 +5,4 @@
 .when{align-self:stretch;margin-block:calc(var(--gap)*-1);display:flex;align-items:center;background:linear-gradient(var(--line),var(--line)) 27.3% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 63.6% 0/1px 100% no-repeat}.when i{display:block;height:clamp(16px,2.6vh,26px);margin-left:var(--x);width:var(--w);background:var(--accent)}
 .jobs .less h2{font-size:1.5rem}.jobs .less .when i{height:10px;background:var(--dim)}
 @media(max-width:900px){.jobs li{display:block}.jobs li>div{margin-top:8px}.jobs .years,.when{display:none}}
+.date{flex:1 0 100%}@media(max-width:900px){.jobs .head{padding-bottom:22px}}

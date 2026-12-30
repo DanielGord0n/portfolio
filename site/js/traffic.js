@@ -14,7 +14,7 @@ export function traffic(cv, { onchange } = {}) {
   const look = () => { const s = getComputedStyle(cv), v = (n) => s.getPropertyValue(n).trim(); col = { wait: v('--wait'), on: v('--server'), idle: v('--idle'), line: v('--come'), word: v('--word') }; paint(); };
   const paint = () => {
     const W = cv.clientWidth, H = cv.clientHeight, d = Math.min(devicePixelRatio, 2); if (!W) return; if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
-    const base = H * .5, u = (base - 14) / MOST, sx = W / STEPS, deep = (H - base) / 158; box = { base, u, sx };
+    const base = H * .5, u = (base - 14) / MOST, sx = W / STEPS, deep = (H - base) / Math.max(158, ...now.waiting); box = { base, u, sx };
     // servers: each one is a bar that is on for as long as it is needed; the part that has work is brighter
     for (let k = 0; k < MOST; k++) { let from = -1; for (let i = 0; i <= STEPS; i++) { const on = i < STEPS && now.servers[i] > k + .5; if (on && from < 0) from = i; if (!on && from >= 0) { const y = base - (k + 1) * u; g.fillStyle = col.idle; g.fillRect(from * sx + 1, y + 1.5, (i - from) * sx - 2, u - 3); g.fillStyle = col.on; for (let j = from; j < i; j++) { const busy = Math.max(0, Math.min(1, (now.waiting[j] > .5 ? 99 : day[j]) - k)); if (busy > 0) g.fillRect(j * sx + (j === from ? 1 : -.3), y + 1.5 + (u - 3) * (1 - busy), sx - (j === i - 1 ? 1 : -.3) - (j === from ? 1 : 0), (u - 3) * busy); } from = -1; } } }
     g.fillStyle = col.wait; g.beginPath(); g.moveTo(0, base); for (let i = 0; i < STEPS; i++) g.lineTo((i + .5) * sx, base + Math.min(H - base, now.waiting[i] * deep)); g.lineTo(W, base + Math.min(H - base, now.waiting[STEPS - 1] * deep)); g.lineTo(W, base); g.closePath(); g.fill();
@@ -22,7 +22,7 @@ export function traffic(cv, { onchange } = {}) {
     if (mark >= 0) { g.fillStyle = col.line; g.beginPath(); g.arc((mark + .5) * sx, base - day[mark] * u, Math.max(9, H * .022), 0, 7); g.fill(); }
   };
   const tick = (t) => { const k = still ? 1 : 1 - Math.exp(-Math.min(.05, (t - last) / 1000 || .016) * 7); last = t; let far = 0; for (const n of ['servers', 'waiting']) want[n].forEach((v, i) => { const q = v - now[n][i]; now[n][i] = Math.abs(q) < .01 ? v : now[n][i] + q * k; far = Math.max(far, Math.abs(q)); }); paint(); raf = far > .01 ? requestAnimationFrame(tick) : 0; };
-  const again = () => { want = run(day, extra); onchange?.({ when: want.waiting.indexOf(Math.max(...want.waiting)) / STEPS, peak: Math.max(...want.waiting), left: want.waiting.at(-1), most: Math.max(...want.servers), need: Math.max(...day) }); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const again = () => { want = run(day, extra); onchange?.({ waiting: want.waiting, peak: Math.max(...want.waiting), left: want.waiting.at(-1), most: Math.max(...want.servers), need: Math.max(...day) }); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   new ResizeObserver(paint).observe(cv); matchMedia('(prefers-color-scheme: light)').addEventListener('change', look); look();
   let was = null;
   return {

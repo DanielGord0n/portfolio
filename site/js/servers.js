@@ -1,11 +1,16 @@
 // WellnessLiving: draw a day of traffic and see what one stuck server does to the line, then let the others start.
-import { traffic, MOST, STEPS } from './traffic.js?v=22';
+import { traffic, MOST, STEPS } from './traffic.js?v=23';
 const $ = (q) => document.querySelector(q), cv = $('.chart canvas'), tally = $('.tally'), fix = $('.fix'), back = $('.back'), worst = $('.worst'), hour = $('.hour'), num = (v) => (Math.round(v) * 10).toLocaleString('en-CA'); let on = false;
-// the number sits in the deepest part of the queue, or right under it when there's no room inside
-let deepest = [0, 0]; const pin = () => { const [when, peak] = deepest, W = cv.clientWidth, H = cv.clientHeight, w = worst.offsetWidth, h = worst.offsetHeight, deep = Math.min(H / 2, peak * H / 2 / 158), few = deep < h + 34; worst.classList.toggle('few', few); const x = Math.max(16, Math.min(W - w - 16, (when + .5 / 120) * W - w / 2)), y = cv.offsetTop + H / 2 + (few ? deep + 12 : Math.max(12, (deep - h) * .42)); worst.style.translate = `${x}px ${Math.min(y, cv.offsetTop + H - h)}px`; };
+// The number goes inside the queue, as close to its deepest part as it fits. If it fits nowhere inside, it goes in the space underneath.
+let waiting = null;
+const pin = () => {
+  if (!waiting) return; const W = cv.clientWidth, H = cv.clientHeight / 2, w = worst.offsetWidth, h = worst.offsetHeight, pad = $('.legend').offsetLeft, peak = Math.max(...waiting), k = H / Math.max(158, peak), at = waiting.indexOf(peak) / STEPS * W, top = cv.offsetTop + H; let best = null;
+  for (let i = 0; i < STEPS; i++) { const x = Math.max(pad, Math.min(W - pad - w, i / STEPS * W - w / 2)), part = waiting.slice(Math.floor(Math.max(0, x - 8) / W * STEPS), Math.ceil(Math.min(W, x + w + 8) / W * STEPS)), low = Math.min(...part) * k, far = Math.abs(x + w / 2 - at); if (low >= h + 14) { if (!best || !best.inside || far < best.far) best = { x, y: (low - h) / 2, far, inside: true }; } else if (!best?.inside) { const y = Math.max(...part) * k + 12; if (y + h <= H && (!best || far < best.far)) best = { x, y, far }; } }
+  best ??= { x: pad, y: H - h }; worst.classList.toggle('few', !best.inside); worst.style.translate = `${best.x}px ${top + best.y}px`;
+};
 new ResizeObserver(pin).observe(cv);
-const show = ({ when, peak, most, need }) => {
-  worst.firstChild.textContent = num(peak); deepest = [when, peak]; pin();
+const show = ({ waiting: line, peak, most, need }) => {
+  worst.firstChild.textContent = num(peak); waiting = line; pin();
   tally.textContent = on ? (peak < 8 ? `Up to ${most} servers start when they’re needed. At the worst moment, ${num(peak)} searches wait.` : `All ${MOST} servers start, and ${num(peak)} searches still wait at the worst moment.`) : need < 1.02 ? 'One server is enough for this little traffic.' : `Only one server is working. At the worst moment, ${num(peak)} searches wait.`;
 };
 const t = traffic(cv, { onchange: show }); t.again();

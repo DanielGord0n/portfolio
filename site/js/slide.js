@@ -8,7 +8,8 @@ export function slide(cv, { left = 0, onchange } = {}) {
   const look = () => { const s = getComputedStyle(cv), v = (n) => s.getPropertyValue(n).trim(); col = { plus: v('--plus'), minus: v('--minus'), plus2: v('--plus2'), minus2: v('--minus2'), join: v('--join'), sign: v('--sign'), sign2: v('--sign2') }; paint(); };
   const paint = () => {
     const W = cv.clientWidth, H = cv.clientHeight, d = Math.min(devicePixelRatio, 2); if (!W || !rows.length) return; if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); } g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
-    const n = rows[0].length, cell = (W - left * 2) / n, unit = H / 4, tall = Math.min(cell < 13 ? cell * 4 : cell, unit * .36), mid = Math.min(unit * .16, Math.max(cell, 11) * .5), gap = Math.max(1, cell * .07), by = Math.round(x); box = { cell, tall, tops: [], left };
+    const n = rows[0].length, cell = Math.max((W - left * 2) / n, W < 900 ? 20 : 0), // on a phone the rows run off the side, so the signs stay readable
+       unit = H / 4, tall = Math.min(cell < 13 ? cell * 4 : cell, unit * .36), mid = Math.min(unit * .16, Math.max(cell, 11) * .5), gap = Math.max(1, cell * .07), by = Math.round(x); box = { cell, tall, tops: [], left };
     rows.forEach((r, k) => {
       const y = k * unit + (unit - tall * 2 - mid) * .3, y2 = y + tall + mid; box.tops.push(y);
       const part = (list, x0, y0, p, m, s1, s2) => { for (let i = 0; i < list.length; i++) { const X = x0 + i * cell; if (X > W || X + cell < 0) continue; const up = list[i] > 0; g.fillStyle = up ? p : m; g.fillRect(X + gap / 2, y0, cell - gap, tall); if (cell > 6) { g.fillStyle = up ? s1 : s2; const c = X + cell / 2, q = y0 + tall / 2, a = cell * (cell > 13 ? .2 : .3), t = Math.max(cell > 13 ? 1.5 : 1, a * .42); g.fillRect(c - a, q - t / 2, a * 2, t); if (up) g.fillRect(c - t / 2, q - a, t, a * 2); } } };

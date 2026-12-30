@@ -1,6 +1,6 @@
 // Messages as paper slips in five trays. How sure the model has to be decides which slips go to a person instead.
 // Used on the Guidepoint page and on the home page.
-import { TEAMS } from './decide.js?v=22';
+import { TEAMS } from './decide.js?v=23';
 const el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c });
 export const PERSON = TEAMS.length, cent = (v) => Math.min(99, Math.round(v * 100)); // never quite certain
 export const best = (p) => p.slice(0, PERSON).reduce((m, v, i, a) => (v > a[m] ? i : m), 0);
@@ -14,7 +14,7 @@ export function trays(box, { onchange } = {}) {
     for (const s of slips) { const b = best(s.p), sure = s.p[b] >= need; s.at = sure ? b : PERSON; piles[s.at].push(s); if (sure) sorted++; s.bad = sure && s.right && !s.right.includes(b); if (s.bad) wrong++; }
     piles.forEach((pile, k) => {
       const x = small ? 0 : k * (w + gap); heads[k].style.translate = `${x}px ${small ? y : 0}px`; heads[k].lastChild.textContent = pile.length || ''; if (small) y += head;
-      pile.forEach((s, i) => { const top = small ? y + i * step : head + i * step; s.li.style.translate = `${x}px ${top}px`; s.li.style.zIndex = i + 1; s.li.style.rotate = small ? '0deg' : `${s.tilt}deg`; const b = best(s.p); s.li.lastChild.textContent = s.bad ? `${cent(s.p[b])}% wrong` : `${cent(s.p[b])}%${k === PERSON ? ` ${TEAMS[b]}` : ''}`; s.li.classList.toggle('bad', s.bad); });
+      pile.forEach((s, i) => { const top = small ? y + i * step : head + i * step; s.li.style.translate = `${x}px ${top}px`; s.li.style.zIndex = i + 1; s.li.style.rotate = small ? '0deg' : `${s.tilt}deg`; const b = best(s.p); s.li.lastChild.textContent = s.bad ? (step <= 47 && !small ? 'wrong' : `${cent(s.p[b])}% wrong`) : `${cent(s.p[b])}%${k === PERSON ? ` ${TEAMS[b]}` : ''}`; s.li.classList.toggle('bad', s.bad); });
       if (small) y += pile.length * step + 14;
     });
     if (small) box.style.height = `${y}px`; else box.style.height = ''; onchange?.({ sorted, person: slips.length - sorted, wrong });

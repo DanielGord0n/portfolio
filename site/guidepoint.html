@@ -19,12 +19,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/familjen-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=22">
-<link rel="stylesheet" href="/css/sort-trays.css?v=22">
-<link rel="stylesheet" href="/css/sort.css?v=22">
-<link rel="stylesheet" href="/css/scores.css?v=22">
-<script type="module" src="/js/sort.js?v=22"></script>
-<script type="module" src="/js/scores.js?v=22"></script>
+<link rel="stylesheet" href="/css/site.css?v=23">
+<link rel="stylesheet" href="/css/sort-trays.css?v=23">
+<link rel="stylesheet" href="/css/sort.css?v=23">
+<link rel="stylesheet" href="/css/scores.css?v=23">
+<script type="module" src="/js/sort.js?v=23"></script>
+<script type="module" src="/js/scores.js?v=23"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="sortpage">
@@ -35,7 +35,7 @@
 <div class="top"><h1>Guidepoint</h1><p>I’m an AI intern, and I’ve built two AI tools that took over work a team was doing by hand. They use decision models, which pick one answer from a list and say how sure they are. When one isn’t sure enough, a person decides. The tools are internal, so I built this demo with made&#8209;up messages instead.</p></div>
 <div class="trays" role="group" aria-label="Messages, sorted into teams"></div>
 <div class="rule"><p class="tally" aria-live="polite">18 messages to sort.</p><div class="ask"><label for="sure">How sure must the model be? <output for="sure">60%</output></label><input type="range" id="sure" min="26" max="99" value="60"></div>
-<form class="own"><label for="own">Add your own message</label><div><input id="own" type="text" autocomplete="off" maxlength="60" placeholder="The printer is broken"><button class="btn live">Sort it</button></div></form></div>
+<form class="own"><label for="own">Add your own message</label><div><input id="own" type="text" autocomplete="off" maxlength="90" placeholder="The printer is broken"><button class="btn live">Sort it</button></div></form></div>
 <p class="note small">A small open model, running in your browser. It isn’t a Guidepoint tool.</p>
 <noscript><p>This demo needs JavaScript.</p></noscript>
 </section>

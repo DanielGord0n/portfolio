@@ -1,5 +1,5 @@
 // Guidepoint: 120 labelled messages in order of the model's score. Drag the line to see what each setting costs.
-import { SCORED } from './scored.js?v=22'; import { cent } from './trays.js?v=22';
+import { SCORED } from './scored.js?v=23'; import { cent } from './trays.js?v=23';
 const $ = (q) => document.querySelector(q), TEAM = ['IT', 'Billing', 'Sales', 'Hiring', 'a person'], bars = $('.scores .bars'), slide = $('#line'), out = $('output[for=line]'), says = $('.scores .says'), wrongs = $('.scores .wrongs'), pick = $('.scores .pick'), hint = pick.textContent;
 const el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c });
 const all = SCORED.map(([text, right, got, p]) => { const i = el('i'); i.style.setProperty('--p', p); if (right !== got) i.className = 'off'; bars.append(i); return { i, text, right, got, p }; });
