@@ -7,6 +7,8 @@ const SAME = [['largest', 'biggest', 'greatest'], ['last', 'final', 'latest'], [
 const ENOUGH = .35, SHORT = 4, plain = (t) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’]/g, "'").replace(/\u2011/g, '-').replace(/(\d),(\d{3})\b/g, '$1$2');
 const stem = (w) => w.replace(/ies$/, 'y').replace(/(ing|ed|es|s|ly)$/, '').slice(0, 7), words = (t) => (plain(t).toLowerCase().match(/[a-z]{4,}/g) || []).filter((w) => !COMMON.has(w));
 export const sentences = (t) => t.trim().split(/(?<=[.!?]["”]?)\s+/);
+/** Too few real words for the check to judge */
+export const brief = (t) => words(t).length < SHORT;
 // Why a sentence is cut, or an empty string when it stays
 export function claim(sentence, source) {
   const s = plain(sentence), src = plain(source), low = src.toLowerCase();

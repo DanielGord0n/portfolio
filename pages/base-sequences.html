@@ -28,7 +28,7 @@
   </div>
 
   <h2>How the search works</h2>
-  <p>The mathematics comes from Wang and Zhu and from Đoković and Kotsireas. My C++ search adds a way to pick which candidates to visit first and when to give up on one. It used more than two million core&#8209;hours on four clusters.</p>
+  <p>The mathematics comes from Wang and Zhu and from Đoković and Kotsireas. My C++ search adds a way to pick which candidates to visit first and when to give up on one. It used more than two million core&#8209;hours on four clusters, with about 7,700 cores running at the busiest point.</p>
   <ul>
     <li>It builds the shorter pair, C and D, first, and keeps only pairs that pass the known necessary conditions. Many pairs are the same up to symmetry, and skipping the repeats cuts the work by up to 29 times.</li>
     <li>It scores each pair by how much correlation A and B would still have to cancel. Pairs with little left over are far more likely to work, so they go first. That made the search 7 to 10 times faster.</li>
