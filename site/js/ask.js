@@ -8,7 +8,7 @@ const stage = $('.talk'), box = $('.talk .pic'), home = document.body.classList.
 /* Me. The still picture is there first, and the 3D one takes its place in the same pose. I look at whatever you're pointing at. */
 let p = null;
 (async () => {
-  document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); if (navigator.connection?.saveData) return stage.dispatchEvent(new Event('nome'));
+  document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); if (navigator.connection?.saveData || (home && new URLSearchParams(location.search).has('pins'))) return stage.dispatchEvent(new Event('nome'));
   try { const { person } = await import('./person.js?v=19'), q = person(box, { open: home ? .6 : 1 }); await q.ready; p = q; stage.classList.add('live'); stage.dispatchEvent(new CustomEvent('me', { detail: q })); if (!home) q.feel('smile', 2.2); q.canvas.addEventListener('webglcontextlost', () => { p = null; stage.classList.remove('live'); }); } catch { stage.dispatchEvent(new Event('nome')); stage.classList.remove('live'); box.querySelector('canvas')?.remove(); }
 })();
 stage.addEventListener('pointermove', (e) => p?.look(e.clientX, e.clientY), { passive: true });
