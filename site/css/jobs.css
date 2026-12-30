@@ -5,3 +5,4 @@
 .when.late span{margin-left:0;text-align:right;width:calc(var(--x) + var(--w))}
 .jobs .less h2{font-size:1.5rem}.jobs .less .when i{height:10px;background:var(--dim)}.jobs .less .when span{font-weight:400}
 @media(max-width:900px){.jobs li{display:block}.jobs li>*+*{margin-top:8px}.years span{grid-column:1/-1}.when i{height:16px}}
+@media(max-width:900px){.jobs .years,.when i{display:none}.when span,.when.late span{margin:0;width:auto;text-align:left;font-weight:400;color:var(--dim)}.jobs li>.when{margin-top:2px}.jobs li{display:flex;flex-direction:column}.jobs .when{order:1;align-self:start}.jobs li>div{order:2}}

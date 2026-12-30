@@ -34,7 +34,7 @@
 <main id="main" class="paper">
 <section class="zero pic">
   <div class="top"><h1>Three new base sequences</h1>
-  <p class="lead">In October 2026, a search I built and ran on Canada’s national supercomputers found the first known base sequences of three lengths: BS(45,44), BS(46,45) and BS(47,46). Each one is four rows of plus and minus signs. The paper, written with Ilias Kotsireas, has been submitted to a journal and hasn’t been peer reviewed yet.</p></div>
+  <p class="lead">Each one is four rows of plus and minus signs that balance out wherever you slide a copy of them. Mathematicians think a set exists at every length, but each has to be found, and these three lengths had no known example. In October 2026 a search I built found them on Canada’s national supercomputers. The paper, with Ilias Kotsireas, is submitted and not peer reviewed yet.</p></div>
   <div class="rows"><canvas aria-hidden="true"></canvas><div class="grid" role="group" aria-label="The four rows. Use the arrow keys to move and Space to flip a sign."></div></div>
   <div class="tie"><p class="verdict" aria-live="polite">Drag the amber copy sideways.</p><div class="bars" aria-hidden="true"><p><span>Same sign</span><i></i><b></b></p><p><span>Different</span><i></i><b></b></p></div>
   <div class="keys"><label class="shift"><span>Move the copy</span><input type="range" min="1" max="44" value="7" class="by"></label><button type="button" class="txt back" hidden>Put the signs back</button><div class="which" role="group" aria-label="Which sequence"></div></div></div>
@@ -42,7 +42,7 @@
 <div class="text">
   <h2>What a base sequence is</h2>
   <p>Take four rows of plus and minus signs, slide a copy along under each, and count the pairs that match and the pairs that don’t. In a base sequence the two counts tie wherever you stop. That’s rare, and it’s useful: rows like these are used to build Hadamard matrices, which turn up in error&#8209;correcting codes.</p>
-  <p>In exact terms, BS(n+1,n) is four rows of +1 and −1, called A, B, C and D. A and B have n+1 entries; C and D have n. Take any shift from 1 to n. Multiply each entry by the one that many places further along its row, and add up the products across all four rows. For a base sequence, the total is zero at every shift.</p>
+  <p>The name BS(45,44) gives the lengths of the rows. In exact terms, BS(n+1,n) is four rows of +1 and −1, called A, B, C and D. A and B have n+1 entries; C and D have n. Take any shift from 1 to n. Multiply each entry by the one that many places further along its row, and add up the products across all four rows. For a base sequence, the total is zero at every shift.</p>
   <p>The base sequence conjecture says that BS(n+1,n) exists for every n. No proof is known, so each length has to be settled by finding an example. </p>
 
   <h2>What was known, and what is new</h2>

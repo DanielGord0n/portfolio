@@ -14,7 +14,7 @@ export function trays(box, { onchange } = {}) {
     for (const s of slips) { const b = best(s.p), sure = s.p[b] >= need; s.at = sure ? b : PERSON; piles[s.at].push(s); if (sure) sorted++; s.bad = sure && s.right && !s.right.includes(b); if (s.bad) wrong++; }
     piles.forEach((pile, k) => {
       const x = small ? 0 : k * (w + gap); heads[k].style.translate = `${x}px ${small ? y : 0}px`; heads[k].lastChild.textContent = pile.length || ''; if (small) y += head;
-      pile.forEach((s, i) => { const top = small ? y + i * step : head + i * step; s.li.style.translate = `${x}px ${top}px`; s.li.style.zIndex = i + 1; s.li.style.rotate = small ? '0deg' : `${s.tilt}deg`; const b = best(s.p); s.li.lastChild.textContent = s.bad ? `${cent(s.p[b])}%, wrong team` : `${cent(s.p[b])}%${k === PERSON ? ` ${TEAMS[b]}` : ''}`; s.li.classList.toggle('bad', s.bad); });
+      pile.forEach((s, i) => { const top = small ? y + i * step : head + i * step; s.li.style.translate = `${x}px ${top}px`; s.li.style.zIndex = i + 1; s.li.style.rotate = small ? '0deg' : `${s.tilt}deg`; const b = best(s.p); s.li.lastChild.textContent = s.bad ? `${cent(s.p[b])}%${small ? ' wrong' : ', wrong team'}` : `${cent(s.p[b])}%${k === PERSON ? ` ${TEAMS[b]}` : ''}`; s.li.classList.toggle('bad', s.bad); });
       if (small) y += pile.length * step + 14;
     });
     if (small) box.style.height = `${y}px`; else box.style.height = ''; onchange?.({ sorted, person: slips.length - sorted, wrong });

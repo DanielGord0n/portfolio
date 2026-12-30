@@ -21,3 +21,4 @@ body:not(.ready) .zero :is(.keys,.verdict){visibility:hidden}
 .raw{margin-top:12px}.raw summary{font-weight:600;cursor:pointer;padding:10px 0;width:fit-content;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
 @media(max-width:900px){.line{grid-template-columns:1fr;gap:14px}.line b{padding:12px 14px}.line li{display:grid;grid-template-columns:minmax(6.6em,9em) minmax(0,1fr);gap:14px;align-items:center}.line span{padding:0;overflow-wrap:anywhere}}
 @media(max-width:700px){.stack thead{display:none}.stack,.stack tbody,.stack tr,.stack td{display:block;width:100%}.stack tr{padding:12px 0;border-top:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;border:0;padding:3px 0}.stack td:first-child{font-weight:600;font-size:1.3rem}.stack td[data-n]::before{content:attr(data-n);color:var(--dim)}}
+@media(pointer:coarse){.grid{pointer-events:none}.rows{touch-action:pan-y}}

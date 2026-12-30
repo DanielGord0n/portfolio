@@ -9,9 +9,11 @@ const t = traffic(cv, { onchange: show }); t.again();
 fix.addEventListener('click', () => { on = !on; fix.textContent = on ? 'Break it again' : 'Let the extra servers start'; $('.day').classList.toggle('fixed', on); t.extra(on); });
 back.addEventListener('click', () => { t.reset(); back.hidden = true; hour.value = 40; });
 const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }; let down = false;
-cv.addEventListener('pointerdown', (e) => { if (at(e)[1] > .62) return; down = true; cv.setPointerCapture(e.pointerId); t.lift(); t.draw(...at(e)); back.hidden = false; });
-cv.addEventListener('pointermove', (e) => { const p = at(e); if (down) for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) t.draw(...at(q)); else if (e.pointerType === 'mouse') { t.point(p[1] < .62 ? p[0] : null); cv.style.cursor = p[1] < .62 ? 'crosshair' : ''; } });
-for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => { down = false; t.lift(); if (n === 'pointercancel') t.point(null); }); cv.addEventListener('pointerleave', () => { if (!down) t.point(null); });
+let from = null; // a finger has to move sideways before it draws, so scrolling past changes nothing
+const begin = (e) => { down = true; cv.setPointerCapture(e.pointerId); t.lift(); t.draw(...at(e)); back.hidden = false; };
+cv.addEventListener('pointerdown', (e) => { if (at(e)[1] > .62) return; if (e.pointerType === 'mouse') begin(e); else from = [e.clientX, e.clientY]; });
+cv.addEventListener('pointermove', (e) => { const p = at(e); if (from && !down && Math.abs(e.clientX - from[0]) > 8 && Math.abs(e.clientX - from[0]) > Math.abs(e.clientY - from[1])) begin(e); if (down) for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) t.draw(...at(q)); else if (e.pointerType === 'mouse') { t.point(p[1] < .62 ? p[0] : null); cv.style.cursor = p[1] < .62 ? 'crosshair' : ''; } });
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => { down = false; from = null; t.lift(); if (n === 'pointercancel') t.point(null); }); cv.addEventListener('pointerleave', () => { if (!down) t.point(null); });
 const tell = () => { hour.ariaValueText = `${Math.round(hour.value / STEPS * 24)} o’clock, ${num(t.value(+hour.value))} searches coming in`; }; tell();
 hour.addEventListener('input', () => { t.point((+hour.value + .5) / STEPS); tell(); }); hour.addEventListener('keydown', (e) => { const by = { ArrowUp: .4, ArrowDown: -.4 }[e.key]; if (!by) return; e.preventDefault(); t.nudge(+hour.value, by); back.hidden = false; tell(); }); hour.addEventListener('focus', () => t.point((+hour.value + .5) / STEPS)); hour.addEventListener('blur', () => t.point(null));
 document.body.classList.add('ready');

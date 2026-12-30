@@ -18,6 +18,6 @@ tale.replaceChildren(...lines.flatMap(({ s }) => [s, ' ']));
 run.addEventListener('click', async () => {
   if (busy) return; if (done) { lines.forEach(({ s, t }) => { s.className = ''; s.textContent = t; s.nextElementSibling?.matches('small') && s.nextElementSibling.remove(); }); done = false; run.textContent = 'Check the story'; told.textContent = first; return; }
   busy = true; for (const { s, why } of lines) { if (!still) await new Promise((r) => setTimeout(r, 420)); if (why) { s.className = 'cut'; s.after(el('small', why)); } } busy = false; done = true;
-  run.textContent = 'Show the original'; told.textContent = 'Four of the five sentences go. That’s too many, so the app drops the story and reads the source.';
+  run.textContent = 'Show the original'; told.textContent = 'Four of the five sentences go. It cuts whole sentences, so the right height goes too, because the view next to it isn’t in the source. With so little left, the app reads the source instead.';
 });
-$('.own').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#own'), t = i.value.trim() || i.placeholder, why = claim(t, src), o = $('.own output'); o.replaceChildren(el('b', why ? 'Cut. ' : 'It gets through. '), `“${t}” ${why ? `${why}.` : 'If it isn’t true, you beat it.'}`); });
+$('.own').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#own'), t = i.value.trim() || i.placeholder, why = claim(t, src), o = $('.own output'); o.replaceChildren(el('b', why ? 'Cut. ' : 'It gets through. '), `“${t}” ${why ? `${why}.` : 'If it isn’t true, you beat it.'}`); o.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }); });

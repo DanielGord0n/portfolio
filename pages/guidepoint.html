@@ -1,7 +1,7 @@
 {"title": "Guidepoint, by Daniel Gordon", "description": "What I build as an AI intern at Guidepoint, and how a decision model knows when to ask a person.", "class": "sortpage", "js": ["sort","scores"], "css":["sort-trays","sort","scores"], "nav": "work", "next": ["/mcg", "MCG", "A 3D person who answers website visitors"]}
 <main id="main">
 <section class="gp pic">
-<div class="top"><h1>Guidepoint</h1><p>I’m an AI intern, and I’ve built two AI tools that took over work a team was doing by hand. They use decision models, which pick one answer from a list and say how sure they are. When one isn’t sure enough, a person decides. The board below is a demo with made&#8209;up messages.</p></div>
+<div class="top"><h1>Guidepoint</h1><p>I’m an AI intern, and I’ve built two AI tools that took over work a team was doing by hand. They use decision models, which pick one answer from a list and say how sure they are. When one isn’t sure enough, a person decides. The tools are internal, so I built this demo with made&#8209;up messages instead.</p></div>
 <div class="trays" role="group" aria-label="Messages, sorted into teams"></div>
 <div class="rule"><p class="tally" aria-live="polite">18 messages to sort.</p><div class="ask"><label for="sure">How sure must the model be? <output for="sure">60%</output></label><input type="range" id="sure" min="26" max="99" value="60"></div>
 <form class="own"><label for="own">Add your own message</label><div><input id="own" type="text" autocomplete="off" maxlength="60" placeholder="The printer is broken"><button class="btn live">Sort it</button></div></form></div>
@@ -10,13 +10,13 @@
 </section>
 <article class="story">
 <section class="lead"><p class="big">I joined in September 2026. The hard question with each tool is when to let the model decide and when to hand it to someone.</p>
-<div><p>Most of my work uses decision models from Perplexity, OpenAI and Microsoft, and I’ve worked with Gemini and Jev too. A decision model doesn’t write anything. It scores a fixed list of answers, which makes it possible to test and to say no.</p>
-<p>The team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions. The tools are internal, so everything on this page is made up.</p></div></section>
+<div><p>Most of my work uses decision models from Perplexity, OpenAI and Microsoft, and I’ve worked with Gemini and Jev too. A decision model doesn’t write anything. It scores a fixed list of answers, so you can test it, and you can tell when it isn’t sure.</p>
+<p>The team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions.</p></div></section>
 <section class="scores"><h2>Where do you set the number?</h2>
 <p>Here are 120 more made&#8209;up messages, each marked with the team it belongs to and scored by the same small model. They stand in order of how sure it was.</p>
 <div class="bars" aria-hidden="true"></div>
 <p class="key"><span>Right team</span><span class="k2">Wrong team</span><span class="k3">Goes to a person</span></p>
-<p class="pick" aria-hidden="true">Point at a bar to read the message.</p>
+<p class="pick" aria-hidden="true">Point at the bars, or slide a finger across them, to read each message.</p>
 <div class="turn"><div><label for="line">How sure must the model be? <output for="line">60%</output></label><input type="range" id="line" min="0" max="99" value="60"><p class="says" aria-live="polite"></p></div><ul class="wrongs" aria-label="Messages that went to the wrong team"></ul></div>
 <div class="lead"><p class="big">60% sure doesn’t mean right 60% of the time.</p><div><p>Of the 13 messages this model scored between 60 and 80%, it got 6 right. Above 95% it got 51 of 52. You only find that out by testing on real cases where someone knows the answer, and it has to happen before the number means anything.</p></div></div>
 </section>
