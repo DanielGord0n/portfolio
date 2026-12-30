@@ -1,5 +1,5 @@
 // The home page's opening: a wall of metal pins that forms the logo, my face and a shape for each project.
-import { wall, flat } from './wall.js?v=15';
+import { wall, flat } from './wall.js?v=16';
 const $ = (q) => document.querySelector(q), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const box = $('.wallbox'), pause = $('.pause'), hero = $('.hero');
 

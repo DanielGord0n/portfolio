@@ -44,5 +44,5 @@ the answer the model picked, a word being spoken, the wall where you press it. N
 
 ## One scene per project
 
-No two pages share a layout: Toronto behind the words; paper slips sorted into trays; a face that answers; a chart with the queue hanging
+No two pages share a layout: Toronto behind the words; paper slips sorted into trays; me in 3D, standing behind a counter, answering; a chart with the queue hanging
 under it; four rows of signs across the full width. Made-up or simplified parts say so on the page.
