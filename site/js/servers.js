@@ -1,5 +1,5 @@
 // WellnessLiving: draw a day of traffic and see what one stuck server does to the line, then let the others start.
-import { traffic, MOST, STEPS } from './traffic.js?v=16';
+import { traffic, MOST, STEPS } from './traffic.js?v=17';
 const $ = (q) => document.querySelector(q), cv = $('.chart canvas'), tally = $('.tally'), fix = $('.fix'), back = $('.back'), worst = $('.worst'), hour = $('.hour'), num = (v) => (Math.round(v) * 10).toLocaleString('en-CA'); let on = false;
 const show = ({ peak, most, need }) => {
   worst.firstChild.textContent = num(peak); worst.classList.toggle('few', peak < 42);
