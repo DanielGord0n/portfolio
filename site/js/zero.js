@@ -1,5 +1,5 @@
 // Math: slide a copy of the four rows along. In a base sequence, the pairs that match and the pairs that don't always tie. Flip a sign and they stop.
-import { SEQUENCES } from './sequences.js?v=26'; import { slide, count } from './slide.js?v=26';
+import { SEQUENCES } from './sequences.js?v=27'; import { slide, count } from './slide.js?v=27';
 const $ = (q) => document.querySelector(q), el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c }), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = $('.rows canvas'), grid = $('.grid'), by = $('.by'), verdict = $('.zero .verdict'), back = $('.back'), which = $('.which'), bars = [...document.querySelectorAll('.bars p')]; let seq = 0, rows = [], keys = [], flips = 0, moved = false;
 const show = (k = Math.round(s.want)) => {

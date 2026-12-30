@@ -5,5 +5,5 @@
 .jobsel [aria-pressed=true]{background:var(--lamp);color:var(--on-live)}
 .words{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.12em .16em;margin:3.6vh 0 0 -.16em;font-weight:600;font-size:clamp(1.5rem,min(3.55vw,6.6vh),4.2rem);line-height:1.12;letter-spacing:-.03em;color:var(--dim)}
 .words li{padding:.02em .16em .08em;border-radius:3px;transition:background .18s,color .18s}.on .words .lit{background:var(--ink);color:var(--bg)}
-.where{margin-top:3.6vh;min-height:4.2em}.where p{font-size:clamp(1.2rem,1.75vw,1.8rem);line-height:1.35;max-width:36em}.where a{font-weight:600;white-space:nowrap}
-@media(max-width:900px){.kit{padding-block:64px 72px}.jobsel{gap:8px}.jobsel button{padding:9px 13px;font-size:1rem}.kit{display:flex;flex-direction:column}.where{order:1;min-height:8.2em;margin-top:26px}.words{order:2;margin-top:22px}}
+.kit{display:flex;flex-direction:column}.where{order:1;margin-top:3vh;min-height:3.4em}.words{order:2}.where p{font-size:clamp(1.2rem,1.75vw,1.8rem);line-height:1.35;max-width:36em}.where a{font-weight:600;white-space:nowrap}
+@media(max-width:900px){.kit{padding-block:64px 72px}.jobsel{gap:8px}.jobsel button{padding:9px 13px;font-size:1rem}.where{min-height:8.2em;margin-top:26px}.words{margin-top:22px}}

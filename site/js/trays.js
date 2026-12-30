@@ -1,6 +1,6 @@
 // Messages as paper slips in five trays. How sure the model has to be decides which slips go to a person instead.
 // Used on the Guidepoint page and on the home page.
-import { TEAMS } from './decide.js?v=26';
+import { TEAMS } from './decide.js?v=27';
 const el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c });
 export const PERSON = TEAMS.length, cent = (v) => Math.min(99, Math.round(v * 100)); // never quite certain
 export const best = (p) => p.slice(0, PERSON).reduce((m, v, i, a) => (v > a[m] ? i : m), 0);
