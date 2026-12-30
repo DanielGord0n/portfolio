@@ -1,0 +1,9 @@
+/* About: every tool I list, and the project it was for. The picked project's tools are filled in. */
+.kit{padding:clamp(56px,10.5vh,110px) var(--pad) clamp(56px,11vh,120px);scroll-margin-top:0}.kit h2{font-size:clamp(2.2rem,4.4vw,5rem)}
+.jobsel{display:none;flex-wrap:wrap;gap:10px;margin-top:3.2vh}.kit.on .jobsel{display:flex}
+.jobsel button{font:600 1.0625rem/1.4 Familjen,sans-serif;color:var(--ink);background:none;border:2px solid var(--lamp);border-radius:3px;padding:10px 18px;cursor:pointer}
+.jobsel [aria-pressed=true]{background:var(--lamp);color:var(--on-live)}
+.words{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.12em .16em;margin:3.6vh 0 0 -.16em;font-weight:600;font-size:clamp(1.5rem,min(3.55vw,6.6vh),4.2rem);line-height:1.12;letter-spacing:-.03em;color:var(--dim)}
+.words li{padding:.02em .16em .08em;border-radius:3px;transition:background .18s,color .18s}.on .words .lit{background:var(--ink);color:var(--bg)}
+.where{margin-top:3.6vh;min-height:4.2em}.where p{font-size:clamp(1.2rem,1.75vw,1.8rem);line-height:1.35;max-width:36em}.where a{font-weight:600;white-space:nowrap}
+@media(max-width:900px){.kit{padding-block:64px 72px}.jobsel{gap:8px}.jobsel button{padding:9px 13px;font-size:1rem}.where{min-height:9.5em}}
