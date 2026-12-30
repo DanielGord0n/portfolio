@@ -30,19 +30,20 @@ import re
 def spoken(n,W):
     # every sound keeps the least it needs: vowels stay open, w o oo r sh are round, ee is wide, nothing gapes
     M_=json.loads(open('out/mouth.js').read().split('MOUTH = ')[1].rstrip().rstrip(';'))[n]; ev=[(k,int(t)/100) for k,t in re.findall(r'([_A-Z])(\d+)',M_)]; t=(np.arange(len(W))+.5)/50; W=W.copy(); ix={s:i for i,s in enumerate(SH)}
-    JAW=dict(A=.27,E=.21,I=.15,O=.25,U=.15,H=.17,K=.13,D=.10,R=.13,T=.09,C=.07,S=.05); RND=dict(U=1.,O=.8,R=.5,C=.45); WIDE=dict(I=.42,E=.25,S=.22,A=.12); r=np.zeros(len(W)); u=np.zeros(len(W)); w=np.zeros(len(W)); j=np.zeros(len(W))
+    JAW=dict(A=.27,E=.21,I=.15,O=.25,U=.15,H=.17,K=.13,D=.10,R=.13,T=.09,C=.07,S=.05); RND=dict(U=1.,O=.8,R=.5,C=.45); WIDE=dict(I=.42,E=.25,S=.22,A=.12); r=np.zeros(len(W)); u=np.zeros(len(W)); o=np.zeros(len(W)); w=np.zeros(len(W)); j=np.zeros(len(W))
     for (k,a),(_,b) in zip(ev,ev[1:]+[('_',ev[-1][1]+.1)]):
         if k=='_' : continue
         d=max(.05,min(b-a,.22)); c=a+min(d/2,.05); s0=.05+d*.22; g=np.exp(-((t-c)/s0)**2)
         if k in RND: r=np.maximum(r,RND[k]*np.exp(-((t-c+.015)/(s0+.03))**2))
         if k=='U': u=np.maximum(u,np.exp(-((t-c+.02)/(s0+.03))**2))
+        if k=='O': o=np.maximum(o,np.exp(-((t-c+.01)/(s0+.03))**2))
         if k in WIDE: w=np.maximum(w,WIDE[k]*g)
         if k in JAW: j=np.maximum(j,JAW[k]*np.exp(-((t-c)/s0)**4*.7))
     J0=W[:,ix['jaw_drop']]; J0=np.where(J0>.24,.24+.13*np.tanh((J0-.24)/.13*1.0),J0); J1=np.log(np.exp(J0*30)+np.exp(j*30)-1)/30; W[:,ix['jaw_drop']]=gf(np.maximum(0,J1),.6)
-    u=gf(u,.8); q=ix['jaw_drop']; W[:,q]=W[:,q]*(1-u)+np.minimum(W[:,q],.15)*u; W[:,ix['lips_toward']]=W[:,ix['lips_toward']]*(1-u)+.21*u
-    W[:,ix['lower_lip_depressor']]*=1-.8*u
-    r=gf(r,.8); w=gf(w,.8)*(1-r); q=ix['lip_pucker']; W[:,q]=np.maximum(W[:,q],.8*r); 
-    for s_ in 'bt': W[:,ix['lip_funneler_'+s_]]=W[:,ix['lip_funneler_'+s_]]*(1-r)+(.24+.10*u)*r
+    u=gf(u,.8); q=ix['jaw_drop']; W[:,q]=W[:,q]*(1-u)+np.clip(W[:,q],.26,.30)*u; o=gf(o,.8)*(1-u); W[:,q]=np.maximum(W[:,q],.30*o); uo=np.minimum(1,u+o); W[:,ix['lips_toward']]=W[:,ix['lips_toward']]*(1-uo)+.19*u+.08*o
+    W[:,ix['lower_lip_depressor']]*=1-.8*uo
+    r=gf(r,.8); w=gf(w,.8)*(1-r); q=ix['lip_pucker']; W[:,q]=np.maximum(W[:,q],.8*r+.2*u)*(1-o)+.66*o*o
+    for s_ in 'bt': W[:,ix['lip_funneler_'+s_]]=W[:,ix['lip_funneler_'+s_]]*(1-np.maximum(r,uo))*.8+.22*np.clip(r-uo,0,1)+(.12*u if s_=='t' else 0)
     for s in ('lip_stretcher','lip_corner_puller'): W[:,ix[s]]*=1-.85*np.minimum(1,r*1.1)
     for s in ('upper_lip_raiser','upper_lip_raiser_l','upper_lip_raiser_r'):
         if s in ix: W[:,ix[s]]*=1-.95*np.minimum(1,r)

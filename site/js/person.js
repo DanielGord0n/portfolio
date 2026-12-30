@@ -1,7 +1,7 @@
 // Puts the 3D me in a box: it looks around, blinks, follows the pointer, and says the recorded answers.
-import { load } from './head.js?v=21';
-import { MOUTH } from './mouth.js?v=21';
-import { MOVE, PARTS, HEAD } from './move.js?v=21';
+import { load } from './head.js?v=22';
+import { MOUTH } from './mouth.js?v=22';
+import { MOVE, PARTS, HEAD } from './move.js?v=22';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const both = (o) => { const r = {}; for (const k in o) if (/^(jaw|tongue|lips_|chin)/.test(k)) r[k] = o[k]; else if (/^lip_(funneler|suck)/.test(k)) for (const s of k.endsWith('_b') ? ['lb', 'rb'] : k.endsWith('_t') ? ['lt', 'rt'] : ['lb', 'rb', 'lt', 'rt']) r[`${k.replace(/_[bt]$/, '')}_${s}`] = o[k]; else { r[`${k}_l`] = o[k]; r[`${k}_r`] = o[k]; } return r; };
 // what the face does for each kind of sound: averages measured from five minutes of someone speaking
@@ -13,7 +13,7 @@ const SOUND = Object.fromEntries(Object.entries({
   O: { jaw_drop: .38, lip_funneler_t: .06, lip_pucker: .49, lip_corner_depressor: .15 }, U: { jaw_drop: .24, lip_funneler_t: .08, lip_pucker: .56, lip_corner_depressor: .09 }, H: { jaw_drop: .29, lip_funneler_b: .12, lip_funneler_t: .35, lip_stretcher: .28 },
 }).map(([k, o]) => [k, both(o)]));
 const FACE = Object.fromEntries(Object.entries({
-  calm: { lip_corner_puller: .06, lips_toward: .12 }, smile: { lip_corner_puller: .42, cheek_raiser: 1.5, dimpler: .15, lid_tightener: .7, outer_brow_raiser: .1 }, warm: { lip_corner_puller: .2, cheek_raiser: .3, lid_tightener: .1, outer_brow_raiser: .08 },
+  calm: { lip_corner_puller: .06, lips_toward: .12 }, smile: { lip_corner_puller: .42, cheek_raiser: 1.1, dimpler: .15, lid_tightener: .4, outer_brow_raiser: .1 }, warm: { lip_corner_puller: .2, cheek_raiser: .3, lid_tightener: .1, outer_brow_raiser: .08 },
   keen: { inner_brow_raiser: .22, outer_brow_raiser: .26, lip_corner_puller: .12 }, unsure: { inner_brow_raiser: .55, brow_lowerer: .15, lip_corner_depressor: .16, chin_raiser_b: .2 }, think: { brow_lowerer: .32, lid_tightener: .22, lip_pressor: .18 },
 }).map(([k, o]) => [k, both(o)]));
 const MOOD = { hi: 'smile', fun: 'smile', who: 'warm', dunno: 'unsure', fix: 'keen', facts: 'keen', math: 'keen', tours: 'keen', lead: 'warm', mail: 'warm', grad: 'warm' };
@@ -25,7 +25,7 @@ const mouthAt = (ev, t) => {
   let i = 0; while (i + 1 < ev.length && ev[i + 1][0] <= t + .035) i++; const out = {}, put = (o, w) => { for (const k in o) out[k] = (out[k] || 0) + o[k] * w; };
   const a = ev[i], b = ev[i + 1]; if (t + .035 < ev[0][0]) return { out, shut: 0 };
   const gap = b ? b[0] - a[0] : 1, run = Math.min(.12, gap * .85), k = b ? ease((t + .035 - (b[0] - run)) / run) : 0; put(SOUND[a[1]], 1 - k); if (b) put(SOUND[b[1]], k);
-  let shut = 0, kind = 'P'; for (let j = Math.max(0, i - 1); j < Math.min(ev.length, i + 3); j++) if ('PF'.includes(ev[j][1])) { const mid = ev[j][0] + .005, s = ease(1.35 - Math.abs(t - mid) / .062); if (s > shut) { shut = s; kind = ev[j][1]; } }
+  let shut = 0, kind = 'P'; for (let j = Math.max(0, i - 1); j < Math.min(ev.length, i + 3); j++) if ('PF'.includes(ev[j][1])) { const mid = ev[j][0] + .005, s = ease(1.3 - Math.abs(t - mid) / .052); if (s > shut) { shut = s; kind = ev[j][1]; } }
   if (shut) { for (const q in out) out[q] *= 1 - shut; put(SOUND[kind], shut); } return { out, shut };
 };
 
@@ -46,7 +46,7 @@ const headAt = (hd, now, end) => {
 export const person = (box, { base, audio = '/audio/mcg/', frame = [-30, 84, 1250, 1184], light = matchMedia('(max-width:900px)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches } = {}) => {
   const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); box.append(cv);
   const sound = new Audio(); let R = null, raf = 0, dead = false, seen = true, talk = null, turn = 0, last = 0, t = 0, scale = 1, slow = [], aim = null, aimAt = -9;
-  const pos = { yaw: 0, pitch: 0, roll: 0, gx: 0, gy: 0 }, vel = { yaw: 0, pitch: 0, roll: 0 }, w = {}; let blink = 1.2 + Math.random() * 1.8, blinkT = -1, twice = false, sac = [0, 0], sacAt = 0, mood = 'calm', moodUntil = 0, push = 0, loudS = 0;
+  const lean = [0, 0], pos = { yaw: 0, pitch: 0, roll: 0, gx: 0, gy: 0 }, vel = { yaw: 0, pitch: 0, roll: 0 }, w = {}; let blink = 1.2 + Math.random() * 1.8, blinkT = -1, twice = false, sac = [0, 0], sacAt = 0, mood = 'calm', moodUntil = 0, push = 0, loudS = 0;
   const size = () => { const r = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, light ? 1.75 : 2) * scale; const W = Math.max(2, Math.round(r.width * d)), H = Math.max(2, Math.round(r.height * d)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } };
   const near = (k, to, tau, dt) => { w[k] = mix(w[k] || 0, to, 1 - Math.exp(-dt / tau)); };
   const step = (dt) => {
@@ -58,14 +58,15 @@ export const person = (box, { base, audio = '/audio/mcg/', frame = [-30, 84, 125
     // the mouth opens faster than it closes
     for (const k of new Set([...Object.keys(w), ...Object.keys(want)])) { if (k.startsWith('eyes_')) continue; const to = want[k] || 0, mouthy = /^(jaw|lip|tongue|lower|upper_lip)/.test(k); near(k, to, mouthy ? (m?.real ? .012 : speak ? (m.shut > .4 ? .014 : to > (w[k] || 0) ? .024 : .036) : .11) : .13, dt); }
     // eyes: small jumps, a blink every few seconds
-    if (t > sacAt) { sacAt = t + .7 + Math.random() * 2.2; sac = Math.random() < .55 ? [0, 0] : [(Math.random() - .5) * .10, (Math.random() - .5) * .05]; }
+    if (t > sacAt) { sacAt = t + .5 + Math.random() * 1.6; sac = Math.random() < .5 ? [0, 0] : [(Math.random() - .5) * (speak ? .2 : .12), (Math.random() - .6) * (speak ? .09 : .05)]; }
     const follow = aim && t - aimAt < 4 && !still, tx = follow ? clamp(aim[0], -1, 1) : 0, ty = follow ? clamp(aim[1], -1, 1) : 0, look = speak ? .45 : 1;
     const hy = still ? 0 : tx * .12 * look + noise(t * .5, 1) * .022 + 0, hp = still ? 0 : ty * .075 * look + noise(t * .45, 9) * .012 + 0, hr = still ? 0 : noise(t * .4, 6) * .014 + 0 + tx * .02 + (mood === 'unsure' && talk ? .045 : 0);
     for (const [k, to] of [['yaw', hy], ['pitch', hp], ['roll', hr]]) { const f = 38, c = 11.5; vel[k] += ((to - pos[k]) * f - vel[k] * c) * dt; pos[k] += vel[k] * dt; }
     const ex = clamp(tx * .42 + sac[0] - (pos.yaw + hd[0]) * (follow ? .9 : 1), -.32, .32), ey = clamp(ty * .22 + sac[1] - (pos.pitch + hd[1]) * .9, -.25, .25), q = 1 - Math.exp(-dt / .028); pos.gx = mix(pos.gx, still ? 0 : ex, q); pos.gy = mix(pos.gy, still ? 0 : ey, q);
-    if (!still && blinkT < 0 && t > blink) blinkT = 0; let shut = 0; if (blinkT >= 0) { blinkT += dt; shut = blinkT < .075 ? ease(blinkT / .075) : blinkT < .10 ? 1 : 1 - ease((blinkT - .10) / .15); if (blinkT > .25) { blinkT = -1; twice = !twice && Math.random() < .15; blink = t + (twice ? .1 : (speak ? 1.8 : 2.4) + Math.random() * 3.4); } }
+    if (!still && blinkT < 0 && t > blink) blinkT = 0; let shut = 0; if (blinkT >= 0) { blinkT += dt; shut = blinkT < .075 ? ease(blinkT / .075) : blinkT < .10 ? 1 : 1 - ease((blinkT - .10) / .15); if (blinkT > .25) { blinkT = -1; twice = !twice && t > 4 && !speak && Math.random() < .15; blink = t + (twice ? .1 : (speak ? 1.8 : 2.4) + Math.random() * 3.4); } }
+    lean[0] = mix(lean[0], (pos.yaw + hd[0]) * .62, 1 - Math.exp(-dt / .16)); lean[1] = mix(lean[1], hd[1] * 24 - hit * .9, 1 - Math.exp(-dt / .12));
     const f = S.w = { ...w }; for (const s of 'lr') { f[`eyes_closed_${s}`] = Math.max(shut, .06); const open = 1 - shut; f[`eyes_look_down_${s}`] = clamp(pos.gy / .35) * open * .8; f[`eyes_look_up_${s}`] = clamp(-pos.gy / .35) * open * .8; }
-    Object.assign(S, pos, { yaw: pos.yaw + hd[0], pitch: pos.pitch + hd[1], roll: pos.roll + hd[2], open: clamp((w.jaw_drop || 0) * 2.2), sway: still ? 0 : noise(t * .3, 3) * .008 + (pos.yaw + hd[0]) * .42, breath: still ? 0 : Math.sin(t * 1.5) + hd[1] * 14, time: t, frame, anchor: 'bottom' });
+    Object.assign(S, pos, { yaw: pos.yaw + hd[0], pitch: pos.pitch + hd[1], roll: pos.roll + hd[2], open: clamp((w.jaw_drop || 0) * 2.2), sway: still ? 0 : noise(t * .3, 3) * .014 + lean[0], breath: still ? 0 : Math.sin(t * 1.5) + lean[1], time: t, frame, anchor: 'bottom' });
   };
   const loop = (now) => {
     raf = 0; if (dead || !seen) { last = 0; return; } const dt = last ? Math.min(.05, (now - last) / 1000) : .016, gone = last ? now - last : 16;
@@ -84,7 +85,7 @@ export const person = (box, { base, audio = '/audio/mcg/', frame = [-30, 84, 125
     ready, canvas: cv, sound, get R() { return R; }, step: (dt) => { size(); step(dt); R.draw(); },
     look(x, y) { if (x === undefined) { aim = null; return; } const r = box.getBoundingClientRect(), k = r.height || 1; aim = [(x - r.left - r.width / 2) / (k * .8), (y - r.top - k * .38) / (k * .8)]; aimAt = t; },
     feel(name, s = 2) { mood = name; moodUntil = t + s; wake(); }, play,
-    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=21`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', mv: MOVE[id], hd: HEAD[id], ...o }); },
+    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=22`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', mv: MOVE[id], hd: HEAD[id], ...o }); },
     /** Plays src (or nothing) while the mouth follows ev, a list of [seconds, sound]. Resolves to false if something else was said meanwhile. */
     async speak(src, ev, end, { muted = false, loud = '', each, feel = 'calm', mv, hd } = {}) {
       const me = ++turn; sound.pause(); let heard = false; if (src) { sound.src = src; sound.muted = muted; heard = await sound.play().then(() => true, () => false); } if (me !== turn) return false; const t0 = performance.now();
