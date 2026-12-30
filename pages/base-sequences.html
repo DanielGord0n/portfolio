@@ -13,17 +13,7 @@
   <p>The base sequence conjecture says that BS(n+1,n) exists for every n. No proof is known, so each length has to be settled by finding an example. Base sequences are also building blocks: they are used to construct T-sequences, and from those, Hadamard matrices.</p>
 
   <h2>What was known, and what is new</h2>
-  <div class="table" tabindex="0" role="region" aria-label="Lengths settled over time">
-  <table>
-    <thead><tr><th scope="col">Lengths</th><th scope="col">Settled by</th></tr></thead>
-    <tbody>
-      <tr><td>n up to 38</td><td>Earlier work, completed by Đoković in 2010 (<a href="https://arxiv.org/abs/1003.1454">arXiv:1003.1454</a>)</td></tr>
-      <tr><td>n = 39 and 40</td><td>Known before 2025, as cited by Wang and Zhu</td></tr>
-      <tr><td>n = 41, 42, 43</td><td>Wang and Zhu, 2025 (<a href="https://arxiv.org/abs/2506.20296">arXiv:2506.20296</a>)</td></tr>
-      <tr><td>n = 44, 45, 46</td><td>Gordon and Kotsireas, October 2026</td></tr>
-    </tbody>
-  </table>
-  </div>
+  <ol class="line"><li style="--n:1"><b>Up to 38</b><span>Earlier work, completed by Đoković in 2010 (<a href="https://arxiv.org/abs/1003.1454">arXiv:1003.1454</a>)</span></li><li style="--n:2"><b>39, 40</b><span>Known before 2025, as cited by Wang and Zhu</span></li><li style="--n:3"><b>41, 42, 43</b><span>Wang and Zhu, 2025 (<a href="https://arxiv.org/abs/2506.20296">arXiv:2506.20296</a>)</span></li><li style="--n:3" class="new"><b>44, 45, 46</b><span>Gordon and Kotsireas, October 2026</span></li></ol>
   <p>Base sequences also exist at some much greater lengths, where they can be built from other known sequences. The new ones extend the unbroken run from n = 43 to n = 46.</p>
   <div class="table" tabindex="0" role="region" aria-label="The three new sequences">
   <table>
@@ -53,24 +43,24 @@
   <h2>The sequences</h2>
   <!-- sequences -->
   <h3>BS(45,44)</h3>
-<pre tabindex="0" aria-label="BS(45,44), four rows">A ++++-+------+---+-+-+-+++-+----++--+----++---
+<details class="raw"><summary>Show as text</summary><pre tabindex="0" aria-label="BS(45,44), four rows">A ++++-+------+---+-+-+-+++-+----++--+----++---
 B +++-----+--+-++---+--+----+-+-+--+-++--++---+
 C ---+---++++--++-+-++-++-++-+--+-+-+--++++---
-D ---+-+++----++-+++-++--++-++++++++-+---++---</pre>
+D ---+-+++----++-+++-++--++-++++++++-+---++---</pre></details>
   <h3>BS(46,45)</h3>
-<pre tabindex="0" aria-label="BS(46,45), four rows">A ++++---+++-+---++++--+-------+--++-+++--+-+--+
+<details class="raw"><summary>Show as text</summary><pre tabindex="0" aria-label="BS(46,45), four rows">A ++++---+++-+---++++--+-------+--++-+++--+-+--+
 B +++++++-+++++-+++-+-+---++--++-++---++++-++---
 C +++++---++--+--++++-++-+---++---+-+---++-+-++
-D ++++++---+-+-+-++--+--+-+++-+--+-++-+-+--+-++</pre>
+D ++++++---+-+-+-++--+--+-+++-+--+-++-+-+--+-++</pre></details>
   <h3>BS(47,46)</h3>
-<pre tabindex="0" aria-label="BS(47,46), four rows">A ++++--+---+-+--+-+-+-+-++++-+--+--+++---++----+
+<details class="raw"><summary>Show as text</summary><pre tabindex="0" aria-label="BS(47,46), four rows">A ++++--+---+-+--+-+-+-+-++++-+--+--+++---++----+
 B ++++++----+++-++--++--+---+--+-++-+-+-----+----
 C ++++--+-+------++-+--++--+++-+-+-+++--++--++++
-D +++++-++-+++----++-+-++--+--++++-+--++-+-+++++</pre>  <!-- end -->
+D +++++-++-+++----++-+-++--+--++++-+--++-+-+++++</pre></details>  <!-- end -->
 
   <h2>Check one yourself</h2>
   <p>Save this as a file, paste in four rows from above, and run it with Python 3. It prints True if every total is zero.</p>
-<pre tabindex="0" aria-label="Python program that checks a base sequence">rows = """
+<details class="raw"><summary>Show the program</summary><pre tabindex="0" aria-label="Python program that checks a base sequence">rows = """
 paste the four rows here, without the letters
 """.split()
 
@@ -78,7 +68,7 @@ def total(s):
     return sum(1 if r[i] == r[i + s] else -1
                for r in rows for i in range(len(r) - s))
 
-print(all(total(s) == 0 for s in range(1, len(rows[0]))))</pre>
+print(all(total(s) == 0 for s in range(1, len(rows[0]))))</pre></details>
 
   <h2>Code and citation</h2>
   <p>The solver, job lists and solution files are in <a href="https://github.com/DanielGord0n/base-sequence-search">base-sequence-search on GitHub</a>, under the MIT licence. To cite the result:</p>

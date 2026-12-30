@@ -14,3 +14,9 @@
 @media(max-width:900px){.zero{min-height:0}.zero .top,.tie{display:block}.text{display:block}.text>h2+*{margin-top:.7em}.text>h2{max-width:none}.paper .zero h1{font-size:min(13vw,4rem)}.paper .zero .lead{margin-top:.7em}.rows{flex:none;height:42svh;min-height:280px}.paper .zero .verdict{min-height:3.4em}.keys{margin-top:8px}.shift{width:100%}.shift input{flex:1;width:auto}.which{margin:0;gap:0 16px;width:100%;justify-content:space-between}}
 body:not(.ready) .zero :is(.keys,.verdict){visibility:hidden}
 @media(scripting:none){.zero{min-height:0}.zero :is(.rows,.tie){display:none}}
+/* lengths settled so far, as a line: the new ones stand out */
+.line{list-style:none;padding:0;display:grid;grid-template-columns:1.6fr 2fr 3fr 3fr;gap:4px;max-width:none}.line b{display:block;font-size:clamp(1.3rem,2.2vw,2.2rem);letter-spacing:-.03em;line-height:1;padding:18px 14px;background:var(--low);color:var(--ink);white-space:nowrap}.line .new b{background:var(--ink);color:var(--bg)}.line span{display:block;padding:10px 12px 0 0;color:var(--dim);font-size:1.0625rem;line-height:1.35}
+/* each sequence drawn as its four rows of signs */
+.signs{display:grid;gap:4px;margin-top:14px}.signs div{display:flex}.signs i{flex:1;max-width:22px;height:clamp(16px,2vw,24px);background:var(--plus);border-right:1px solid var(--bg)}.signs .m{background:var(--minus)}
+.raw{margin-top:12px}.raw summary{font-weight:600;cursor:pointer;padding:10px 0;width:fit-content;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
+@media(max-width:900px){.line{grid-template-columns:1fr;gap:14px}.line b{padding:12px 14px}.line li{display:grid;grid-template-columns:9em 1fr;gap:14px;align-items:center}.line span{padding:0}}

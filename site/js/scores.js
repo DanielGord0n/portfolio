@@ -6,7 +6,7 @@ const all = SCORED.map(([text, right, got, p]) => { const i = el('i'); i.style.s
 const set = () => {
   const n = slide.value / 100, sorted = all.filter((m) => m.p >= n), bad = sorted.filter((m) => m.right !== m.got), rest = all.length - sorted.length, spare = all.filter((m) => m.p < n && m.right === m.got).length;
   bars.style.setProperty('--n', n); bars.style.setProperty('--cut', sorted.length / all.length); out.textContent = slide.ariaValueText = `${slide.value}%`; all.forEach((m) => m.i.classList.toggle('person', m.p < n));
-  says.replaceChildren(el('b', String(bad.length)), el('span', bad.length === 1 ? 'goes to the wrong team' : 'go to the wrong team'), el('b', String(rest)), el('span', `go to a person, who could have skipped ${spare} of them`));
+  says.replaceChildren(el('b', String(bad.length)), el('span', bad.length === 1 ? 'goes to the wrong team' : 'go to the wrong team'), el('b', String(rest)), el('span', `go to a person. The model had ${spare} of those right`));
   wrongs.replaceChildren(...(bad.length ? bad.slice(0, 5).map((m) => { const li = el('li'); li.append(el('b', `“${m.text}”`), el('span', `${TEAM[m.got]}, ${cent(m.p)}% sure`)); return li; }) : [el('li', 'No mistakes get through at this setting.')])); if (bad.length > 5) wrongs.append(el('li', `and ${bad.length - 5} more`, 'more'));
 };
 slide.addEventListener('input', set); set();

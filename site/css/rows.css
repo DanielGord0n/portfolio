@@ -1,3 +1,3 @@
 /* The colours of the sliding rows, on the math page and on the home page */
-.rows,.slide{--plus:#eef2f0;--minus:#1d5a41;--plus2:#ffb84d;--minus2:#6b4c1f;--join:#eef2f0;--sign:#0b3d2a;--sign2:#3d2500}
-@media(prefers-color-scheme:light){.rows{--plus:#0b3d2a;--minus:#b4c4bc;--plus2:#e08600;--minus2:#e8cf9f;--join:#0b3d2a;--sign:#fff;--sign2:#fff}}
+.rows,.slide,.signs{--plus:#eef2f0;--minus:#1d5a41;--plus2:#ffb84d;--minus2:#6b4c1f;--join:#eef2f0;--sign:#0b3d2a;--sign2:#3d2500}
+@media(prefers-color-scheme:light){.rows,.signs{--plus:#0b3d2a;--minus:#b4c4bc;--plus2:#e08600;--minus2:#e8cf9f;--join:#0b3d2a;--sign:#fff;--sign2:#fff}}

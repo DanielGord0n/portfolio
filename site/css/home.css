@@ -8,7 +8,7 @@
 .band:focus-visible{outline-offset:-6px;outline-color:currentColor}
 /* the picture keeps its open size, so nothing is squeezed while a project opens or closes */
 .band .pic{position:absolute;left:0;right:0;top:0;height:calc(max(100svh,600px) - var(--bar) - var(--row)*4)}.band .pic picture,.band .pic img{display:block;width:100%;height:100%}.band .pic img{object-fit:cover;object-position:66% 100%}.band .pic>canvas:not(.traffic,.slide){position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}.band .pic>canvas.on{opacity:1}
-.b1{--band:#14262e;--on-band:#fff}.b2{--band:#0f5a3d;--on-band:#fff}.b3{--band:#0b3d2a;--on-band:#fff}.b4{--band:#e6ebe9;--on-band:#0b3d2a}.b5{--band:#06251a;--on-band:#fff}
+.b1{--band:#14262e;--on-band:#fff}.b2{--band:#0f5a3d;--on-band:#fff}.b3{--band:#0b3d2a;--on-band:#fff}.b4{--band:#e6ebe9;--on-band:#0b3d2a}.b5{--band:#1c2422;--on-band:#fff}
 .b1:not(.open) .pic,.b3:not(.open) .pic{opacity:.0}.b1 .pic,.b3 .pic{transition:opacity .4s}
 .b1 .row p,.b3 .row p{text-shadow:0 0 18px var(--band)}
 .b2 .trays{position:absolute;inset:calc(var(--row) + 4px) var(--pad) 0}

@@ -23,3 +23,6 @@ grid.addEventListener('click', (e) => { if (grid.classList.contains('held')) ret
 by.addEventListener('input', () => { moved = true; s.to(+by.value); }); back.addEventListener('click', () => { load(seq); keys[0][0].focus({ preventScroll: true }); });
 SEQUENCES.forEach((q, i) => { const b = el('button', q.name); b.type = 'button'; b.addEventListener('click', () => load(i)); which.append(b); }); load(0); s.to(1, true); new ResizeObserver(() => { s.paint(); fit(); }).observe(cv); document.body.classList.add('ready');
 if (still) s.to(7, true); else setTimeout(() => { if (!moved) s.to(7); }, 900); // it starts lined up and slides out, so you can see what the amber rows are
+
+/* The three sequences further down, drawn as signs */
+document.querySelectorAll('pre[aria-label^="BS"]').forEach((pre) => { const f = el('div', '', 'signs rowsigns'); f.setAttribute('aria-hidden', 'true'); for (const line of pre.textContent.trim().split('\n')) { const d = el('div'); d.append(...[...line.slice(2).trim()].map((c) => el('i', '', c === '+' ? '' : 'm'))); f.append(d); } pre.closest('details').before(f); });

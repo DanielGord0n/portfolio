@@ -6,7 +6,7 @@ const LIVE = SHAPES.length - 2;
 
 const FIELD = `#version 300 es
 precision highp float; precision highp sampler2D;
-uniform sampler2D map, ink; uniform vec2 grid, at, ptr; uniform vec3 drop; uniform float from, to, t, press, mouth, turn, open; out vec4 o;
+uniform sampler2D map, ink; uniform vec2 grid, at, ptr; uniform vec3 drop; uniform float from, to, t, press, mouth, turn, open, zoom; out vec4 o;
 vec2 shape(ivec2 p, float i){ if(any(lessThan(p,ivec2(0)))||any(greaterThanEqual(p,ivec2(${N})))) return vec2(0,1); return texelFetch(map, ivec2(p.x+int(i)*${N}, p.y), 0).rg; }
 vec2 sampleShape(vec2 p, float i){
   if (i == 4.) { // the head: the jaw drops and the lips part
@@ -31,11 +31,11 @@ vec2 sampleShape(vec2 p, float i){
 }
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
 void main(){
-  ivec2 c = ivec2(gl_FragCoord.xy); vec2 p = vec2(c); ivec2 s = c - ivec2(at);
-  float d = length(p - at - ${N / 2}.) / ${N}.;
+  ivec2 c = ivec2(gl_FragCoord.xy); vec2 p = vec2(c); vec2 s = floor((p - at)*zoom + .5);
+  float d = length((p - at)*zoom - ${N / 2}.) / ${N}.;
   float k = clamp((t*1.55 - d*.55 - hash(p)*.12) / .8, 0., 1.);
   k = k<1. ? 1. - pow(1.-k, 3.)*cos(k*7.) : 1.;
-  vec2 m = mix(sampleShape(vec2(s),from), sampleShape(vec2(s),to), k); float h = m.x;
+  vec2 m = mix(sampleShape(s,from), sampleShape(s,to), k); float h = m.x;
   float swell = (sin(p.x*.045+p.y*.03)+sin(p.x*.021-p.y*.052+1.7))*.25+.5;
   h = max(h, 0.) + swell*.085*(1.-smoothstep(0.,.2,h));
   float q = length(p-ptr); h += press*.42*exp(-q*q/70.)*(1.-h*.75);
@@ -85,7 +85,7 @@ void main(){
   float side = smoothstep(-.2,-3.2,Z);              // down between the pins
   float up = smoothstep(.10,.34,H);
   vec3 metal = mix(mix(vec3(.0075,.082,.044),vec3(.84,.87,.86),up), mix(vec3(.80,.83,.815),vec3(.006,.105,.062),up), day);
-  metal = mix(metal, mix(metal*mix(.05,1.,T), mix(vec3(.003,.04,.024), vec3(.20,.42,.31), T), day), up*smoothstep(1.,.955,T));
+  metal = mix(metal, mix(metal*mix(.05,1.,T), mix(vec3(.003,.04,.024), vec3(.60,.69,.65), T), day), up*smoothstep(1.,.955,T));
   float f = pow(1.-max(dot(n,v),0.),5.);
   vec3 F = metal + (1.-metal)*f*.6;
   float dif = max(dot(n,sun),0.)*sh;
@@ -112,7 +112,7 @@ const viewProj = (eye, look, fov, asp) => {
   return o;
 };
 
-export async function wall(cv, { src, still = false, onslow, solo = false, fill = false, wide = 9, shape = 'logo' }) {
+export async function wall(cv, { src, still = false, onslow, solo = false, fill = false, wide = 9, shape = 'logo', fit }) {
   const gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) throw new Error('no webgl2');
   const im = new Image(); im.src = src; await im.decode();
@@ -133,7 +133,7 @@ export async function wall(cv, { src, still = false, onslow, solo = false, fill 
   const fine = mesh(small ? 8 : 10), rough = mesh(6, 1.06);
 
   const day = matchMedia('(prefers-color-scheme: light)'), sun = norm([-.52, .62, .70]), deep = 17;
-  let W, H, gw, gh, at, focus, dist, tall, raf = 0, last = 0;
+  let zoom = 1, n2 = N, W, H, gw, gh, at, focus, dist, tall, raf = 0, last = 0;
   const s = { from: SHAPES.indexOf(shape), to: SHAPES.indexOf(shape), t: 1, mouth: 0, turn: 0, open: 0, press: 0, wantPress: 0, lift: 0, wantLift: 0, px: -999, py: -999, tx: 0, ty: 0, cx: 0, cy: 0, dx: 0, dy: 0, age: 0 };
   const FOV = .42;
   let less = 1; // drops when frames come late
@@ -143,7 +143,8 @@ export async function wall(cv, { src, still = false, onslow, solo = false, fill 
     const viewH = solo ? (fill ? 172 / asp : Math.max(172 / asp, Math.min(172, 172 * wide / asp))) : tall ? Math.max(168 / asp, 313) : Math.max(152, 292 / asp); dist = viewH / 2 / Math.tan(FOV / 2);
     gw = Math.ceil(viewH * asp * (tall ? 1.35 : 1.22)) + 14; gh = Math.ceil(viewH * (tall ? 1.35 : 1.22)) + 22;
     at = solo ? [Math.round((gw - N) / 2), Math.round((gh - N) / 2)] : tall ? [Math.round((gw - N) / 2), Math.round(gh / 2 - viewH * .5 + 14)] : [Math.round(gw / 2 + viewH * asp * .5 - N - viewH * asp * .025), Math.round(gh / 2 - viewH * .5 + (viewH - N) / 2 + 7)];
-    focus = [at[0] + N / 2 - gw / 2, gh / 2 - at[1] - N / 2];
+    if (fit) { const f = fit(r); zoom = f.zoom; n2 = Math.ceil(N / zoom); const v = r.height / f.unit; dist = v / 2 / Math.tan(FOV / 2); gw = Math.ceil(v * asp * 1.24) + 14; gh = Math.ceil(v * 1.24) + 22; at = [0, 0]; const c = ray(f.x / r.width, f.y / r.height, 9); at = [Math.round(c[0] - f.at[0] / zoom), Math.round(c[1] - f.at[1] / zoom)]; }
+    focus = [at[0] + n2 / 2 - gw / 2, gh / 2 - at[1] - n2 / 2];
     gl.bindTexture(gl.TEXTURE_2D, field); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gw, gh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     trail = new Float32Array(gw * gh); wet = 0; soak();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, field, 0); wake();
@@ -152,17 +153,21 @@ export async function wall(cv, { src, still = false, onslow, solo = false, fill 
   let px8 = null; const soak = () => { if (px8?.length !== trail.length) px8 = new Uint8Array(trail.length); for (let i = 0; i < trail.length; i++) px8[i] = trail[i] * 255; gl.bindTexture(gl.TEXTURE_2D, ink); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gw, gh, 0, gl.RED, gl.UNSIGNED_BYTE, px8); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); };
   const dry = (dt) => { if (!wet) return; let m = 0; for (let i = 0; i < trail.length; i++) if (trail[i]) { trail[i] = Math.max(0, trail[i] - dt * (trail[i] > .55 ? .3 : .11)); if (trail[i] > m) m = trail[i]; } wet = m; soak(); };
   const dab = (x, y) => { const R = 3.4; for (let j = Math.max(0, Math.floor(y - R)); j <= Math.min(gh - 1, y + R); j++) for (let i = Math.max(0, Math.floor(x - R)); i <= Math.min(gw - 1, x + R); i++) { const v = Math.max(0, 1.25 - Math.hypot(i - x, j - y) / R); const k = j * gw + i; trail[k] = Math.max(trail[k], Math.min(1, v)); } };
-  const camera = () => { const y = tall ? 0 : s.lift * (focus[1] + 2), e = [-dist * .24 + s.cx * 14, y - dist * .16 + s.cy * 10, dist * .955]; return [e, viewProj(e, [0, y, 0], FOV, W / H), y]; };
+  const camera = () => { const y = tall || fit ? 0 : s.lift * (focus[1] + 2), e = [-dist * .24 + s.cx * 14, y - dist * .16 + s.cy * 10, dist * .955]; return [e, viewProj(e, [0, y, 0], FOV, W / H), y]; };
+  const ray = (x, y, z) => { // 0..1 across the canvas, to a pin at height z
+    const [e, , ly] = camera(), d0 = norm(sub(e, [0, ly, 0])), X = norm(cross([0, 1, 0], d0)), Y = cross(d0, X), k = Math.tan(FOV / 2), a = (x * 2 - 1) * k * W / H, b = (1 - y * 2) * k;
+    const d = d0.map((v, i) => -v + X[i] * a + Y[i] * b), u = (z - e[2]) / d[2]; return [e[0] + d[0] * u + gw / 2, gh / 2 - e[1] - d[1] * u];
+  };
   const draw = () => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, gw, gh); gl.disable(gl.DEPTH_TEST); gl.useProgram(A.p); gl.bindVertexArray(empty); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ink); gl.uniform1i(A.u('ink'), 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, map);
-    gl.uniform2f(A.u('grid'), gw, gh); gl.uniform2f(A.u('at'), ...at); gl.uniform2f(A.u('ptr'), s.px, s.py); gl.uniform3f(A.u('drop'), s.dx, s.dy, s.age); gl.uniform1f(A.u('from'), s.from); gl.uniform1f(A.u('to'), s.to); gl.uniform1f(A.u('t'), s.t); gl.uniform1f(A.u('press'), s.press); for (const k of ['mouth', 'turn', 'open']) gl.uniform1f(A.u(k), s[k]);
+    gl.uniform2f(A.u('grid'), gw, gh); gl.uniform2f(A.u('at'), ...at); gl.uniform1f(A.u('zoom'), zoom); gl.uniform2f(A.u('ptr'), s.px, s.py); gl.uniform3f(A.u('drop'), s.dx, s.dy, s.age); gl.uniform1f(A.u('from'), s.from); gl.uniform1f(A.u('to'), s.to); gl.uniform1f(A.u('t'), s.t); gl.uniform1f(A.u('press'), s.press); for (const k of ['mouth', 'turn', 'open']) gl.uniform1f(A.u(k), s[k]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.clearColor(...(day.matches ? [.875, .894, .886] : [.043, .239, .165]), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(B.p); gl.bindTexture(gl.TEXTURE_2D, field); const [e, m] = camera();
     gl.uniformMatrix4fv(B.u('vp'), false, m); gl.uniform2f(B.u('grid'), gw, gh); gl.uniform2f(B.u('focus'), ...focus); gl.uniform3f(B.u('eye'), ...e); gl.uniform3f(B.u('sun'), ...sun); gl.uniform1f(B.u('deep'), deep); gl.uniform1f(B.u('day'), day.matches ? 1 : 0);
     const part = ([a, n], x, y, w, h, ...skip) => { gl.bindVertexArray(a); gl.uniform3i(B.u('org'), x, y, w); gl.uniform4i(B.u('skip'), ...skip); gl.drawElementsInstanced(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0, w * h); };
-    const y1 = tall && !solo ? Math.round(gh * .68) : gh, x0 = tall ? 0 : Math.round(gw * .22), y0 = Math.max(0, at[1]); // the far left is hidden behind the text
-    part(fine, at[0], y0, N, at[1] + N - y0, 0, 0, 0, 0); part(rough, x0, 0, gw - x0, y1, at[0], y0, at[0] + N, at[1] + N);
+    const y1 = tall && !solo && !fit ? Math.round(gh * .68) : gh, x0 = tall ? 0 : Math.round(gw * .22), y0 = Math.max(0, at[1]); // the far left is hidden behind the text
+    const yn = Math.min(gh, at[1] + n2); part(fine, at[0], y0, n2, yn - y0, 0, 0, 0, 0); part(rough, x0, 0, gw - x0, y1, at[0], y0, at[0] + n2, yn);
   };
   let cost = 16, n = 0, prev = 0, busy0 = false;
   const tick = (now) => {
@@ -181,10 +186,7 @@ export async function wall(cv, { src, still = false, onslow, solo = false, fill 
     lift(v) { s.wantLift = v; wake(); }, // 0 keeps the shape high, as in the opening; 1 centres it
     live(i, h) { const l = live[i]; l.want.set(h); if (!l.set) { l.set = true; l.now.set(h); } l.busy = true; wake(); },
     move(box, alone) { if (cv.parentNode === box && solo === alone) return; box.append(cv); solo = alone; size(); },
-    ray(x, y, z) { // 0..1 across the canvas, to a pin at height z
-      const [e, , ly] = camera(), d0 = norm(sub(e, [0, ly, 0])), X = norm(cross([0, 1, 0], d0)), Y = cross(d0, X), k = Math.tan(FOV / 2), a = (x * 2 - 1) * k * W / H, b = (1 - y * 2) * k;
-      const d = d0.map((v, i) => -v + X[i] * a + Y[i] * b), u = (z - e[2]) / d[2]; return [e[0] + d[0] * u + gw / 2, gh / 2 - e[1] - d[1] * u];
-    },
+    ray,
     cell(x, y) { const p = this.ray(x, y, 9); return [p[0] - at[0], p[1] - at[1]]; },
     point(x, y) { s.tx = x - .5; s.ty = .5 - y; [s.px, s.py] = this.ray(x, y, 0); s.wantPress = 1; wake(); },
     drop(x, y) { if (still) return; [s.dx, s.dy] = this.ray(x, y, 0); s.age = .01; wake(); }, // a ring runs out from a click or tap

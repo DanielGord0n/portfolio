@@ -35,8 +35,10 @@ const tick = (now) => {
 };
 const wake = () => { used = performance.now(); if (!raf && c && seenNow) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 const show = (i) => beats.forEach((b, k) => b.classList.toggle('on', k === i)), mark = (i) => stops.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+// with no 3D, each stop has its own picture
+const NAME = ['', 'antenna', 'floor', 'edge'], photo = $('.view picture img'), first = [...$$('.view picture source')]; const picture = () => { const n = NAME[at], mode = wantNight > .5 ? 'dark' : 'light'; photo.src = n ? `/media/stop-${n}-${mode}-1.webp` : `/media/toronto-${innerWidth <= 900 ? 'small-' : ''}${mode}-2.webp`; first.forEach((s) => s.remove()); };
 const go = (i, time = 3) => {
-  mark(i); wantTurn = 0; clearTimeout(go.t); if (at === i) return show(i); at = i;
+  mark(i); wantTurn = 0; clearTimeout(go.t); if (at === i) return show(i); at = i; if (!c && document.body.classList.contains('nocity')) picture();
   if (!c || still) { q = STOPS[i]; show(i); return wake(); } trip = { from: { ...q }, to: STOPS[i], u: 0, time }; show(-1); go.t = setTimeout(() => show(i), time * 380); wake();
 };
 
@@ -56,10 +58,10 @@ let grab = null; view.addEventListener('pointerdown', (e) => { if (!c || e.butto
 addEventListener('pointermove', (e) => { if (grab) { wantTurn = clamp(grab[1] + (e.clientX - grab[0]) * (q.own ? -.09 : -.14), -60, 60); wake(); } else if (e.pointerType === 'mouse' && !still) { wantLean = (e.clientX / innerWidth - .5) * -3; if (view.contains(e.target)) wake(); } });
 for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { grab = null; });
 const light = () => { const h = document.documentElement.classList, n = wantNight > .5; h.toggle('night', n); h.toggle('day', !n); };
-hour.value = night * 100; hour.addEventListener('input', () => { wantNight = hour.value / 100; light(); wake(); }); day.addEventListener('change', () => { wantNight = day.matches ? 0 : 1; hour.value = wantNight * 100; light(); wake(); });
+hour.value = night * 100; hour.addEventListener('input', () => { wantNight = hour.value / 100; const was = document.documentElement.classList.contains('night'); light(); if (document.body.classList.contains('nocity') && was !== document.documentElement.classList.contains('night')) picture(); wake(); }); day.addEventListener('change', () => { wantNight = day.matches ? 0 : 1; hour.value = wantNight * 100; light(); wake(); });
 
 const lite = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
-const flatten = () => { cancelAnimationFrame(raf); raf = 0; c = null; trip = null; document.body.classList.add('nocity'); };
+const flatten = () => { cancelAnimationFrame(raf); raf = 0; c = null; trip = null; document.body.classList.add('nocity'); picture(); };
 const startCity = async () => {
   if (navigator.connection?.saveData) return flatten();
   try { const data = await read('/media/toronto-1.bin.gz'); c = toronto(cv, data, lite); } catch (e) { console.warn('The city needs WebGL2.', e); return flatten(); }

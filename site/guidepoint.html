@@ -22,7 +22,9 @@
 <link rel="stylesheet" href="/css/site.css?v=16">
 <link rel="stylesheet" href="/css/sort-trays.css?v=16">
 <link rel="stylesheet" href="/css/sort.css?v=16">
+<link rel="stylesheet" href="/css/scores.css?v=16">
 <script type="module" src="/js/sort.js?v=16"></script>
+<script type="module" src="/js/scores.js?v=16"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="sortpage">
@@ -39,8 +41,16 @@
 </section>
 <article class="story">
 <section class="lead"><p class="big">I joined in September 2026. The hard question with each tool is when to let the model decide and when to hand it to someone.</p>
-<div><p>“I accepted the offer, what’s next?” goes to Sales, and the model is 86% sure. It’s wrong. Ask for more certainty and a person catches it, but then more of the easy ones land on that person’s desk too. The only way to pick that number is to test it on real cases.</p>
-<p>Most of my work uses decision models from Perplexity, OpenAI and Microsoft, and I’ve worked with Gemini and Jev too. The team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions.</p></div></section>
+<div><p>Most of my work uses decision models from Perplexity, OpenAI and Microsoft, and I’ve worked with Gemini and Jev too. A decision model doesn’t write anything. It scores a fixed list of answers, which makes it possible to test and to say no.</p>
+<p>The team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions. The tools are internal, so everything on this page is made up.</p></div></section>
+<section class="scores"><h2>Where do you set the number?</h2>
+<p>Here are 120 more made&#8209;up messages, each marked with the team it belongs to and scored by the same small model. They stand in order of how sure it was.</p>
+<div class="bars" aria-hidden="true"></div>
+<p class="key"><span>Right team</span><span class="k2">Wrong team</span><span class="k3">Goes to a person</span></p>
+<p class="pick" aria-hidden="true">Point at a bar to read the message.</p>
+<div class="turn"><div><label for="line">How sure must the model be? <output for="line">60%</output></label><input type="range" id="line" min="0" max="99" value="60"><p class="says" aria-live="polite"></p></div><ul class="wrongs" aria-label="Messages that went to the wrong team"></ul></div>
+<div class="lead"><p class="big">60% sure doesn’t mean right 60% of the time.</p><div><p>Of the 13 messages this model scored between 60 and 80%, it got 6 right. Above 95% it got 51 of 52. You only find that out by testing on real cases where someone knows the answer, and it has to happen before the number means anything.</p></div></div>
+</section>
 </article>
 </main>
 <nav aria-label="Next project"><a class="next" href="/mcg"><span>Next project</span><b>MCG</b><span>A 3D person who answers website visitors</span></a></nav>
