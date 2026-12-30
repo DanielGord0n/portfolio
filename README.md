@@ -14,7 +14,7 @@ CSS and JavaScript carry `?v=N` in the page: raise it when they change. Give cha
 
 Edit the words in `pages/`, never in `site/*.html`: `tools/pages.mjs` adds the menu, footer, search data and sitemap.
 
-- Home: `js/pins.js` runs the wall of pins in `js/wall.js` (plain WebGL2). Its shapes are height maps in `site/media/wall/`, made by
+- Home: `js/pins.js` runs the opening: the wall of pins in `js/wall.js` (plain WebGL2) sinks and the 3D me takes its place. `js/ask.js` handles the questions, here and on the MCG page. Its shapes are height maps in `site/media/wall/`, made by
   `tools/shapes.py` and `tools/face.py`.
 - TellTours: `js/walk.js` moves the camera through `js/toronto.js` (Toronto from map data, plain WebGL2); `js/facts.js` is the fact check.
 - Guidepoint: `js/sort.js` is the page, `js/trays.js` the slips and trays, and `js/decide.js` runs a small language model (all-MiniLM-L6-v2, Apache 2.0) in a worker, `js/decider.js`.
@@ -25,7 +25,7 @@ Edit the words in `pages/`, never in `site/*.html`: `tools/pages.mjs` adds the m
   Until then, or if Gemini fails, typed questions go to the notes. Set a monthly spending limit on the key in Google AI Studio: the limit in the code is only a light one per visitor.
 - WellnessLiving: `js/servers.js` is the page and `js/traffic.js` the queue model and its chart (2D canvas).
 - Math: `js/zero.js` is the page and `js/slide.js` draws the rows and counts matching signs.
-- Home: `js/pins.js` is the pin wall, `js/bands.js` runs the same scenes, small, in the five project bands.
+- Home, lower down: `js/bands.js` runs the same scenes, small, in the five project bands.
 
 The small shapes in the project list come from Phosphor Icons (MIT).
 The 3D me is Google's open GNM head model (Apache License 2.0), changed to fit photos of me: `tools/head/` has the steps. The photos aren't in this repository.
