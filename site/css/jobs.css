@@ -1,8 +1,7 @@
 /* Experience: each job is a row, and its bar shows when it was. Jobs that overlap line up. */
 .jobs .years,.jobs li{display:grid;grid-template-columns:minmax(0,3.6fr) minmax(0,4.4fr) minmax(0,5fr);gap:0 3vw;align-items:baseline}.jobs .years{position:relative;margin-top:4vh;height:1.6em;color:var(--dim);font-weight:600}.years span{grid-column:3;grid-row:1;margin-left:var(--x)}
 .jobs ol{margin-top:.4vh}.jobs li{padding:clamp(12px,2.1vh,22px) 0}.jobs h2{font-size:clamp(1.7rem,2.5vw,2.8rem);line-height:1.02}.jobs li b{display:block}
-.when{position:relative;align-self:center;color:var(--ink)!important;padding-bottom:2px}.when i{display:block;height:clamp(16px,2.6vh,26px);margin-left:var(--x);width:var(--w);background:var(--accent)}.when span{display:block;margin-left:var(--x);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;margin-top:4px}
-.when.late span{margin-left:0;text-align:right;width:calc(var(--x) + var(--w))}
-.jobs .less h2{font-size:1.5rem}.jobs .less .when i{height:10px;background:var(--dim)}.jobs .less .when span{font-weight:400}
-@media(max-width:900px){.jobs li{display:block}.jobs li>*+*{margin-top:8px}.years span{grid-column:1/-1}.when i{height:16px}}
-@media(max-width:900px){.jobs .years,.when i{display:none}.when span,.when.late span{margin:0;width:auto;text-align:left;font-weight:400;color:var(--dim)}.jobs li>.when{margin-top:2px}.jobs li{display:flex;flex-direction:column}.jobs .when{order:1;align-self:start}.jobs li>div{order:2}}
+.jobs li{--gap:clamp(12px,2.1vh,22px);padding:var(--gap) 0}.jobs li>div{display:flex;flex-wrap:wrap;gap:0 1em}.jobs li>div p{flex:1 0 100%}.date{white-space:nowrap;color:var(--dim);font-variant-numeric:tabular-nums}
+.when{align-self:stretch;margin-block:calc(var(--gap)*-1);display:flex;align-items:center;background:linear-gradient(var(--line),var(--line)) 27.3% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 63.6% 0/1px 100% no-repeat}.when i{display:block;height:clamp(16px,2.6vh,26px);margin-left:var(--x);width:var(--w);background:var(--accent)}
+.jobs .less h2{font-size:1.5rem}.jobs .less .when i{height:10px;background:var(--dim)}
+@media(max-width:900px){.jobs li{display:block}.jobs li>div{margin-top:8px}.jobs .years,.when{display:none}}

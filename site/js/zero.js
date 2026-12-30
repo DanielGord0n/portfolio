@@ -1,9 +1,9 @@
 // Math: slide a copy of the four rows along. In a base sequence, the pairs that match and the pairs that don't always tie. Flip a sign and they stop.
-import { SEQUENCES } from './sequences.js?v=19'; import { slide, count } from './slide.js?v=19';
+import { SEQUENCES } from './sequences.js?v=20'; import { slide, count } from './slide.js?v=20';
 const $ = (q) => document.querySelector(q), el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c }), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = $('.rows canvas'), grid = $('.grid'), by = $('.by'), verdict = $('.zero .verdict'), back = $('.back'), which = $('.which'), bars = [...document.querySelectorAll('.bars p')]; let seq = 0, rows = [], keys = [], flips = 0, moved = false;
 const show = (k = Math.round(s.want)) => {
-  k = Math.max(1, k); by.value = k; const n = count(rows, k), top = Math.max(...n, 1), all = count(rows, 1)[0] * 1.12; bars.forEach((p, i) => { p.style.setProperty('--n', n[i] / all); p.lastChild.textContent = n[i]; }); $('.tie').classList.toggle('off', n[0] !== n[1]);
+  k = Math.max(1, k); by.value = k; const n = count(rows, k), top = Math.max(...n, 1), all = count(rows, 1)[0] * 1.12; bars.forEach((p, i) => { p.style.setProperty('--n', n[i] / all); p.lastChild.textContent = n[i]; }); $('.tie').classList.toggle('broken', n[0] !== n[1]);
   let bad = 0; if (flips) for (let j = 1; j < rows[0].length; j++) { const [a, b] = count(rows, j); if (a !== b) bad++; } back.hidden = !flips;
   verdict.textContent = n[0] !== n[1] ? `${n[0]} match and ${n[1]} don’t. ${flips === 1 ? 'One wrong sign' : `${flips} wrong signs`} broke ${bad} of the ${rows[0].length - 1} ties.` : flips ? `Still a tie here, but ${bad} of the other places are broken.` : moved ? `Moved by ${k}: ${n[0]} match, and ${n[1]} don’t. It’s a tie wherever you stop.` : 'Drag the amber copy. Wherever you stop, as many signs match as don’t.'; void top;
 };

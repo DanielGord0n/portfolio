@@ -2,18 +2,17 @@
 <main id="main">
 <section class="day pic">
 <div class="top"><h1>WellnessLiving</h1><p>I was a DevOps and cloud engineering intern from April to September 2026. I took an internal AI app from prototype to production on AWS, and worked out why the company’s search servers had stopped scaling.</p></div>
-<div class="chart"><canvas aria-hidden="true"></canvas><p class="tag come">Searches coming in</p><p class="tag serve">Servers working</p><p class="worst"><b></b><span>searches waiting</span></p></div>
+<div class="chart"><canvas aria-hidden="true"></canvas><p class="legend"><span class="come">Searches coming in</span><span class="serve">Servers working</span><span class="idle">Servers with nothing to do</span></p><p class="worst"><b></b><span>searches waiting</span></p></div>
 <div class="rule"><p class="tally" aria-live="polite">Only one server is working.</p><div class="go"><button type="button" class="btn live fix">Let the extra servers start</button><button type="button" class="txt back" hidden>Reset the traffic</button></div>
 <p class="small">Drag across the chart to draw your own traffic. It’s a simple model, not the real system.</p></div>
 <label class="hide" for="hour">Traffic, by time of day. Left and right move along the day, up and down change how much comes in.</label><input class="hour hide" id="hour" type="range" min="0" max="119" value="40">
 <noscript><p>The chart needs JavaScript.</p></noscript>
 </section>
 <article class="story">
-<section class="lead"><p class="big">A search queue had grown to nine times the limit that should have started more servers. None had started.</p>
-<div><p>KEDA is the autoscaler that adds servers as the queue grows. It was waiting for the new servers, and the new servers were waiting for it. That’s a deadlock, so nothing moved.</p><p>I traced it during a comparison of two AI DevOps tools, which we ran on live incidents across eight AWS accounts.</p></div></section>
-<section class="knot"><div class="pile"><ol aria-label="The queue, nine times as long as the limit"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><p><b>The limit</b><span class="long">Nine times the limit</span></p></div>
+<section class="knot"><p class="big">A search queue had grown to nine times the limit that should have started more servers. None had started.</p><div class="pile"><ol aria-label="The queue, nine times as long as the limit"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><p><b>The limit</b><span class="long">Nine times the limit</span></p></div>
 <div class="loop"><p><b>KEDA</b><span>Waiting for the new servers</span></p><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M14 48C60 8 140 8 180 42M186 102C140 142 60 142 20 108"/><path class="tip" d="M184 22v24h-24M16 128v-24h24"/></svg><p><b>The new servers</b><span>Waiting for KEDA</span></p></div>
-<div class="do"><button type="button" class="btn live untie">Break the loop</button><p aria-live="polite">Each one is waiting for the other.</p></div></section>
+<div class="do"><button type="button" class="btn live untie">Break the loop</button><p aria-live="polite">Each one is waiting for the other.</p></div>
+<div class="cols"><p>KEDA is the autoscaler that adds servers as the queue grows. It was waiting for the new servers, and the new servers were waiting for it. That’s a deadlock, so nothing moved.</p><p>I traced it during a comparison of two AI DevOps tools, which we ran on live incidents across eight AWS accounts.</p></div></section>
 <section class="lead app"><h2>The app I put into production</h2><div><p>It had only run as a proof of concept. I wrote its AWS setup as code in Terraform: the containers, the database, the load balancer and who is allowed to do what.</p><p>Then I rebuilt how it gets released, and fixed five faults in how the release pipeline signs in to AWS. Now a change goes live without anyone doing it by hand. That was the project’s first fully automatic release.</p><p>I also moved 151,892 stored files to automatic tiering in four days with no incidents, after checking 455 storage buckets with Python.</p></div></section>
 </article>
 </main>

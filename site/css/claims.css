@@ -7,3 +7,4 @@
 @media(max-width:900px){.claims .notes{grid-template-columns:minmax(0,1fr);margin-top:44px}.tale small{white-space:normal}}
 @media(scripting:none){.claims .do,.claims .own{display:none}}
 .claims .own output{scroll-margin:90px 0 24px}@media(max-width:900px){.claims .do p{flex-basis:100%;min-height:5.2em}}
+.claims .do p{margin:0}
