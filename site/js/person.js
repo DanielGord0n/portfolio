@@ -15,7 +15,7 @@ const FACE = Object.fromEntries(Object.entries({
   calm: { lip_corner_puller: .06 }, smile: { lip_corner_puller: .5, cheek_raiser: .42, dimpler: .12, lid_tightener: .16 }, warm: { lip_corner_puller: .24, cheek_raiser: .2, lid_tightener: .08 },
   keen: { inner_brow_raiser: .22, outer_brow_raiser: .26, lip_corner_puller: .12 }, unsure: { inner_brow_raiser: .55, brow_lowerer: .15, lip_corner_depressor: .16, chin_raiser_b: .2 }, think: { brow_lowerer: .32, lid_tightener: .22, lip_pressor: .18 },
 }).map(([k, o]) => [k, both(o)]));
-const MOOD = { hi: 'smile', fun: 'smile', who: 'warm', dunno: 'unsure', fix: 'think', facts: 'think', math: 'keen', tours: 'keen', lead: 'warm', mail: 'warm', grad: 'warm' };
+const MOOD = { hi: 'smile', fun: 'smile', who: 'warm', dunno: 'unsure', fix: 'keen', facts: 'keen', math: 'keen', tours: 'keen', lead: 'warm', mail: 'warm', grad: 'warm' };
 const noise = (t, s) => Math.sin(t * .61 + s) * .5 + Math.sin(t * 1.13 + s * 2.7) * .3 + Math.sin(t * 2.07 + s * 5.1) * .2;
 export { SOUND, FACE };
 export const track = (s) => [...s.matchAll(/([_A-Z])(\d+)/g)].map(([, k, t]) => [t / 100, k]);
