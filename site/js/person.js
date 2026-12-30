@@ -67,12 +67,14 @@ export const person = (box, { base, audio = '/audio/mcg/', frame = [-30, 84, 125
   const play = (ev, end, { clock, level = () => .6, each, feel = 'calm' } = {}) => new Promise((done) => { talk?.over(); const t0 = performance.now(); mood = feel; talk = { ev, end, now: clock || (() => (performance.now() - t0) / 1000), level, each, over: () => { done(); } }; wake(); });
   const api = {
     ready, canvas: cv, sound, get R() { return R; }, step: (dt) => { size(); step(dt); R.draw(); },
-    look(x, y) { const r = box.getBoundingClientRect(), k = r.height || 1; aim = [(x - r.left - r.width / 2) / (k * .8), (y - r.top - k * .38) / (k * .8)]; aimAt = t; },
+    look(x, y) { if (x === undefined) { aim = null; return; } const r = box.getBoundingClientRect(), k = r.height || 1; aim = [(x - r.left - r.width / 2) / (k * .8), (y - r.top - k * .38) / (k * .8)]; aimAt = t; },
     feel(name, s = 2) { mood = name; moodUntil = t + s; wake(); }, play,
-    async say(id, { muted = false, loud = '', each } = {}) {
-      const me = ++turn; sound.pause(); sound.src = `${audio}${id}-1.mp3?v=16`; sound.muted = muted; const heard = await sound.play().then(() => true, () => false); if (me !== turn) return false; const ev = track(MOUTH[id]), end = ev.at(-1)[0] + .12, t0 = performance.now();
+    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=16`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', ...o }); },
+    /** Plays src (or nothing) while the mouth follows ev, a list of [seconds, sound]. Resolves to false if something else was said meanwhile. */
+    async speak(src, ev, end, { muted = false, loud = '', each, feel = 'calm' } = {}) {
+      const me = ++turn; sound.pause(); let heard = false; if (src) { sound.src = src; sound.muted = muted; heard = await sound.play().then(() => true, () => false); } if (me !== turn) return false; const t0 = performance.now();
       let base_ = 0, at = 0; const clock = () => { if (!heard) return (performance.now() - t0) / 1000; const c = sound.currentTime, n = performance.now(); if (c !== base_) { base_ = c; at = n; } return sound.ended ? end : c + (sound.paused ? 0 : Math.min(.25, (n - at) / 1000)); };
-      await play(ev, end, { clock, level: (s) => (loud ? +loud[Math.floor(s * 25)] / 9 || 0 : .6), each, feel: MOOD[id] || 'calm' }); return me === turn;
+      await play(ev, end, { clock, level: (s) => (loud ? +loud[Math.floor(s * 25)] / 9 || 0 : .6), each, feel }); return me === turn;
     },
     hush() { turn++; sound.pause(); if (talk) { const q = talk; talk = null; q.over(); } },
     stop() { dead = true; api.hush(); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', vis); cv.remove(); },
