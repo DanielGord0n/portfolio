@@ -10,7 +10,7 @@ let w = null, sunk = false, been = false; try { been = !!sessionStorage.seen; se
 const mine = new Promise((r) => { hero.addEventListener('me', (e) => r(e.detail), { once: true }); hero.addEventListener('nome', () => r(null), { once: true }); setTimeout(() => r(null), 9000); });
 hero.addEventListener('me', (e) => { if (hero.classList.contains('here')) e.detail.feel('smile', 2); });
 const arrive = async (quick) => {
-  const p = await mine, img = me.querySelector('img'); await img.decode().catch(() => {}); if (hero.classList.contains('here')) return;
+  const p = await mine, img = me.querySelector(':scope>picture img'); await img.decode().catch(() => {}); if (hero.classList.contains('here')) return;
   if (w) { w.live(0, new Float32Array(144 * 144)); w.show('live0'); }
   hero.classList.add('here'); if (still || quick) return p?.feel('smile', 2);
   hero.classList.add('comes'); await wait(700); p?.feel('smile', 2.6); await wait(850); hero.classList.remove('comes');

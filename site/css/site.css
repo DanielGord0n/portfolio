@@ -35,7 +35,7 @@ input[type=range]{-webkit-appearance:none;appearance:none;background:none;height
 /* Opening */
 .hero{position:relative;min-height:100vh;min-height:max(100svh,540px);display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--bar) + 1.4vh) var(--pad) clamp(18px,3.2vh,36px);overflow:hidden}
 .wallbox,.wallbox canvas,.poster,.poster img{position:absolute;inset:0;width:100%;height:100%}.wallbox canvas{opacity:0}.wallbox canvas.on{opacity:1;transition:opacity .4s}
-.poster img{object-fit:cover;object-position:100% 0}.live .poster{visibility:hidden}
+.poster img{object-fit:cover;object-position:100% 0}
 .wallbox::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 24%,color-mix(in srgb,var(--bg) 80%,#0000) 40%,#0000 58%)}
 .who{position:relative;max-width:50vw;margin:auto 0}.who h1 span{display:block}.home .who h1{font-size:min(7.7vw,17vh);line-height:.88}
 .who p{font-size:clamp(1.1rem,min(1.45vw,2.7vh),1.5rem);line-height:1.4;text-wrap:balance;max-width:25em;margin-top:1em}
