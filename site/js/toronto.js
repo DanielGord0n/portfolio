@@ -1,6 +1,6 @@
 // Toronto and its harbour, drawn from OpenStreetMap footprints and heights (tools/city). Plain WebGL2, no library.
 // Metres from the CN Tower: x east, y north, z up. The tower itself is built from its published heights.
-import { webgl2 } from './gl.js?v=30';
+import { webgl2 } from './gl.js?v=31';
 const NOISE = `float h1(float n){return fract(sin(n)*43758.5453);}float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+7.1;a*=.5;}return s;}`;
@@ -77,7 +77,7 @@ layout(location=0) in vec2 q;out vec2 uv;void main(){uv=q*.5+.5;gl_Position=vec4
 const SF = `#version 300 es
 precision highp float;in vec2 uv;out vec4 o;uniform mat4 inv;uniform sampler2D word;uniform vec4 at;${NOISE}${AIR}
 void main(){vec4 a=inv*vec4(uv*2.-1.,1.,1.);vec3 d=normalize(a.xyz/a.w-eye),c=sky(d);if(d.z>0.){vec2 p=d.xy/(d.z+.16);float f=smoothstep(.42,.86,fbm(p*1.1+time*.004))*smoothstep(.02,.22,d.z);c=mix(c,mix(vec3(.92,.88,.82),vec3(.012,.022,.036)+vec3(.26,.095,.035)*exp(-d.z*5.)*(.25+.75*smoothstep(.2,-.8,d.x)),night),f*.62);
-vec2 g=floor(d.xy/(1.+d.z)*560.);float s=step(.9994,h2(g))*smoothstep(.12,.5,d.z);c+=s*vec3(.20,.24,.22)*night*(1.-f)*h2(g+3.);}if(at.z>0.){vec2 q=(uv-at.xy)/at.zw;if(all(greaterThan(q,vec2(0.)))&&all(lessThan(q,vec2(1.))))c=mix(c,mix(vec3(.008,.040,.030),vec3(.40,.44,.42),night),texture(word,vec2(q.x,1.-q.y)).a);}o=vec4(c,1.);}`;
+vec2 g=floor(d.xy/(1.+d.z)*560.);float s=step(.9994,h2(g))*smoothstep(.12,.5,d.z);c+=s*vec3(.20,.24,.22)*night*(1.-f)*h2(g+3.);}{vec2 q=(uv-at.xy)/max(at.zw,vec2(1e-4));float ink=texture(word,vec2(q.x,1.-q.y)).a;if(at.z>0.&&all(greaterThan(q,vec2(0.)))&&all(lessThan(q,vec2(1.))))c=mix(c,mix(vec3(.008,.040,.030),vec3(.40,.44,.42),night),ink);}o=vec4(c,1.);}`;
 const DF = `#version 300 es
 precision highp float;in vec2 uv;out vec4 o;uniform sampler2D a;uniform vec2 px;uniform float cut;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 k=vec2(i&1,i>>1)*2.-1.;c+=min(texture(a,uv+k*px).rgb,vec3(6.));}c*=.25;float l=max(c.r,max(c.g,c.b));o=vec4(c*max(0.,l-cut)/max(l,1e-4),1.);}`;
 const UF = `#version 300 es

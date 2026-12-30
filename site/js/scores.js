@@ -1,5 +1,5 @@
 // Guidepoint: 60 questions with known answers, in order of how well the model's pick fits. Drag the line to see what each setting costs.
-import { TESTED, LINE } from './people.js?v=30';
+import { TESTED, LINE } from './people.js?v=31';
 const $ = (q) => document.querySelector(q), bars = $('.scores .bars'), slide = $('#line'), out = $('output[for=line]'), says = $('.scores .says'), wrongs = $('.scores .wrongs'), pick = $('.scores .pick'), hint = pick.textContent, el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c }), pc = (v) => Math.round(v * 100);
 const all = TESTED.map(([text, who, got, p]) => { const i = el('i'); i.style.setProperty('--p', p / .75); if (!who.includes(got)) i.className = 'off'; bars.append(i); return { i, text, who, got, p, ok: who.includes(got) }; });
 const set = () => {

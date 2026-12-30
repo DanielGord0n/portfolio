@@ -24,3 +24,4 @@
 .wl .cap{padding:30px var(--pad) 0}.wl h3{font-size:2.9rem}.wl .pic{flex:none;aspect-ratio:1.05;margin-top:22px}.wl .on1{left:var(--pad)}
 .math{height:auto;min-height:0;max-height:none;padding-bottom:16px}.math .pic{position:relative;inset:auto;height:86vw}.math .slide{width:100%;left:0;top:0;height:100%}.math .cap{position:static;display:block;padding:18px var(--pad) 0}.math h3{font-size:3.4rem}.math .cap p{margin-top:.5em}}
 @media(scripting:none){.work .gp .floor,.phone,.wl .pic,.math .pic{display:none}.wl .cap{padding-bottom:4vh}.math{height:auto;min-height:0;padding:5vh 0}.math .cap{position:static;padding:0 var(--pad)}}
+.home .bar.over{animation:none!important;background:var(--over)!important;color:var(--word)}.home .bar{transition:background .3s,color .3s}

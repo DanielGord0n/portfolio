@@ -1,5 +1,5 @@
 // Guidepoint: ask an invented film studio a question. The floor rises under whoever can answer, and stays flat when nobody can.
-import { rise } from './rise.js?v=30'; import { PEOPLE, SAID, LINE } from './people.js?v=30';
+import { rise } from './rise.js?v=31'; import { PEOPLE, SAID, LINE } from './people.js?v=31';
 const $ = (q) => document.querySelector(q), el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c });
 const box = $('.floor'), form = $('.asks'), own = $('#own'), says = $('.found'), note = $('.gp .note'), aim = el('p', '', 'tag aim'), plain = note?.textContent, still = matchMedia('(prefers-reduced-motion: reduce)').matches, tall = matchMedia('(max-width:900px)').matches;
 const WIDE = [['History', 'Soldiers', 'Law', 'Police', 'Money'], ['Music', 'Buildings', 'Machines', 'Medicine', 'Space'], ['Kitchen', 'Farm', 'Animals', 'Sea', 'Sport']], TALL = [['History', 'Law', 'Police'], ['Soldiers', 'Money', 'Space'], ['Music', 'Machines', 'Medicine'], ['Buildings', 'Animals', 'Sport'], ['Kitchen', 'Farm', 'Sea']];
@@ -16,7 +16,7 @@ const show = (q, ask, s) => {
   const near = PEOPLE[order[0][1]], head = el('b', !ask ? 'That isn’t a question, so nobody gets asked.' : best < 0 ? 'Nobody here knows that.' : `Ask ${near[1]}.`), more = el('span', !ask ? 'The model checks that first.' : best < 0 ? `The closest is ${near[1]}, the ${near[2]}, and that’s not close enough. The studio needs to find someone.` : `${near[1]} is a ${near[2]} and knows about ${near[3]}.`.replace(/ a ([aeiou])/, ' an $1')); says.replaceChildren(el('q', q), head, more); says.classList.toggle('none', best < 0); place();
 };
 let worker = null, ready = false, asked = 0, wants = null; const send = () => { if (ready && wants) worker.postMessage([++asked, wants]); };
-const start = () => { if (worker) return; note.classList.add('busy'); note.textContent = 'Loading the model, 11 MB.'; worker = new Worker('/js/finder.js?v=30', { type: 'module' });
+const start = () => { if (worker) return; note.classList.add('busy'); note.textContent = 'Loading the model, 11 MB.'; worker = new Worker('/js/finder.js?v=31', { type: 'module' });
   worker.onmessage = ({ data: [k, a, b, c] }) => { if (k === 'load') note.textContent = `Loading the model, ${Math.round(a * 100)}% of 11 MB.`; else if (k === 'ready') { ready = true; note.classList.remove('busy'); note.textContent = `Nothing you type leaves your browser. ${plain}`; send(); } else if (k === 'fail') { note.textContent = 'The model didn’t load. Press “Ask” to try again.'; worker.terminate(); worker = null; } else if (a === asked) show(wants, b, c); };
   worker.onerror = () => { note.textContent = 'This browser can’t run the model. The questions below it still work.'; }; };
 const pick = (q) => { document.querySelectorAll('.try button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === q))); };

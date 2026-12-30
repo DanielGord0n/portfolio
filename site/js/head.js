@@ -1,6 +1,6 @@
 // The 3D head: loads the packed model and draws it. Based on Google GNM v4 (Apache License 2.0), see tools/head/README.md.
 // A 3D me, drawn with WebGL 2. The face is a mesh with 62 shapes it can blend; the hair, skin and jacket carry their own pictures.
-import { webgl2 } from './gl.js?v=30';
+import { webgl2 } from './gl.js?v=31';
 const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t;
 
 const NOISE = `float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
