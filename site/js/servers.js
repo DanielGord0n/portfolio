@@ -1,16 +1,17 @@
-// WellnessLiving: send a rush of searches and watch the line. Extra servers start only when you let them.
-import { FULL } from './yard.js?v=14';
-const $ = (q) => document.querySelector(q), stage = $('.yard'), box = $('.yard .pic'), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let y = null, busy = false, told = '';
-const say = (t) => { if (t !== told) { told = t; $('.tells').textContent = t; } }, auto = $('.auto');
-const onchange = ({ waiting, running, full }) => {
-  $('.waiting').textContent = waiting; $('.running').textContent = running; if (waiting > 60) busy = true; stage.classList.toggle('full', full);
-  if (waiting >= FULL - 3 && !auto.checked && running === 1) say('The line is full and no extra servers start. This is what was broken.'); else if (running > 1 && waiting > 8) say(auto.checked ? 'Extra servers start by themselves, and the line gets shorter.' : `${running} servers are working through the line.`); else if (busy && running > 1) say('The line is clear, so the extra servers switch off again.'); else if (busy && waiting > 60) { if (!/full/.test(told)) say('More searches come in than one server can take.'); } else if (waiting < 50) { if (!busy || running === 1) say('Each ball is a search, and one server is keeping up.'); busy = false; }
+// WellnessLiving: draw a day of traffic and see what one stuck server does to the line, then let the others start.
+import { traffic, MOST, STEPS } from './traffic.js?v=15';
+const $ = (q) => document.querySelector(q), cv = $('.chart canvas'), tally = $('.tally'), fix = $('.fix'), back = $('.back'), worst = $('.worst'), hour = $('.hour'), num = (v) => (Math.round(v) * 10).toLocaleString('en-CA'); let on = false;
+const show = ({ peak, most, need }) => {
+  worst.firstChild.textContent = num(peak); worst.classList.toggle('few', peak < 42);
+  tally.textContent = on ? (peak < 8 ? `Up to ${most} servers start when they’re needed. At the worst moment, ${num(peak)} searches wait.` : `All ${MOST} servers start, and ${num(peak)} searches still wait at the worst moment.`) : need < 1.02 ? 'One server is enough for this little traffic.' : `Only one server is working. At the worst moment, ${num(peak)} searches wait.`;
 };
-(async () => {
-  document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 150)))); // the still picture first
-  const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); box.append(cv); const off = () => { cv.remove(); y = null; stage.classList.add('stuck'); };
-  try { const { yard } = await import('./yard.js?v=14'); y = await yard(cv, { still, onslow: off, onchange }); await y.drawn(); } catch { return off(); } cv.classList.add('on');
-  new IntersectionObserver(([e]) => y?.run(e.isIntersecting)).observe(stage); const spot = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-  cv.addEventListener('pointermove', (e) => { const p = spot(e); if (e.pointerType === 'mouse') y?.point(...p); cv.style.cursor = y?.hit(...p) > 0 ? 'pointer' : ''; }, { passive: true }); cv.addEventListener('click', (e) => { const i = y?.hit(...spot(e)); if (i > 0) y.start(i); });
-})();
-$('.rush').addEventListener('click', () => y?.rush()); auto.checked = false; auto.addEventListener('change', () => y?.scale(auto.checked));
+const t = traffic(cv, { onchange: show }); t.again();
+fix.addEventListener('click', () => { on = !on; fix.textContent = on ? 'Break it again' : 'Let the extra servers start'; $('.day').classList.toggle('fixed', on); t.extra(on); });
+back.addEventListener('click', () => { t.reset(); back.hidden = true; hour.value = 40; });
+const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }; let down = false;
+cv.addEventListener('pointerdown', (e) => { if (at(e)[1] > .62) return; down = true; cv.setPointerCapture(e.pointerId); t.lift(); t.draw(...at(e)); back.hidden = false; });
+cv.addEventListener('pointermove', (e) => { const p = at(e); if (down) for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) t.draw(...at(q)); else if (e.pointerType === 'mouse') { t.point(p[1] < .62 ? p[0] : null); cv.style.cursor = p[1] < .62 ? 'crosshair' : ''; } });
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => { down = false; t.lift(); if (n === 'pointercancel') t.point(null); }); cv.addEventListener('pointerleave', () => { if (!down) t.point(null); });
+const tell = () => { hour.ariaValueText = `${Math.round(hour.value / STEPS * 24)} o’clock, ${num(t.value(+hour.value))} searches coming in`; }; tell();
+hour.addEventListener('input', () => { t.point((+hour.value + .5) / STEPS); tell(); }); hour.addEventListener('keydown', (e) => { const by = { ArrowUp: .4, ArrowDown: -.4 }[e.key]; if (!by) return; e.preventDefault(); t.nudge(+hour.value, by); back.hidden = false; tell(); }); hour.addEventListener('focus', () => t.point((+hour.value + .5) / STEPS)); hour.addEventListener('blur', () => t.point(null));
+document.body.classList.add('ready');

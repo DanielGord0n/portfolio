@@ -1,5 +1,5 @@
 // The TellTours page: Toronto in 3D behind one screen. It moves when you press a button or drag it, never from scrolling.
-import { read, toronto } from './toronto.js?v=14';
+import { read, toronto } from './toronto.js?v=15';
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, day = matchMedia('(prefers-color-scheme: light)');
 const SAID = [[0.12,0.39,0.93,1.47,1.68,2.37,2.52,3.2,3.88,4.71,5.17,5.55,5.93,6.15,6.38,6.61,6.83,7.52,7.85,8.18,8.57,8.74],[9.89,10.4,10.91,11.08,11.59,12.1,12.44,13.03,13.29,13.63,13.97,14.73,15.16,15.92],[16.77,17.04,17.46,17.88,18.16,18.79,19.07,19.34,19.83,20.18,20.67,20.95,21.44,21.59,21.79,22.05,22.31,22.51,22.87,23.18,23.38,23.74,24.18,24.34,24.45,24.72]]; // when each word of a stop is spoken in media/tower-story.mp3
 const view = $('.view'), cv = $('.city'), beats = $$('.beats li'), stops = $$('.stops [aria-pressed]'), tour = $('.tour'), hour = $('.hour input');
@@ -25,15 +25,15 @@ const paint = () => {
   c.draw({ eye, at: aim, fov: q.fov * (small ? 1.12 : 1 + short * .7), sx: small ? 0 : -q.x, sy: small ? 0 : q.y + short * .72, night: ease(night), time: clock });
 };
 // If frames come late, draw fewer pixels; if that isn't enough, keep the picture instead.
-let slow = .012, seen = 0, scale = 1, half = false;
+let slow = .012, seen = 0, scale = 1, half = false, used = performance.now(), flow = 1; const REST = 5000; // with nobody touching it, the water settles and the drawing stops
 const pace = (dt) => { if (++seen < 10) return; slow = slow * .9 + dt * .1; if (slow > .09) return flatten(); if (slow > .026 && seen > 24) { if (scale > .5) { scale *= .8; c.size(scale); } else if (slow > .05) return flatten(); seen = 0; slow = .012; } };
 const tick = (now) => {
-  raf = 0; if (!c || !seenNow) return; raf = requestAnimationFrame(tick); const dt = Math.min(.1, (now - last) / 1000); if (lite && !trip && !grab && (half = !half)) return; last = now; if (!still) clock += dt;
+  raf = 0; if (!c || !seenNow) return; raf = requestAnimationFrame(tick); const dt = Math.min(.1, (now - last) / 1000); if (lite && !trip && !grab && (half = !half)) return; last = now; if (!still) { flow += ((playing || trip || grab || now - used < REST ? 1 : 0) - flow) * (1 - Math.exp(-dt * 2.5)); clock += dt * flow; }
   if (trip) { trip.u = clamp(trip.u + dt / trip.time); q = trip.u < 1 ? pose(trip.u) : trip.to; if (trip.u === 1) trip = null; }
   const k = 1 - Math.exp(-dt * 7); turn += (wantTurn - turn) * k; lean += (wantLean - lean) * k * .4; night += clamp((wantNight - night) * k, -dt * .9, dt * .9);
-  paint(); pace(lite && !trip && !grab ? dt / 2 : dt); if (still && !trip && Math.abs(night - wantNight) < .002 && Math.abs(turn - wantTurn) < .02) { cancelAnimationFrame(raf); raf = 0; }
+  paint(); pace(lite && !trip && !grab ? dt / 2 : dt); if ((still || flow < .01) && !trip && Math.abs(night - wantNight) < .002 && Math.abs(turn - wantTurn) < .02) { cancelAnimationFrame(raf); raf = 0; }
 };
-const wake = () => { if (!raf && c && seenNow) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+const wake = () => { used = performance.now(); if (!raf && c && seenNow) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 const show = (i) => beats.forEach((b, k) => b.classList.toggle('on', k === i)), mark = (i) => stops.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 const go = (i, time = 3) => {
   mark(i); wantTurn = 0; clearTimeout(go.t); if (at === i) return show(i); at = i;
@@ -53,7 +53,7 @@ stops.forEach((b, i) => b.addEventListener('click', () => { hush(); go(i); }));
 
 /* Drag to look around, and slide from morning to night. The whole page follows the light. */
 let grab = null; view.addEventListener('pointerdown', (e) => { if (!c || e.button || e.target.closest('a,button,input,label')) return; grab = [e.clientX, wantTurn]; });
-addEventListener('pointermove', (e) => { if (grab) { wantTurn = clamp(grab[1] + (e.clientX - grab[0]) * (q.own ? -.09 : -.14), -60, 60); wake(); } else if (e.pointerType === 'mouse' && !still) wantLean = (e.clientX / innerWidth - .5) * -3; });
+addEventListener('pointermove', (e) => { if (grab) { wantTurn = clamp(grab[1] + (e.clientX - grab[0]) * (q.own ? -.09 : -.14), -60, 60); wake(); } else if (e.pointerType === 'mouse' && !still) { wantLean = (e.clientX / innerWidth - .5) * -3; if (view.contains(e.target)) wake(); } });
 for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { grab = null; });
 const light = () => { const h = document.documentElement.classList, n = wantNight > .5; h.toggle('night', n); h.toggle('day', !n); };
 hour.value = night * 100; hour.addEventListener('input', () => { wantNight = hour.value / 100; light(); wake(); }); day.addEventListener('change', () => { wantNight = day.matches ? 0 : 1; hour.value = wantNight * 100; light(); wake(); });

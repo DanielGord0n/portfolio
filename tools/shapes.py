@@ -58,4 +58,4 @@ icons=[icon(n) for n in 'bird pill medal palette house-line crown browser boat f
 A=np.concatenate([down(q) for q in (logo,icon('map-pin'),icon('envelope-simple'),v,hd)]+[down(icon('plus-minus')),down(cl)]+[down(q) for q in icons],1)
 T=np.ones_like(A);k=4*N   # green channel: how light each pin is, only the head uses it
 T[:,k:k+N]=down(ht)
-Image.fromarray((np.stack([A,T,A*0],2)*255).round().astype('u1')).save('shapes-2.png',optimize=True);print(A.shape)
+Image.fromarray((np.stack([A,T,A*0],2)*255).round().astype('u1')).save('shapes-3.png',optimize=True);print(A.shape)

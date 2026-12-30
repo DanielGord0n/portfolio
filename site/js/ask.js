@@ -1,6 +1,6 @@
 // MCG: my face in pins answers questions out loud. A small model in this browser finds which of my notes answers yours.
-import { NOTES } from './notes.js?v=14';
-import { SAID, DUNNO } from './said.js?v=14';
+import { NOTES } from './notes.js?v=15';
+import { SAID, DUNNO } from './said.js?v=15';
 const $ = (q) => document.querySelector(q), el = (t, x = '') => Object.assign(document.createElement(t), { textContent: x }), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage = $('.talk'), box = $('.talk .pic'), asked = $('.asked'), reply = $('.reply'), more = $('.onto'), hint = $('.own .note'), own = $('#ask'), quiet = $('.quiet'), picks = [...document.querySelectorAll('.picks button')];
 
@@ -9,7 +9,7 @@ let w = null;
 (async () => {
   if (still) return; document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 150)))); // the still picture first
   const cv = el('canvas'); cv.setAttribute('aria-hidden', 'true'); box.append(cv); const off = () => { cv.remove(); w = null; };
-  try { const { wall } = await import('./wall.js?v=14'), api = await wall(cv, { src: '/media/wall/shapes-2.png', solo: true, wide: 1440 / 640, shape: 'avatars', onslow: off }); await api.drawn(); if (!cv.isConnected) return; w = api; cv.classList.add('on'); } catch { return off(); }
+  try { const { wall } = await import('./wall.js?v=15'), api = await wall(cv, { src: '/media/wall/shapes-3.png', solo: true, wide: 1440 / 640, shape: 'avatars', onslow: off }); await api.drawn(); if (!cv.isConnected) return; w = api; cv.classList.add('on'); } catch { return off(); }
   if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect(); w?.point((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }, { passive: true }); stage.addEventListener('pointerleave', () => w?.leave());
 })();
 
@@ -33,7 +33,7 @@ quiet.addEventListener('click', () => { muted = !muted; sound.muted = muted; qui
 let worker = null, ready = false, waiting = '', last = 0;
 const send = () => { const q = own.value.trim(); if (!q) return own.focus(); start(); if (!ready) { waiting = q; return; } waiting = ''; worker.postMessage([++last, q]); };
 const start = () => {
-  if (worker) return; hint.textContent = 'Loading the model'; worker = new Worker('/js/asker.js?v=14', { type: 'module' });
+  if (worker) return; hint.textContent = 'Loading the model'; worker = new Worker('/js/asker.js?v=15', { type: 'module' });
   worker.onmessage = ({ data: [kind, a, id] }) => {
     if (kind === 'load') hint.textContent = `Loading the model, ${Math.round(a * 100)}%`;
     else if (kind === 'ready') { ready = true; hint.textContent = 'It’s running here. Your question stays in your browser.'; if (waiting) send(); }

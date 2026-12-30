@@ -5,11 +5,11 @@
 .what,.answer{position:relative;align-self:center;padding-bottom:3vh}.answer{grid-column:3;min-height:min(46vh,20em)}
 .what p{font-size:clamp(1.05rem,min(1.35vw,2.6vh),1.45rem);line-height:1.42;margin-top:1em;max-width:24em}
 .asked{color:var(--dim);font-size:clamp(1.05rem,min(1.35vw,2.6vh),1.45rem);line-height:1.35}
-.reply{font-weight:600;font-stretch:75%;font-size:clamp(1.45rem,min(2.25vw,4.2vh),2.5rem);line-height:1.2;margin-top:.45em}.reply span{opacity:.5;transition:opacity .12s,color .12s}.reply .said{opacity:1}.talking .reply .said{color:var(--live)}
+.reply{font-weight:600;font-size:clamp(1.45rem,min(2.25vw,4.2vh),2.5rem);line-height:1.2;margin-top:.45em}.reply span{opacity:.5;transition:opacity .12s,color .12s}.reply .said{opacity:1}.talking .reply .said{color:var(--live)}
 .onto{margin-top:.3em}.onto[hidden]{display:block;visibility:hidden}
 .board{position:relative;grid-column:1/-1}
-.picks{display:flex;flex-wrap:wrap;gap:10px 12px}.picks button{flex:1 1 auto;font:600 1.0625rem/1.3 Saira,sans-serif;font-stretch:88%;color:var(--ink);background:var(--bg);border:2px solid var(--live);border-radius:3px;padding:10px clamp(8px,1.05vw,16px);min-height:48px;cursor:pointer;transition:background .15s,color .15s}.picks button:hover{background:var(--lamp);color:var(--on-live)}
-.own{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 20px;align-items:center;margin-top:12px}.own label{font-weight:600}.own div{display:flex;gap:10px}.own input{flex:1;min-width:0;font:400 1.0625rem Saira,sans-serif;color:var(--ink);background:var(--bg);border:2px solid color-mix(in srgb,var(--ink) 55%,var(--bg));border-radius:3px;padding:8px 14px;min-height:48px}.own input::placeholder{color:var(--dim)}.own .note{min-width:15.5em}.quiet{min-width:7.6em;text-align:right}
+.picks{display:flex;flex-wrap:wrap;gap:10px 12px}.picks button{flex:1 1 auto;font:600 1.0625rem/1.3 Familjen,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--live);border-radius:3px;padding:10px clamp(8px,1.05vw,16px);min-height:48px;cursor:pointer;transition:background .15s,color .15s}.picks button:hover{background:var(--lamp);color:var(--on-live)}
+.own{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 20px;align-items:center;margin-top:12px}.own label{font-weight:600}.own div{display:flex;gap:10px}.own input{flex:1;min-width:0;font:400 1.0625rem Familjen,sans-serif;color:var(--ink);background:var(--bg);border:2px solid color-mix(in srgb,var(--ink) 55%,var(--bg));border-radius:3px;padding:8px 14px;min-height:48px}.own input::placeholder{color:var(--dim)}.own .note{min-width:15.5em}.quiet{min-width:7.6em;text-align:right}
 .talkpage h3{margin-top:1.3em;font-size:clamp(1.8rem,2.4vw,2.6rem)}
 @media(max-width:1240px) and (min-width:901px){.own .note{min-width:0;max-width:13em;line-height:1.25}}
 /* Phones: what it is, the face, then the questions right under it */

@@ -2,10 +2,10 @@
 
 ## Idea
 
+**Every project on this site is something you can use, not a picture of it.** You give the sorting model your own message, draw the traffic
+that broke the servers, slide the sequences to check the claim and walk around Toronto. Even the portrait on the home page is a wall of pins you can draw on.
+
 Get to the point, then impress. The first screen of every page says what it is, what Daniel built and how it turned out.
-The home page opens with a wall of metal pins that forms the DG logo, Daniel's face and a shape for each project. Each main
-project has its own page and its own scene that couldn't be swapped with another: TellTours is Toronto and the CN Tower built from map data,
-Guidepoint is your own message with light running from its words to a team.
 
 ## Rules
 
@@ -13,13 +13,15 @@ Guidepoint is your own message with light running from its words to a team.
   button or drags. Scrolling only ever scrolls. Home is about three screens, a project page two to three and a half.
 - Any project, the experience page and the resume are one click from the home page. Same menu everywhere, showing where you are.
 - A picture must be nameable without reading the text next to it. No abstract shapes, no decoration for lists.
-- Three colours: graphite, racing green, silver. Dark and light follow the system setting. One accent, amber, with one meaning (below).
-- One family, Saira: condensed for headings, normal width for text.
+- Racing green and silver, dark and light by system setting. Each project page takes one flat colour of its own from the same family
+  (`:root[data-page=...]` in `site.css`), and its band on the home page is that same colour. One accent, amber, with one meaning (below).
+- One family, Familjen Grotesk: very large and tight for names, normal for everything else. Hierarchy comes from size, never from colour.
 - Each page loads only its own scene. The words and a still picture come first; the 3D replaces the still when it's ready.
   Phones get fewer buildings and pixels. When frames come late the scene draws fewer pixels, then falls back to the still.
 - On phones nothing sits on top of the scene: picture, then controls, then words.
 - Everything fits 1280 x 650 and up. Never show footage larger than its source.
 - No fake dashboards, gauges, terminals, numbered labels, small capital labels, tag pills or rows of equal cards.
+- Nothing moves by itself for more than five seconds without a pause button. Anything you drag can also be done with a slider, button or keys.
 - AA contrast, visible focus, keyboard, reduced motion, readable without JavaScript.
 - Math is one project among the others. Guidepoint examples are invented and say so.
 
@@ -38,10 +40,9 @@ First person, plain, short, no em dashes. Say only what is true and checked:
 ## Amber
 
 Amber (`--lamp`, `--live` for text) means something is live, or that you can play with it: the story button, sliders, the message box,
-the answer the model picked, a word being spoken, the wall where you press it. Nothing else is amber. Links and the current page stay green.
+the answer the model picked, a word being spoken, the wall where you press it. Nothing else is amber. Links and the current page stay in the text colour.
 
 ## One scene per project
 
-Each project page opens on its own scene, and no two share a layout: a city behind the words, a sentence with light running to a team,
-a face in the middle that answers, a server room with controls down the side, a full-width sheet over rows of signs. You can use every one,
-none of them needs scrolling, and the first screen always says what the project is and what I did. Made-up or simplified parts say so on the page.
+No two pages share a layout: Toronto behind the words; paper slips sorted into trays; a face that answers; a chart with the queue hanging
+under it; four rows of signs across the full width. Made-up or simplified parts say so on the page.

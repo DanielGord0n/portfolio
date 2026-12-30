@@ -1,14 +1,27 @@
-{"title":"WellnessLiving, by Daniel Gordon","description":"How I put an internal AI app into production on AWS and found out why its servers wouldn’t scale. Send a rush of searches and see the problem.","class":"yardpage","js":["servers"],"css":["servers"],"nav":"work","next":["/base-sequences","Math research","Three world records"]}
+{"title": "WellnessLiving, by Daniel Gordon", "description": "How I put an internal AI app into production on AWS and worked out why the company’s search servers had stopped scaling. Draw your own traffic and see the problem.", "class": "yardpage", "js": ["servers"], "css": ["servers"], "nav": "work", "next": ["/base-sequences", "Math research", "Three world records"]}
 <main id="main">
-<section class="yard"><div class="pic"><picture><source media="(max-width:900px) and (prefers-color-scheme:light)" srcset="/media/line-near-light-1.webp"><source media="(max-width:900px)" srcset="/media/line-near-dark-1.webp"><source media="(prefers-color-scheme:light)" srcset="/media/line-light-1.webp"><img src="/media/line-dark-1.webp" alt="A line of waiting searches, drawn as amber balls, in front of eight servers. Only one server is running." width="1600" height="900" fetchpriority="high"></picture></div>
-<div class="what"><h1>WellnessLiving</h1><p>I was a DevOps and cloud engineering intern from April to September 2026. I turned a prototype AI app into a running product on AWS, and found out why its search servers wouldn’t scale.</p></div>
-<div class="play"><dl><div><dt>Searches waiting</dt><dd class="waiting">46</dd></div><div><dt>Servers running</dt><dd class="running">1</dd></div></dl>
-<p class="tells" aria-live="polite">Each ball is a search, and one server is keeping up.</p>
-<div class="do"><button type="button" class="btn live rush">Send a rush of searches</button><label class="flip"><input type="checkbox" role="switch" class="auto"><span>Start extra servers when it’s busy</span></label></div>
-<p class="small tap">You can also press a dark server to start it. This is a simple model, not the real system.</p></div>
-<noscript><p>The model needs JavaScript.</p></noscript>
+<section class="day pic">
+<div class="top"><h1>WellnessLiving</h1><p>I was a DevOps and cloud engineering intern from April to September 2026. I took an internal AI app from prototype to production on AWS, and worked out why the company’s search servers had stopped scaling.</p></div>
+<div class="chart"><canvas aria-hidden="true"></canvas><p class="tag come">Searches coming in</p><p class="tag serve">Servers working</p><p class="worst"><b></b><span>searches waiting</span></p></div>
+<div class="rule"><p class="tally" aria-live="polite">Only one server is working.</p><div class="go"><button type="button" class="btn live fix">Let the extra servers start</button><button type="button" class="txt back" hidden>Reset the traffic</button></div>
+<p class="small">Drag across the chart to draw your own traffic. It’s a simple model, not the real system.</p></div>
+<label class="hide" for="hour">Traffic, by time of day. Left and right move along the day, up and down change how much comes in.</label><input class="hour hide" id="hour" type="range" min="0" max="119" value="40">
+<noscript><p>The chart needs JavaScript.</p></noscript>
 </section>
 <article class="story">
-<section class="facts three"><div><h2>What broke</h2><p>When too many searches wait in line, extra servers are supposed to start by themselves. The line was full and none came. I worked out why.</p></div><div><h2>From prototype to product</h2><p>The app was an internal tool that ran as a prototype. I set it up to run properly on AWS.</p></div><div><h2>Releases</h2><p>I also set it up so new versions go out by themselves.</p></div></section>
+<section class="lead"><p class="big">A search queue had grown to nine times the limit that should have started more servers. None had started.</p>
+<div><p>The extra servers and the thing that was meant to start them were each waiting for the other, so nothing moved. I traced it while I was comparing two AI tools for running infrastructure on live incidents.</p></div></section>
+<section class="built"><h2>The app I put into production</h2>
+<figure><svg viewBox="0 0 1120 250" role="img" aria-label="A code change is built and released automatically to the app, which sits between a load balancer and a database.">
+<g class="wire"><path d="M150 70H262M490 70H602M830 70H942"/><path d="M716 184V116"/><path d="M490 215H602"/></g>
+<g class="box"><rect x="262" y="24" width="228" height="92"/><rect x="602" y="24" width="228" height="92" class="main"/><rect x="942" y="24" width="178" height="92"/><rect x="262" y="184" width="228" height="62"/><rect x="602" y="184" width="228" height="62"/></g>
+<g class="word"><text x="0" y="78">Employees</text><text x="286" y="64">Load balancer</text><text x="286" y="92" class="sub">AWS ALB</text><text x="626" y="64" class="on">The AI app</text><text x="626" y="92" class="sub on">containers on ECS</text><text x="966" y="64">Database</text><text x="966" y="92" class="sub">RDS</text><text x="286" y="222">Code change</text><text x="626" y="222">Built and released</text></g>
+</svg>
+<svg class="tall" viewBox="0 0 360 420" role="img" aria-label="A code change is built and released automatically to the app, which sits between a load balancer and a database.">
+<g class="wire"><path d="M86 34V70M86 142V186M86 258V302M206 222H172M283 142V186"/></g>
+<g class="box"><rect x="0" y="70" width="172" height="72"/><rect x="0" y="186" width="172" height="72" class="main"/><rect x="0" y="302" width="172" height="72"/><rect x="206" y="70" width="154" height="72"/><rect x="206" y="186" width="154" height="72"/></g>
+<g class="word"><text x="0" y="22">Employees</text><text x="16" y="102">Load balancer</text><text x="16" y="125" class="sub">AWS ALB</text><text x="16" y="218" class="on">The AI app</text><text x="16" y="241" class="sub on">containers on ECS</text><text x="16" y="334">Database</text><text x="16" y="357" class="sub">RDS</text><text x="222" y="112">Code change</text><text x="222" y="217">Built and</text><text x="222" y="238">released</text></g>
+</svg></figure>
+<p>It had only run as a proof of concept. I wrote all of this as code in Terraform, and fixed the release pipeline so that a change goes live without anyone doing it by hand. That was the project’s first fully automatic release.</p></section>
 </article>
 </main>

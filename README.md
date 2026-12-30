@@ -17,19 +17,19 @@ Edit the words in `pages/`, never in `site/*.html`: `tools/pages.mjs` adds the m
 - Home: `js/pins.js` runs the wall of pins in `js/wall.js` (plain WebGL2). Its shapes are height maps in `site/media/wall/`, made by
   `tools/shapes.py` and `tools/face.py`.
 - TellTours: `js/walk.js` moves the camera through `js/toronto.js` (Toronto from map data, plain WebGL2); `js/facts.js` is the fact check.
-- Guidepoint: `js/sort.js` is the page, `js/strands.js` draws the light, and `js/decide.js` runs a small language model (all-MiniLM-L6-v2, Apache 2.0) in a worker, `js/decider.js`.
+- Guidepoint: `js/sort.js` is the page, `js/trays.js` the slips and trays, and `js/decide.js` runs a small language model (all-MiniLM-L6-v2, Apache 2.0) in a worker, `js/decider.js`.
 - MCG: `js/ask.js` is the page. `js/asker.js` runs the same language model and `js/find.js` picks one of the notes in `tools/model/notes.json`;
   below a set closeness it picks none. After editing the notes, run `tools/model/notes.mjs` and `tools/model/voice.mjs`.
-- WellnessLiving: `js/servers.js` is the page and `js/yard.js` the server room (plain WebGL2).
-- Math: `js/zero.js` works out the totals and draws them.
-- Home: `js/pins.js` is the pin wall, `js/tiles.js` starts the real scene in each project picture when you point at it.
+- WellnessLiving: `js/servers.js` is the page and `js/traffic.js` the queue model and its chart (2D canvas).
+- Math: `js/zero.js` is the page and `js/slide.js` draws the rows and counts matching signs.
+- Home: `js/pins.js` is the pin wall, `js/bands.js` runs the same scenes, small, in the five project bands.
 
 The small shapes in the project list come from Phosphor Icons (MIT).
 The face comes from one photo of me: the height map holds the depth in red and the photo's light and dark in green.
 
 `tools/city/get.mjs` downloads the map tiles and `build.mjs` turns them into `media/toronto-1.bin.gz`.
 Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; keep the credit on the page. The story audio is the app's own voice.
-Typeface: Saira (SIL Open Font License, in `site/fonts`). Only add images whose licence allows them in a public repository.
+Typeface: Familjen Grotesk (SIL Open Font License, in `site/fonts`). Only add images whose licence allows them in a public repository.
 
 **Moving to another address:** replace `https://danielgordon.vercel.app` in `tools/pages.mjs`, `pages/`
 and `site/robots.txt`, then redirect the old address to the new one.

@@ -1,15 +1,13 @@
-{"title": "The first base sequences BS(45,44), BS(46,45) and BS(47,46)", "description": "The first known base sequences BS(45,44), BS(46,45) and BS(47,46), found in October 2026 by Daniel Gordon and Ilias Kotsireas: the sequences, how the search worked, and how to verify them.", "class": "page zeropage", "js": ["zero"], "css": ["zero"], "nav": "work", "next": ["/telltours", "TellTours", "AI tour guide app I co‑founded"], "article": true}
+{"title": "The first base sequences BS(45,44), BS(46,45) and BS(47,46)", "description": "The first known base sequences BS(45,44), BS(46,45) and BS(47,46), found in October 2026 by Daniel Gordon and Ilias Kotsireas: the sequences, how the search worked, and how to verify them.", "class": "page zeropage", "js": ["zero"], "css":["rows","zero"], "nav": "work", "next": ["/telltours", "TellTours", "AI tour guide app I co‑founded"], "article": true}
 <main id="main" class="paper">
 <section class="zero pic">
-  <div class="top"><h1>The first base sequences BS(45,44), BS(46,45) and BS(47,46)</h1>
-  <p class="lead">In October 2026, a search I wrote and ran on Canada’s national supercomputers found the first known examples of three base sequences. The paper, written with Ilias Kotsireas, has been submitted to a journal and hasn’t been peer reviewed yet. You can check the result yourself in under a second.</p></div>
-  <div class="sheet"><canvas aria-hidden="true"></canvas></div>
-  <p class="verdict" aria-live="polite">Every total is zero.</p>
-  <div class="grid" role="group" aria-label="The four rows. Use the arrow keys to move and Space to flip a sign."></div>
-  <div class="keys"><div class="which" role="group" aria-label="Which sequence"></div><button type="button" class="btn live hear">Hear it</button><button type="button" class="btn live mix">Try random signs</button><button type="button" class="txt back" hidden>Put it back</button></div>
-  <p class="small how">The bold squares are +1 and the faint ones are −1. Slide a copy of each row along by any number of places, multiply what lines up, and add it all together. The answer is always zero. Press any square to flip it and see what that breaks.</p>
+  <div class="top"><h1>Three new base sequences</h1>
+  <p class="lead">In October 2026, a search I built and ran on Canada’s national supercomputers found four rows of plus and minus signs that nobody had found before. They’re called BS(45,44), BS(46,45) and BS(47,46). The paper, written with Ilias Kotsireas, has been submitted to a journal and hasn’t been peer reviewed yet.</p></div>
+  <div class="rows"><canvas aria-hidden="true"></canvas><div class="grid" role="group" aria-label="The four rows. Use the arrow keys to move and Space to flip a sign."></div></div>
+  <div class="tie"><p class="verdict" aria-live="polite">Drag the amber copy sideways.</p><div class="bars" aria-hidden="true"><p><span>Same sign</span><i></i><b></b></p><p><span>Different</span><i></i><b></b></p></div>
+  <div class="keys"><label class="shift"><span>Move the copy</span><input type="range" min="1" max="44" value="7" class="by"></label><button type="button" class="txt back" hidden>Put the signs back</button><div class="which" role="group" aria-label="Which sequence"></div></div></div>
   </section>
-  
+<div class="text">
   <h2>What a base sequence is</h2>
   <p>BS(n+1,n) is four rows of +1 and −1, called A, B, C and D. A and B have n+1 entries; C and D have n. Take any shift from 1 to n. Multiply each entry by the one that many places further along its row, and add up the products across all four rows. For a base sequence, the total is zero at every shift.</p>
   <p>The base sequence conjecture says that BS(n+1,n) exists for every n. No proof is known, so each length has to be settled by finding an example. Base sequences are also building blocks: they are used to construct T-sequences, and from those, Hadamard matrices.</p>
@@ -82,4 +80,5 @@ print(all(total(s) == 0 for s in range(1, len(rows[0]))))</pre>
   <p>The solver, job lists and solution files are in <a href="https://github.com/DanielGord0n/base-sequence-search">base-sequence-search on GitHub</a>, under the MIT licence. To cite the result:</p>
   <p>D. Gordon and I. Kotsireas, “New base sequences BS(45,44), BS(46,45) and BS(47,46): an update to the base sequence conjecture”, manuscript, 2026.</p>
   <p>The searches ran on clusters of the Digital Research Alliance of Canada, with support from the BC DRI Group, Calcul Québec and Compute Ontario.</p>
+</div>
 </main>
