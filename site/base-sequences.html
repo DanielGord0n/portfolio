@@ -41,19 +41,20 @@
   </section>
 <div class="text">
   <h2>What a base sequence is</h2>
-  <p>BS(n+1,n) is four rows of +1 and −1, called A, B, C and D. A and B have n+1 entries; C and D have n. Take any shift from 1 to n. Multiply each entry by the one that many places further along its row, and add up the products across all four rows. For a base sequence, the total is zero at every shift.</p>
-  <p>The base sequence conjecture says that BS(n+1,n) exists for every n. No proof is known, so each length has to be settled by finding an example. Base sequences are also building blocks: they are used to construct T-sequences, and from those, Hadamard matrices.</p>
+  <p>Take four rows of plus and minus signs, slide a copy along under each, and count the pairs that match and the pairs that don’t. In a base sequence the two counts tie wherever you stop. That’s rare, and it’s useful: rows like these are used to build Hadamard matrices, which turn up in error&#8209;correcting codes.</p>
+  <p>In exact terms, BS(n+1,n) is four rows of +1 and −1, called A, B, C and D. A and B have n+1 entries; C and D have n. Take any shift from 1 to n. Multiply each entry by the one that many places further along its row, and add up the products across all four rows. For a base sequence, the total is zero at every shift.</p>
+  <p>The base sequence conjecture says that BS(n+1,n) exists for every n. No proof is known, so each length has to be settled by finding an example. </p>
 
   <h2>What was known, and what is new</h2>
   <ol class="line"><li style="--n:1"><b>Up to 38</b><span>Earlier work, completed by Đoković in 2010 (<a href="https://arxiv.org/abs/1003.1454">arXiv:1003.1454</a>)</span></li><li style="--n:2"><b>39, 40</b><span>Known before 2025, as cited by Wang and Zhu</span></li><li style="--n:3"><b>41, 42, 43</b><span>Wang and Zhu, 2025 (<a href="https://arxiv.org/abs/2506.20296">arXiv:2506.20296</a>)</span></li><li style="--n:3" class="new"><b>44, 45, 46</b><span>Gordon and Kotsireas, October 2026</span></li></ol>
   <p>Base sequences also exist at some much greater lengths, where they can be built from other known sequences. The new ones extend the unbroken run from n = 43 to n = 46.</p>
   <div class="table" tabindex="0" role="region" aria-label="The three new sequences">
-  <table>
+  <table class="stack">
     <thead><tr><th scope="col">Sequence</th><th scope="col">Row sums</th><th scope="col">Found</th><th scope="col">Cluster</th><th scope="col">Time into the job</th></tr></thead>
     <tbody>
-      <tr><td>BS(45,44)</td><td>−9, −9, 0, 4</td><td>1 October 2026</td><td>Rorqual</td><td>4.1 hours</td></tr>
-      <tr><td>BS(46,45)</td><td>−2, 12, 3, 5</td><td>3 October 2026</td><td>Fir</td><td>10.9 hours</td></tr>
-      <tr><td>BS(47,46)</td><td>−1, −5, 4, 12</td><td>14 October 2026</td><td>Fir</td><td>8.3 hours</td></tr>
+      <tr><td>BS(45,44)</td><td data-n="Row sums">−9, −9, 0, 4</td><td data-n="Found">1 October 2026</td><td data-n="Cluster">Rorqual</td><td data-n="Time into the job">4.1 hours</td></tr>
+      <tr><td>BS(46,45)</td><td data-n="Row sums">−2, 12, 3, 5</td><td data-n="Found">3 October 2026</td><td data-n="Cluster">Fir</td><td data-n="Time into the job">10.9 hours</td></tr>
+      <tr><td>BS(47,46)</td><td data-n="Row sums">−1, −5, 4, 12</td><td data-n="Found">14 October 2026</td><td data-n="Cluster">Fir</td><td data-n="Time into the job">8.3 hours</td></tr>
     </tbody>
   </table>
   </div>

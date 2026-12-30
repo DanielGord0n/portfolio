@@ -11,10 +11,10 @@
 .hour{display:flex;align-items:center;gap:10px;margin-left:auto;font-weight:500}.hour input{width:min(9vw,150px)}
 .osm{font-size:.8125rem;color:var(--dim);padding:8px 0}
 .cinema{border:0;padding:0;background:none;color:var(--ink);margin:auto;width:min(1120px,92vw,150vh);max-width:none}.cinema::backdrop{background:#000d}.cinema video{display:block;width:100%;aspect-ratio:16/9;background:#000}.cinema .shut{margin-top:14px}
-/* Phones: the city on top with the places right under it, then the words. Nothing sits over anything. */
-@media(max-width:900px){.view{height:auto;cursor:auto}.still,.city,.scrim{height:44vh;height:44svh;min-height:250px}.scrim{background:linear-gradient(0deg,var(--bg),#0000 16%)}.front{position:relative;grid-template-columns:minmax(0,1fr);gap:0;padding-top:max(44svh,250px)}.front h1{font-size:min(17vw,6rem);margin:18px 0 8px}
-.stops{order:-1;gap:0 min(3.6vw,26px);margin:0;border:0}.stops button{font-size:min(3.9vw,1.05rem)}.stops [aria-pressed]{border-top:0;border-bottom:4px solid #0000;margin:0}.stops [aria-pressed=true]{border-bottom-color:var(--accent)}.stops .tour{order:-1;flex-basis:100%;margin:12px 0 4px}.hour{margin:0;order:2}.hour input{width:24vw}.osm{font-size:.75rem}.stops::before{content:'';flex-basis:100%;order:1}.osm{order:3}
-.beats li{align-self:start}.beats p{font-size:1.0625rem;margin-top:.3em}}
+/* Phones: what it is first, then the city with its places right under it. Nothing sits over anything. */
+@media(max-width:900px){.view{height:auto;cursor:auto;display:grid;grid-template-columns:minmax(0,1fr);padding:calc(var(--bar) + 8px) var(--pad) 14px}.front,.beats{display:contents}.front h1{grid-row:1;font-size:min(17vw,6rem);margin-bottom:8px}.beats li{grid-row:5;display:none}.beats li.on{display:block}.beats li:first-child{grid-row:2;display:block;opacity:1;visibility:visible}.beats p{font-size:1.0625rem;margin-top:.3em}
+.still,.city,.scrim{grid-area:3/1;position:relative;inset:auto;width:auto;height:38svh;min-height:240px;margin:18px calc(var(--pad)*-1) 0}.city{width:100vw}.scrim{background:none}
+.stops{grid-row:4;gap:0 min(3.6vw,26px);margin:0;border:0}.stops button{font-size:min(3.9vw,1.05rem)}.stops [aria-pressed]{border-top:0;border-bottom:4px solid #0000;margin:0}.stops [aria-pressed=true]{border-bottom-color:var(--accent)}.stops .tour{order:-1;flex-basis:100%;margin:12px 0 4px}.hour{margin:0;order:2}.hour input{width:24vw}.osm{font-size:.75rem;margin-left:auto}.stops::before{content:'';flex-basis:100%;order:1}.osm{order:3}}
 .nocity .city{display:none}.nocity .hour{visibility:visible!important}body:not(.up) .hour{visibility:hidden}
 @media(scripting:none){.hour,.stops button,.filmgo,.play,.own,.vid{display:none!important}}
 /* The story */

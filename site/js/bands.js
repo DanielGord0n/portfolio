@@ -14,7 +14,7 @@ const mail = (box) => { // Guidepoint: the model gets stricter and looser, and s
   return { start() { clearInterval(timer); if (!mouse) { k = 0; timer = setInterval(() => { t.need(TRY[k++]); if (k === 2) clearInterval(timer); }, 2200); }; }, stop() { clearInterval(timer); }, move(x) { t.need(.3 + Math.round(x * 14) / 14 * .69); } };
 };
 const face = (box) => { // MCG: the 3D me looks at you
-  const me = box.querySelector('.me'); let p = null, busy = false;
+  const me = box.querySelector('.stand'); let p = null, busy = false;
   return { async start() { if (p || busy) return p?.feel('smile', 2); busy = true; try { const { person } = await import('./person.js?v=16'), q = person(me); await q.ready; p = q; me.classList.add('live'); p.feel('smile', 2.4); } catch { me.querySelector('canvas')?.remove(); } }, stop() {}, move(x, y) { const r = box.getBoundingClientRect(); p?.look(r.left + x * r.width, r.top + y * r.height); } };
 };
 const queue = (box) => { // WellnessLiving: the extra servers start and the line clears, then they stop and it builds up again
