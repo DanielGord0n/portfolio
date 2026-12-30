@@ -1,15 +1,15 @@
 // The home page's opening and the MCG page: a 3D me answers questions out loud. A small model in this browser finds which of my notes answers yours.
-import { NOTES } from './notes.js?v=19';
-import { SAID, DUNNO } from './said.js?v=19';
-import { timing, guess } from './speech.js?v=19';
+import { NOTES } from './notes.js?v=20';
+import { SAID, DUNNO } from './said.js?v=20';
+import { timing, guess } from './speech.js?v=20';
 const $ = (q) => document.querySelector(q), el = (t, x = '') => Object.assign(document.createElement(t), { textContent: x });
 const stage = $('.talk'), box = $('.talk .pic'), home = document.body.classList.contains('home'), asked = $('.asked'), reply = $('.reply'), more = $('.onto'), hint = $('.own .note'), own = $('#ask'), quiet = $('.quiet'), picks = [...document.querySelectorAll('.picks button')];
 
 /* Me. The still picture is there first, and the 3D one takes its place in the same pose. I look at whatever you're pointing at. */
 let p = null;
 (async () => {
-  document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); if (navigator.connection?.saveData || (home && new URLSearchParams(location.search).has('pins'))) return stage.dispatchEvent(new Event('nome'));
-  try { const { person } = await import('./person.js?v=19'), q = person(box, { open: home ? .6 : 1 }); await q.ready; p = q; stage.classList.add('live'); stage.dispatchEvent(new CustomEvent('me', { detail: q })); if (!home) q.feel('smile', 2.2); q.canvas.addEventListener('webglcontextlost', () => { p = null; stage.classList.remove('live'); }); } catch { stage.dispatchEvent(new Event('nome')); stage.classList.remove('live'); box.querySelector('canvas')?.remove(); }
+  document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); if (navigator.connection?.saveData) return stage.dispatchEvent(new Event('nome'));
+  try { const { person } = await import('./person.js?v=20'), q = person(box, { open: home ? .6 : 1 }); await q.ready; p = q; stage.classList.add('live'); stage.dispatchEvent(new CustomEvent('me', { detail: q })); if (!home) q.feel('smile', 2.2); q.canvas.addEventListener('webglcontextlost', () => { p = null; stage.classList.remove('live'); }); } catch { stage.dispatchEvent(new Event('nome')); stage.classList.remove('live'); box.querySelector('canvas')?.remove(); }
 })();
 stage.addEventListener('pointermove', (e) => p?.look(e.clientX, e.clientY), { passive: true });
 const lookAt = (n) => { const r = n.getBoundingClientRect(); p?.look(r.left + r.width / 2, r.top); };
@@ -21,7 +21,7 @@ const link = (note) => { const a = more.firstElementChild; more.hidden = false; 
 // what: the words, when each one starts, how loud, and the sound to play
 const tell = async (question, note, what, run) => {
   const me = ++turn, { text, t, loud, src } = what; alone.pause(); p?.hush(); p?.look();
-  asked.textContent = question; reply.replaceChildren(...text.split(' ').map((x) => el('span', `${x} `))); link(note); stage.classList.add('talking', 'asking');
+  stage.dispatchEvent(new Event('ask')); asked.textContent = question; reply.replaceChildren(...text.split(' ').map((x) => el('span', `${x} `))); link(note); stage.classList.add('talking', 'asking');
   const top = box.getBoundingClientRect().top; if (top < 60 || reply.getBoundingClientRect().bottom > innerHeight) scrollBy({ top: top - 64 });
   let beat = 0; const spans = [...reply.children], light = (now) => { if (me !== turn) return; spans.forEach((s, i) => s.classList.toggle('said', t[i] <= now + .04)); if (+loud[Math.floor(now * 25)] > 7 && now - beat > .9) { beat = now; stage.dispatchEvent(new Event('beat')); } };
   if (p) await run(p, { muted, loud, each: light });
@@ -31,7 +31,7 @@ const tell = async (question, note, what, run) => {
   }
   if (me !== turn) return; spans.forEach((s) => s.classList.add('said')); stage.classList.remove('talking');
 };
-const say = (id, question) => { const note = NOTES.find((n) => n.id === id), key = note ? id : 'dunno'; return tell(question, note, { text: note ? note.a : DUNNO, ...SAID[key], src: `/audio/mcg/${key}-1.mp3?v=19` }, (q, o) => q.say(key, o)); };
+const say = (id, question) => { const note = NOTES.find((n) => n.id === id), key = note ? id : 'dunno'; return tell(question, note, { text: note ? note.a : DUNNO, ...SAID[key], src: `/audio/mcg/${key}-1.mp3?v=20` }, (q, o) => q.say(key, o)); };
 picks.forEach((b) => b.addEventListener('click', () => { own.value = ''; say(b.dataset.id, b.textContent); }));
 quiet.addEventListener('click', () => { muted = !muted; alone.muted = muted; if (p) p.sound.muted = muted; quiet.textContent = muted ? 'Turn sound on' : 'Turn sound off'; });
 
@@ -51,7 +51,7 @@ const write = async (q) => {
 const local = () => { const q = own.value.trim(); if (!q) return; start(); p?.feel('think', 8); if (!ready) { waiting = q; return; } waiting = ''; worker.postMessage([++last, q]); };
 const send = async () => { const q = own.value.trim(); if (!q) return own.focus(); if (await online()) { try { return await write(q); } catch { server = Promise.resolve(false); explain(false); hint.textContent = 'Using my short notes for now.'; } } local(); };
 const start = () => {
-  if (worker) return; hint.textContent = 'Loading the model'; worker = new Worker('/js/asker.js?v=19', { type: 'module' });
+  if (worker) return; hint.textContent = 'Loading the model'; worker = new Worker('/js/asker.js?v=20', { type: 'module' });
   worker.onmessage = ({ data: [kind, a, id] }) => {
     if (kind === 'load') hint.textContent = `Loading the model, ${Math.round(a * 100)}%`;
     else if (kind === 'ready') { ready = true; hint.textContent = 'It’s running here. Your question stays in your browser.'; if (waiting) local(); }
@@ -60,4 +60,4 @@ const start = () => {
   };
   worker.onerror = () => { hint.textContent = 'This browser can’t run the model. The questions above still work.'; };
 };
-own.addEventListener('focus', () => online().then((on) => on || start())); $('.own').addEventListener('submit', (e) => { e.preventDefault(); if (matchMedia('(hover: none)').matches) own.blur(); send(); });
+own.addEventListener('focus', () => stage.dispatchEvent(new Event('ask'))); own.addEventListener('focus', () => online().then((on) => on || start())); $('.own').addEventListener('submit', (e) => { e.preventDefault(); if (matchMedia('(hover: none)').matches) own.blur(); send(); });

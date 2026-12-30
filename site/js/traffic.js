@@ -22,7 +22,7 @@ export function traffic(cv, { onchange } = {}) {
     if (mark >= 0) { g.fillStyle = col.line; g.beginPath(); g.arc((mark + .5) * sx, base - day[mark] * u, Math.max(9, H * .022), 0, 7); g.fill(); }
   };
   const tick = (t) => { const k = still ? 1 : 1 - Math.exp(-Math.min(.05, (t - last) / 1000 || .016) * 7); last = t; let far = 0; for (const n of ['servers', 'waiting']) want[n].forEach((v, i) => { const q = v - now[n][i]; now[n][i] = Math.abs(q) < .01 ? v : now[n][i] + q * k; far = Math.max(far, Math.abs(q)); }); paint(); raf = far > .01 ? requestAnimationFrame(tick) : 0; };
-  const again = () => { want = run(day, extra); onchange?.({ peak: Math.max(...want.waiting), left: want.waiting.at(-1), most: Math.max(...want.servers), need: Math.max(...day) }); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const again = () => { want = run(day, extra); onchange?.({ when: want.waiting.indexOf(Math.max(...want.waiting)) / STEPS, peak: Math.max(...want.waiting), left: want.waiting.at(-1), most: Math.max(...want.servers), need: Math.max(...day) }); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   new ResizeObserver(paint).observe(cv); matchMedia('(prefers-color-scheme: light)').addEventListener('change', look); look();
   let was = null;
   return {

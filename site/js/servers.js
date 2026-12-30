@@ -1,8 +1,11 @@
 // WellnessLiving: draw a day of traffic and see what one stuck server does to the line, then let the others start.
-import { traffic, MOST, STEPS } from './traffic.js?v=19';
+import { traffic, MOST, STEPS } from './traffic.js?v=20';
 const $ = (q) => document.querySelector(q), cv = $('.chart canvas'), tally = $('.tally'), fix = $('.fix'), back = $('.back'), worst = $('.worst'), hour = $('.hour'), num = (v) => (Math.round(v) * 10).toLocaleString('en-CA'); let on = false;
-const show = ({ peak, most, need }) => {
-  worst.firstChild.textContent = num(peak); worst.classList.toggle('few', peak < 42);
+// the number sits in the deepest part of the queue, or right under it when there's no room inside
+let deepest = [0, 0]; const pin = () => { const [when, peak] = deepest, W = cv.clientWidth, H = cv.clientHeight, w = worst.offsetWidth, h = worst.offsetHeight, deep = Math.min(H / 2, peak * H / 2 / 158), few = deep < h + 34; worst.classList.toggle('few', few); const x = Math.max(16, Math.min(W - w - 16, (when + .5 / 120) * W - w / 2)), y = cv.offsetTop + H / 2 + (few ? deep + 12 : Math.max(12, (deep - h) * .42)); worst.style.translate = `${x}px ${Math.min(y, cv.offsetTop + H - h)}px`; };
+new ResizeObserver(pin).observe(cv);
+const show = ({ when, peak, most, need }) => {
+  worst.firstChild.textContent = num(peak); deepest = [when, peak]; pin();
   tally.textContent = on ? (peak < 8 ? `Up to ${most} servers start when they’re needed. At the worst moment, ${num(peak)} searches wait.` : `All ${MOST} servers start, and ${num(peak)} searches still wait at the worst moment.`) : need < 1.02 ? 'One server is enough for this little traffic.' : `Only one server is working. At the worst moment, ${num(peak)} searches wait.`;
 };
 const t = traffic(cv, { onchange: show }); t.again();

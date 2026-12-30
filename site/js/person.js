@@ -1,6 +1,6 @@
 // Puts the 3D me in a box: it looks around, blinks, follows the pointer, and says the recorded answers.
-import { load } from './head.js?v=19';
-import { MOUTH } from './mouth.js?v=19';
+import { load } from './head.js?v=20';
+import { MOUTH } from './mouth.js?v=20';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const both = (o) => { const r = {}; for (const k in o) if (/^(jaw|tongue|lips_|chin)/.test(k)) r[k] = o[k]; else if (/^lip_(funneler|suck)/.test(k)) for (const s of k.endsWith('_b') ? ['lb', 'rb'] : k.endsWith('_t') ? ['lt', 'rt'] : ['lb', 'rb', 'lt', 'rt']) r[`${k.replace(/_[bt]$/, '')}_${s}`] = o[k]; else { r[`${k}_l`] = o[k]; r[`${k}_r`] = o[k]; } return r; };
 // what the face does for each kind of sound
@@ -69,7 +69,7 @@ export const person = (box, { open = 1, base, audio = '/audio/mcg/', frame = [-3
     ready, canvas: cv, sound, get R() { return R; }, step: (dt) => { size(); step(dt); R.draw(); },
     look(x, y) { if (x === undefined) { aim = null; return; } const r = box.getBoundingClientRect(), k = r.height || 1; aim = [(x - r.left - r.width / 2) / (k * .8), (y - r.top - k * .38) / (k * .8)]; aimAt = t; },
     feel(name, s = 2) { mood = name; moodUntil = t + s; wake(); }, play,
-    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=19`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', ...o }); },
+    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=20`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', ...o }); },
     /** Plays src (or nothing) while the mouth follows ev, a list of [seconds, sound]. Resolves to false if something else was said meanwhile. */
     async speak(src, ev, end, { muted = false, loud = '', each, feel = 'calm' } = {}) {
       const me = ++turn; sound.pause(); let heard = false; if (src) { sound.src = src; sound.muted = muted; heard = await sound.play().then(() => true, () => false); } if (me !== turn) return false; const t0 = performance.now();

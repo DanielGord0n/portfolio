@@ -8,3 +8,4 @@
 .gp .note{margin-top:1vh}
 @media(max-width:900px){.gp{min-height:0}.top{display:block}.top p{margin-top:.7em}.gp .trays{flex:none;min-height:0;margin-top:26px;order:2}.gp .note{order:1}.rule{order:1;margin-top:18px;display:block;padding-top:14px}.tally{min-height:2.3em;font-size:1.3rem}.rule>*+*{margin-top:12px}}
 @media(scripting:none){.trays,.rule,.gp .note{display:none}.gp{min-height:0}}
+.tall .big{font-size:clamp(2.2rem,5.4vw,6rem);line-height:1;letter-spacing:-.045em;max-width:17em;margin:0;text-wrap:balance}.tall>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw;margin-top:3vh}@media(max-width:900px){.tall>div{grid-template-columns:1fr}}
