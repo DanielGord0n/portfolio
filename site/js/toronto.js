@@ -1,6 +1,6 @@
 // Toronto and its harbour, drawn from OpenStreetMap footprints and heights (tools/city). Plain WebGL2, no library.
 // Metres from the CN Tower: x east, y north, z up. The tower itself is built from its published heights.
-import { webgl2 } from './gl.js?v=27';
+import { webgl2 } from './gl.js?v=28';
 const NOISE = `float h1(float n){return fract(sin(n)*43758.5453);}float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+7.1;a*=.5;}return s;}`;
@@ -116,10 +116,10 @@ function tower(sides) {
   const spoke = sides > 40 ? 36 : 18; for (let k = 0; k < spoke; k++) { const a = k / spoke * 6.28318 + .04, x = Math.cos(a), y = Math.sin(a), s = .09, at = (r, t, z) => [x * r - y * t, y * r + x * t, z]; quad(at(19.3, -s, 361.2), at(21.5, -s, 359.6), at(21.5, s, 359.6), at(19.3, s, 361.2), [0, 0, 1], 7); }
   const tube = (p, q, r0, r1, m, S = 8) => { const d = norm([q[0] - p[0], q[1] - p[1], q[2] - p[2]]), u = norm(cross(d, Math.abs(d[2]) > .9 ? [1, 0, 0] : [0, 0, 1])), w = cross(d, u), n = (t) => [0, 1, 2].map((i) => u[i] * Math.cos(t) + w[i] * Math.sin(t)), at = (o, r, t) => n(t).map((v, i) => o[i] + v * r); for (let k = 0; k < S; k++) { const a = k / S * 6.28318, b = (k + 1) / S * 6.28318; tri(at(p, r0, a), at(p, r0, b), at(q, r1, b), n(a), n(b), n(b), m); tri(at(p, r0, a), at(q, r1, b), at(q, r1, a), n(a), n(b), n(a), m); } };
   const ball = (c, r, m) => { for (let i = 0; i < 6; i++) for (let k = 0; k < 8; k++) { const P = (i, k) => { const t = i / 6 * Math.PI, q = k / 8 * 6.28318; return [Math.sin(t) * Math.cos(q), Math.sin(t) * Math.sin(q), Math.cos(t)]; }, [A, B, C, D] = [P(i, k), P(i, k + 1), P(i + 1, k + 1), P(i + 1, k)], w = (n) => n.map((v, j) => c[j] + v * r); tri(w(A), w(B), w(C), A, B, C, m); tri(w(A), w(C), w(D), A, C, D, m); } };
-  for (const [deg, lean, up] of [[-9, .42, .9], [-1, .5, .2], [7, .36, 1.1], [15, .46, .5], [24, .05, -1.1]]) {
-    const a = deg * Math.PI / 180, x = Math.cos(a), y = Math.sin(a), R = lean > .1 ? 22.05 : 21.4, at = (r, t, z) => [x * (R + r) - y * t, y * (R + r) + x * t, 356 + z], L = (h, t = 0, o = 0) => at(Math.sin(lean) * h + Math.cos(lean) * o, t, Math.cos(lean) * h - Math.sin(lean) * o); // h up the body, t to the side, o in front
+  for (const [deg, lean, up] of [[-2, .66, .35], [5.5, .6, 1], [13, .68, .1], [21, .04, -1.1]]) {
+    const a = deg * Math.PI / 180, x = Math.cos(a), y = Math.sin(a), R = lean > .1 ? 22.2 : 21.2, at = (r, t, z) => [x * (R + r) - y * t, y * (R + r) + x * t, 356 + z], L = (h, t = 0, o = 0) => at(Math.sin(lean) * h + Math.cos(lean) * o, t, Math.cos(lean) * h - Math.sin(lean) * o); // h up the body, t to the side, o in front
     for (const k of [-1, 1]) { tube(L(.05, .13 * k), L(.88, .1 * k), .075, .105, 8); tube(L(0, .13 * k, .08), L(.1, .13 * k, -.04), .06, .07, 10); tube(L(1.4, .2 * k), L(1.4 + up * .22, .46 * k, .08), .06, .05, 8); tube(L(1.4 + up * .22, .46 * k, .08), L(1.4 + up * .5, .68 * k, .12), .05, .04, 8); ball(L(1.4 + up * .53, .71 * k, .12), .055, 9); }
-    tube(L(.84), L(1.12), .16, .15, 8, 10); tube(L(1.12), L(1.45), .15, .2, 8, 10); tube(L(1.45), L(1.53), .2, .07, 8, 10); tube(L(1.5), L(1.6), .055, .055, 9); ball(L(1.7), .115, 9); ball(L(1.725, 0, -.025), .122, 10); tube(L(1.0), L(1.06), .175, .175, 10, 10); tube(L(1.05, 0, -.15), at(21.45 - R, .1, 3.45), .022, .022, 7, 5);
+    tube(L(.84), L(1.12), .16, .15, 8, 10); tube(L(1.12), L(1.45), .15, .2, 8, 10); tube(L(1.45), L(1.53), .2, .07, 8, 10); tube(L(1.5), L(1.6), .055, .055, 9); ball(L(1.7), .115, 9); ball(L(1.725, 0, -.025), .122, 10); tube(L(1.0), L(1.06), .175, .175, 10, 10); tube(L(1.12, 0, -.16), at(21.45 - R, 0, 3.4), .034, .034, 2, 6);
   }
   lathe([[365, 5.7], [443, 5.1, 0], [444.6, 6.2, 4], [446, 7.2, 2], [446.5, 7.3, 6], [449.6, 7.4, 3], [451.6, 7.2, 2], [453.6, 5.2, 2], [454, 3.2, 7]], 24);
   lathe([[454, 3.1], [487, 2.9, 2], [488.4, 2.9, 5], [489, 2.2, 7], [505, 2.1, 2], [506.4, 2.1, 5], [507, 1.5, 7], [524, 1.4, 2], [525.4, 1.4, 5], [526, .9, 7], [543, .8, 2], [550, .7, 5], [553.3, .1, 5]], 12);

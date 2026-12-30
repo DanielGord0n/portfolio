@@ -1,5 +1,5 @@
 // Runs the model away from the page, so typing never waits for it.
-import { fetchModel } from './decide.js?v=27';
+import { fetchModel } from './decide.js?v=28';
 let decide = null, latest = 0;
 fetchModel((k) => postMessage(['load', k])).then((d) => { decide = d; postMessage(['ready']); }, () => postMessage(['fail']));
 const rest = () => new Promise((r) => setTimeout(r));

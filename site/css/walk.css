@@ -25,3 +25,4 @@
 @media(max-width:960px) and (max-height:480px) and (orientation:landscape){.front h1{font-size:3.4rem}.still,.city,.scrim{height:72svh}}
 .beats p{max-width:38em}
 @media(max-width:900px){.walkpage .bar{animation:none}}
+.gist{margin-top:.7em;font-size:1.0625rem;line-height:1.4;opacity:.82}@media(max-width:900px){.gist{font-size:1rem;margin-top:.5em}}
