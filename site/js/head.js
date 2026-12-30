@@ -19,14 +19,14 @@ ${NOISE}`;
 const SKIN_V = COMMON + `layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec2 uv;layout(location=3)in vec4 a;layout(location=4)in vec3 p0;layout(location=5)in vec3 n0;
 centroid out vec2 vU;centroid out vec3 vN,vN0,vP,vW;centroid out vec4 vA;out vec3 vR;
 void main(){float w=mix(1.,smoothstep(-.165,-.075,p0.y),a.x);vec3 q=turn(p+n*.0004*uDeep*(1.-a.w)-vec3(0.,.0022*(a.z+.62*uOpen*(1.-a.z))*uDeep,0.),w);vW=q;vP=p;vR=p0;vN=turnN(n,w);vN0=n0;vU=uv;vA=a;gl_Position=toClip(q);float in_=max(uDeep,a.z);if(in_>0.){vec4 g=toClip(q+normalize(q+transpose(uR)*uT)*.018*in_);gl_Position.z=g.z/g.w*gl_Position.w;}}`;
-const SKIN_F = FRAG + `centroid in vec2 vU;centroid in vec3 vN,vN0,vP,vW;centroid in vec4 vA;uniform sampler2D uTex,uLids;uniform vec4 uBox;uniform vec2 uShut;uniform float uPart;uniform vec3 uC0,uC1;in vec3 vR;
+const SKIN_F = FRAG + `centroid in vec2 vU;centroid in vec3 vN,vN0,vP,vW;centroid in vec4 vA;uniform sampler2D uTex,uLids;uniform vec4 uBox;uniform vec2 uShut;uniform float uPart;uniform vec3 uC0,uC1;uniform vec2 uEnd;in vec3 vR;
 void main(){vec3 n=normalize(vN),n0=normalize(vN0);vec3 t=texture(uTex,vU).rgb;vec2 lb=(vU-uBox.xy)/(uBox.zw-uBox.xy);vec4 ld=texture(uLids,lb);if(lb.x>0.&&lb.y>0.&&lb.x<1.&&lb.y<1.)t=mix(t,ld.rgb,ld.a*smoothstep(.12,.75,vP.x>0.?uShut.x:uShut.y));vec3 c=lin(t);float cs=min(length((vR-uC0)*vec3(.8,1.,.6)),length((vR-uC1)*vec3(.8,1.,.6)));c*=mix(vec3(1.),vec3(1.75,1.95,1.95),uPart*(1.-smoothstep(.003,.011,cs))*(1.-smoothstep(.07,.27,dot(c,vec3(.3,.5,.2))))*1.25);
-vec3 r=clamp(light(n)/light(n0),.45,1.7);vec3 v=normalize(uEye0-vW);
+vec3 r=clamp(light(n)/light(n0),.45,1.7);r=pow(r,vec3(mix(1.,1.7,smoothstep(.02,.05,vP.z+.03))));vec3 v=normalize(uEye0-vW);
 vec3 h=normalize(v+normalize(vec3(-.25,.55,.8))),h0=h;float s=pow(max(dot(n,h),0.),26.)-pow(max(dot(n0,h),0.),26.);
 c*=r;c+=vec3(.05)*s*(1.-vA.z);
 float f=pow(1.-max(dot(n,v),0.),4.);c+=uRim*f*(1.-vA.z)*smoothstep(-.2,.5,n.y+.35*abs(n.x));
 c=mix(c,vec3(.012,.008,.006),vA.y);
-float rim=vA.w*uPart;c*=mix(vec3(1.),vec3(.55,.30,.30),rim*rim);c=mix(c,min(c,vec3(.23,.075,.07)),smoothstep(.12,.6,rim));float deep=vA.z*(1.-smoothstep(-.004,.016,vP.z));float nos=step(-.055,vP.y);c=mix(c,mix(vec3(.0045,.0014,.0012),vec3(.040,.013,.011),nos),nos>.5?smoothstep(.1,1.,vA.z)*.8:clamp(deep*1.2+smoothstep(.3,1.,vA.z)*.95,0.,1.));
+float rim=vA.w*uPart;c*=mix(vec3(1.),vec3(.55,.30,.30),rim*rim);c=mix(c,min(c,vec3(.23,.075,.07)),smoothstep(.12,.6,rim));float deep=vA.z*(1.-smoothstep(-.004,.016,vP.z));float nos=step(-.055,vP.y);c=mix(c,mix(mix(vec3(.018,.0050,.0042),vec3(.085,.024,.022),1.-smoothstep(.001,.0125,min(vP.x-uEnd.x,uEnd.y-vP.x))),vec3(.040,.013,.011),nos),nos>.5?smoothstep(.1,1.,vA.z)*.8:clamp(deep*1.2+smoothstep(.3,1.,vA.z)*.95,0.,1.));
 o=put(c,1.);}`;
 const EYE_F = FRAG + `centroid in vec2 vU;centroid in vec3 vN,vN0,vP,vW;centroid in vec4 vA;uniform vec3 uJ;uniform mat3 uGaze;uniform vec2 uLid;uniform mat3 uHeadF;
 void main(){vec3 d=normalize(vP-uJ);vec3 e=transpose(uGaze)*d;vec3 v=normalize(uEye0-vW);vec3 ve=transpose(uGaze)*(transpose(uHeadF)*v);
@@ -35,25 +35,25 @@ float r=length(e.xy);vec2 q=e.xy;const float RI=.425;
 vec2 iq=q-(ve.xy-q)*.10*smoothstep(RI,0.,r)*1.2;float ir=length(iq)/RI;float an=atan(iq.y,iq.x);
 vec3 scl=vec3(.33,.272,.262);scl=mix(scl,vec3(.40,.20,.17),smoothstep(.62,.95,abs(e.x))*.75);scl*=1.-.10*noise(q*22.);
 float fib=noise(vec2(an*9.,ir*2.6))*.55+noise(vec2(an*23.,ir*4.+7.))*.45;
-vec3 iris=mix(vec3(.046,.022,.011),vec3(.020,.0105,.0068),smoothstep(.45,1.,ir));iris*=.55+.85*fib;iris*=mix(.42,1.2,smoothstep(.45,-.7,iq.y/RI));
+vec3 iris=mix(vec3(.060,.029,.014),vec3(.026,.0135,.0085),smoothstep(.45,1.,ir));iris*=.55+.85*fib;iris*=mix(.42,1.2,smoothstep(.45,-.7,iq.y/RI));
 float pup=smoothstep(.44,.26,ir);iris=mix(iris,vec3(.006,.0045,.004),pup*.92);
 iris*=1.-.6*smoothstep(.76,1.02,ir);
 float k=smoothstep(RI+.04,RI-.035,r);vec3 c=mix(scl,iris,k);
 // the lids shade the eye
 float dx=vP.x-uJ.x,up=(uLid.x-26.*dx*dx-vP.y)*1000.,lo=(vP.y-uLid.y-16.*dx*dx)*1000.;float ao=mix(.06,1.,smoothstep(.35,2.1,up)*.6+smoothstep(1.2,4.6,up)*.4)*mix(.5,1.,smoothstep(-.4,1.5,lo));ao*=mix(1.,.45,smoothstep(.45,.85,abs(e.x)));c*=ao;
 vec3 nn=normalize(uHeadF*(uGaze*normalize(e+vec3(e.xy*.55*smoothstep(RI+.12,0.,r),0.))));
-vec3 rf=reflect(-v,nn);vec3 L=normalize(vec3(.10,.34,1.));float s=smoothstep(.955,.998,dot(rf,L));s*=.75+.5*noise(rf.xy*26.);
+vec3 rf=reflect(-v,nn);vec3 L=normalize(vec3(.10,.34,1.));float s=smoothstep(.972,.996,dot(rf,L));s*=.75+.5*noise(rf.xy*26.);
 float win=smoothstep(.03,.0,abs(dot(rf,normalize(vec3(1.,.12,-.36)))))*smoothstep(.30,.55,rf.y)*smoothstep(.75,.55,rf.y);
-c+=vec3(.115,.13,.148)*s*smoothstep(.3,1.6,up)+vec3(.09,.11,.14)*win*k*smoothstep(.6,2.,up);
+c+=vec3(.24,.27,.30)*s*smoothstep(.3,1.6,up)+vec3(.09,.11,.14)*win*k*smoothstep(.6,2.,up);
 c+=vec3(.035,.04,.048)*smoothstep(.25,.9,rf.y)*k*smoothstep(.4,2.5,up);
 o=put(c,1.);}`;
-const MOUTH_F = FRAG + `centroid in vec2 vU;centroid in vec3 vN,vN0,vP,vW;centroid in vec4 vA;uniform float uTongue;uniform vec2 uLip;
+const MOUTH_F = FRAG + `centroid in vec2 vU;centroid in vec3 vN,vN0,vP,vW;centroid in vec4 vA;in vec3 vR;uniform vec3 uC0,uC1;uniform float uTongue;uniform vec2 uLip;
 void main(){vec3 n=normalize(vN);vec3 v=normalize(uEye0-vW);vec3 t=mix(vec3(.80,.67,.53),vec3(.42,.14,.12),vA.w);if(uTongue>.5)t=vec3(.52,.19,.165)*(.85+.3*noise(vP.xz*1800.));
 t*=mix(1.,.58,uTongue>.5?0.:smoothstep(.62,1.,vA.y)*(1.-vA.w));float low=vA.z,dt=(uLip.x-vP.y)*1000.,db=(vP.y-uLip.y)*1000.,gap=clamp((uLip.x-uLip.y)*1000.,0.,14.);
-float ao=smoothstep(-.034,.014,vP.z);ao*=ao;float a1=mix(.46,1.,smoothstep(-.5,2.6,dt)),a2=mix(.10,.5,smoothstep(-.5,6.5,db));
-ao*=uTongue>.5?.30*mix(.25,1.,smoothstep(1.,9.,dt)):mix(a1,a2,low);float wd=uTongue>.5?1.-smoothstep(.003,.0165,abs(vP.x)):1.-smoothstep(.008,.023,abs(vP.x));ao*=mix(uTongue>.5?.085:.3,1.,wd);ao*=mix(.6,1.,smoothstep(0.,5.,gap));
-float nz=max(dot(n,normalize(v+vec3(0.,.25,0.))),0.);float k=uTongue>.5?ao*(.3+.7*nz):ao*(.55+.45*nz);vec3 c=t*pow(vec3(k),vec3(.86,1.08,1.16));
-float s=pow(max(dot(n,normalize(v+vec3(-.1,.5,.6))),0.),40.);c+=vec3(.06)*s*ao;o=put(c,1.);}`;
+float ao=smoothstep(-.034,.014,vP.z);ao*=ao;float a1=mix(.34,1.,smoothstep(-.5,3.,dt)),a2=mix(.10,.5,smoothstep(-.5,6.5,db));
+ao*=uTongue>.5?.30*mix(.25,1.,smoothstep(1.,9.,dt)):mix(a1,a2,low);float wd=uTongue>.5?1.-smoothstep(.003,.0165,abs(vP.x)):1.-smoothstep(.006,.021,abs(vP.x));ao*=mix(uTongue>.5?.085:.3,1.,wd);ao*=mix(.6,1.,smoothstep(0.,5.,gap));
+float nz=max(dot(n,normalize(v+vec3(0.,.25,0.))),0.);float k=uTongue>.5?ao*(.3+.7*nz):ao*(.55+.45*nz);vec3 c=t*pow(vec3(k),vec3(.86,1.08,1.16));c=max(c,vec3(.018,.005,.0042));
+float s=pow(max(dot(n,normalize(v+vec3(-.1,.5,.6))),0.),40.);c+=vec3(.06)*s*ao;float ed=min(vP.x-uC0.x,uC1.x-vP.x);c=mix(vec3(.085,.024,.022),c,smoothstep(.004,.0125,ed));o=put(c,1.);}`;
 const SHEET_V = COMMON + `layout(location=0)in vec3 p;layout(location=2)in vec2 uv;uniform float uIsHead,uScale,uTime;out vec2 vU;out vec3 vW;out vec3 vP;
 void main(){vec3 q=p*uScale;vP=q;float tip=smoothstep(.07,-.05,q.y)*uIsHead;q.x+=tip*.0012*sin(uTime*.9+q.y*40.);vW=turn(q,uIsHead);vU=uv;gl_Position=toClip(vW);}`;
 const SHEET_F = FRAG + `in vec2 vU;in vec3 vW,vP;uniform sampler2D uTex;uniform float uCut,uIsHead;uniform vec3 uTint;
@@ -88,7 +88,7 @@ const picture = async (gl, url, aniso) => {
 export async function load(canvas, { base = '/media/me/', light = false } = {}) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); if (!gl) throw Error('no webgl2');
   const small = light, an = gl.getExtension('EXT_texture_filter_anisotropic');
-  const [buf, tSkin, tHair, tCloth, tLids] = await Promise.all([fetch(`${base}head-2.bin.gz`).then(r => { if (!r.ok) throw Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }), ...[small ? 'skin-s' : 'skin', 'hair', 'cloth', 'lids'].map(n => picture(gl, `${base}${n}-2.webp`, an))]);
+  const [buf, tSkin, tHair, tCloth, tLids] = await Promise.all([fetch(`${base}head-3.bin.gz`).then(r => { if (!r.ok) throw Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }), ...[small ? 'skin-s' : 'skin', 'hair', 'cloth', 'lids'].map(n => picture(gl, `${base}${n}-3.webp`, an))]);
   const hl = new Uint32Array(buf, 0, 1)[0], H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), T = { u1: Uint8Array, u2: Uint16Array, i2: Int16Array };
   // numbers are stored as steps from the last one, low bytes then high bytes, because that zips well
   const steps = (n, k, sum = true) => { const b = part(n), c = b.length / 2, m = c / k, o = new Int32Array(c); for (let a = 0; a < k; a++) for (let i = 0, v = 0; i < m; i++) { const j = a * m + i, x = (b[j] | b[c + j] << 8) << 16 >> 16; v = sum ? v + x << 16 >> 16 : x; o[i * k + a] = v; } return o; };
@@ -119,17 +119,17 @@ export async function load(canvas, { base = '/media/me/', light = false } = {}) 
   let proj = [1, 1, 0, 0], key = '';
   const setFrame = () => { const [x0, y0, x1, y1] = S.frame, w = canvas.width, h = canvas.height, s = Math.min(w / (x1 - x0), h / (y1 - y0)), cx = (x0 + x1) / 2, cy = S.anchor === 'bottom' ? y1 - h / s / 2 : (y0 + y1) / 2; proj = [2 * H.f * s / w, -2 * H.f * s / h, 2 * (H.c[0] - cx) * s / w, -2 * (H.c[1] - cy) * s / h]; };
   const shape = () => { P.set(base0); for (const n in S.w) { const w = S.w[n], s = shapes[n]; if (!s || Math.abs(w) < .002) continue; const k = w * s.s; for (let i = s.o, e = s.o + s.c; i < e; i++) { const j = DI[i] * 3, d = i * 3; P[j] += DV[d] * k; P[j + 1] += DV[d + 1] * k; P[j + 2] += DV[d + 2] * k; } } N.fill(0); normals(tri); normals(mtri); unit(); spread(P, outP); spread(N, outN); gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.bufferSubData(gl.ARRAY_BUFFER, 0, outP); gl.bindBuffer(gl.ARRAY_BUFFER, bN); gl.bufferSubData(gl.ARRAY_BUFFER, 0, outN); };
-  const use = g => { gl.useProgram(g.p); const u = g.u; gl.uniformMatrix3fv(u.uR, false, Rm); gl.uniform3fv(u.uT, H.t); gl.uniform4fv(u.uProj, proj); gl.uniformMatrix3fv(u.uHead, false, head); gl.uniform3f(u.uPivot, 0, -.125, -.095); gl.uniformMatrix3fv(u.uBody, false, body); gl.uniform3f(u.uShift, 0, S.breath * .0016, 0); u.uSH && gl.uniform3fv(u.uSH, SH); u.uRim && gl.uniform3fv(u.uRim, S.rim); u.uEye0 && gl.uniform3fv(u.uEye0, eye0); u.uTime && gl.uniform1f(u.uTime, S.time); return u; };
+  const use = g => { gl.useProgram(g.p); const u = g.u; gl.uniformMatrix3fv(u.uR, false, Rm); gl.uniform3fv(u.uT, H.t); gl.uniform4fv(u.uProj, proj); gl.uniformMatrix3fv(u.uHead, false, head); gl.uniform3f(u.uPivot, 0, -.125, -.095); gl.uniformMatrix3fv(u.uBody, false, body); gl.uniform3f(u.uShift, 0, S.breath * .0024, 0); u.uSH && gl.uniform3fv(u.uSH, SH); u.uRim && gl.uniform3fv(u.uRim, S.rim); u.uEye0 && gl.uniform3fv(u.uEye0, eye0); u.uTime && gl.uniform1f(u.uTime, S.time); return u; };
   let head = rot(0, 0), body = rot(0, 0);
   const lip = () => H.lips.map(i => P[i * 3 + 1]);
   const lip0 = lip()[0] - lip()[1];
   const draw = () => {
-    setFrame(); shape(); head = rot(S.yaw, S.pitch, S.roll); body = rot(S.sway, 0);
+    setFrame(); shape(); head = rot(S.yaw, S.pitch, S.roll); body = rot(S.sway, S.breath * .005, S.roll * .3); const now = H.cornerIds.flatMap(i => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]]);
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND); gl.activeTexture(gl.TEXTURE0);
-    let u = use(G.skin), o = 0; const [c0, c1, c2, c3, c4] = H.counts; gl.bindVertexArray(face); gl.bindTexture(gl.TEXTURE_2D, tSkin); gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uLids, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tLids); gl.activeTexture(gl.TEXTURE0); gl.uniform4fv(u.uBox, H.lidBox); gl.uniform2f(u.uShut, S.w.eyes_closed_l || 0, S.w.eyes_closed_r || 0); const lp = lip(), part_ = clamp((lp[0] - lp[1] - lip0) * 1000 / 2.5); gl.uniform1f(u.uPart, part_); gl.uniform3fv(u.uC0, H.corners.slice(0, 3)); gl.uniform3fv(u.uC1, H.corners.slice(3)); gl.uniform1f(u.uDeep, 0); gl.drawElements(gl.TRIANGLES, c0, gl.UNSIGNED_SHORT, 0); o = c0 * 2;
+    let u = use(G.skin), o = 0; const [c0, c1, c2, c3, c4] = H.counts; gl.bindVertexArray(face); gl.bindTexture(gl.TEXTURE_2D, tSkin); gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uLids, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tLids); gl.activeTexture(gl.TEXTURE0); gl.uniform4fv(u.uBox, H.lidBox); gl.uniform2f(u.uShut, S.w.eyes_closed_l || 0, S.w.eyes_closed_r || 0); const lp = lip(), part_ = clamp((lp[0] - lp[1] - lip0) * 1000 / 2.5); gl.uniform1f(u.uPart, part_); gl.uniform3fv(u.uC0, H.corners.slice(0, 3)); gl.uniform3fv(u.uC1, H.corners.slice(3)); gl.uniform2f(u.uEnd, now[0], now[3]); gl.uniform1f(u.uDeep, 0); gl.drawElements(gl.TRIANGLES, c0, gl.UNSIGNED_SHORT, 0); o = c0 * 2;
     u = use(G.eye); const gz = rot(S.gx, S.gy), hb = new Float32Array(9); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) hb[c * 3 + r] = body[r] * head[c * 3] + body[3 + r] * head[c * 3 + 1] + body[6 + r] * head[c * 3 + 2]; gl.uniformMatrix3fv(u.uHeadF, false, hb); gl.uniformMatrix3fv(u.uGaze, false, gz);
     [[JL, c1, 0], [JR, c2, 1]].forEach(([J, n, i]) => { gl.uniform3fv(u.uJ, J); gl.uniform2f(u.uLid, P[lids[i][0] * 3 + 1], P[lids[i][1] * 3 + 1]); gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, o); o += n * 2; });
-    u = use(G.mouth); gl.uniform1f(u.uOpen, S.open || 0); gl.uniform2fv(u.uLip, lip()); gl.uniform1f(u.uTongue, 0); gl.uniform1f(u.uDeep, 1); if (part_ > .06) { gl.drawElements(gl.TRIANGLES, c3, gl.UNSIGNED_SHORT, o); o += c3 * 2; gl.uniform1f(u.uTongue, 1); gl.drawElements(gl.TRIANGLES, c4, gl.UNSIGNED_SHORT, o); }
+    u = use(G.mouth); gl.uniform1f(u.uOpen, S.open || 0); gl.uniform2fv(u.uLip, lip()); gl.uniform1f(u.uTongue, 0); gl.uniform3fv(u.uC0, now.slice(0, 3)); gl.uniform3fv(u.uC1, now.slice(3)); gl.uniform1f(u.uDeep, 1); if (part_ > .06) { gl.drawElements(gl.TRIANGLES, c3, gl.UNSIGNED_SHORT, o); o += c3 * 2; gl.uniform1f(u.uTongue, 1); gl.drawElements(gl.TRIANGLES, c4, gl.UNSIGNED_SHORT, o); }
     if (!S.noBack) { u = use(G.back); gl.bindVertexArray(back); gl.uniform1f(u.uWide, small ? .0005 : .00032); gl.drawElements(gl.TRIANGLES, backN, gl.UNSIGNED_INT, 0); }
     u = use(G.sheet); gl.uniform1i(u.uTex, 0); gl.uniform3f(u.uTint, 1, 1, 1); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     for (const [s, t, h, k] of [[cloth, tCloth, 0, H.clothScale * 1.5 / 1.5], [hair, tHair, 1, 1]]) { gl.bindVertexArray(s.o); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1f(u.uIsHead, h); gl.uniform1f(u.uScale, k); gl.uniform1f(u.uCut, .97); gl.drawElements(gl.TRIANGLES, s.n, gl.UNSIGNED_SHORT, 0); gl.uniform1f(u.uCut, 0); gl.depthMask(false); gl.drawElements(gl.TRIANGLES, s.n, gl.UNSIGNED_SHORT, 0); gl.depthMask(true); }

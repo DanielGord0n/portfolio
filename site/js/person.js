@@ -1,6 +1,6 @@
 // Puts the 3D me in a box: it looks around, blinks, follows the pointer, and says the recorded answers.
-import { load } from './head.js?v=17';
-import { MOUTH } from './mouth.js?v=17';
+import { load } from './head.js?v=18';
+import { MOUTH } from './mouth.js?v=18';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const both = (o) => { const r = {}; for (const k in o) if (/^(jaw|tongue|lips_|chin)/.test(k)) r[k] = o[k]; else if (/^lip_(funneler|suck)/.test(k)) for (const s of k.endsWith('_b') ? ['lb', 'rb'] : k.endsWith('_t') ? ['lt', 'rt'] : ['lb', 'rb', 'lt', 'rt']) r[`${k.replace(/_[bt]$/, '')}_${s}`] = o[k]; else { r[`${k}_l`] = o[k]; r[`${k}_r`] = o[k]; } return r; };
 // what the face does for each kind of sound
@@ -8,11 +8,11 @@ const SOUND = Object.fromEntries(Object.entries({
   _: {}, P: { lip_pressor: .34, lips_toward: .2 }, F: { lip_suck_b: .5, upper_lip_raiser: .3, jaw_drop: .03 }, T: { jaw_drop: .13, tongue_out: .16, lower_lip_depressor: .06, upper_lip_raiser: .2 },
   D: { jaw_drop: .12, tongue_up: .5, lip_stretcher: .12, lower_lip_depressor: .06, upper_lip_raiser: .24 }, K: { jaw_drop: .17, lip_stretcher: .1, lower_lip_depressor: .05, upper_lip_raiser: .2 },
   C: { jaw_drop: .06, lip_funneler: .5, lip_pucker: .12 }, S: { jaw_drop: .015, lip_stretcher: .13, lower_lip_depressor: .14, upper_lip_raiser: .24 }, R: { jaw_drop: .11, lip_funneler: .32, lip_pucker: .22 },
-  A: { jaw_drop: .32, lower_lip_depressor: .05, upper_lip_raiser: .26 }, E: { jaw_drop: .18, lip_stretcher: .08, lower_lip_depressor: .05, upper_lip_raiser: .2 }, I: { jaw_drop: .11, lip_stretcher: .2, lip_corner_puller: .14, lower_lip_depressor: .06, upper_lip_raiser: .2 },
-  O: { jaw_drop: .22, lip_funneler: .46, lip_pucker: .22 }, U: { jaw_drop: .1, lip_pucker: .6, lip_funneler: .22 }, H: { jaw_drop: .2, upper_lip_raiser: .12 },
+  A: { jaw_drop: .38, lower_lip_depressor: .05, upper_lip_raiser: .26 }, E: { jaw_drop: .2, lip_stretcher: .08, lower_lip_depressor: .05, upper_lip_raiser: .2 }, I: { jaw_drop: .11, lip_stretcher: .2, lip_corner_puller: .14, lower_lip_depressor: .06, upper_lip_raiser: .2 },
+  O: { jaw_drop: .27, lip_funneler: .56, lip_pucker: .4 }, U: { jaw_drop: .1, lip_pucker: .8, lip_funneler: .3 }, H: { jaw_drop: .2, upper_lip_raiser: .12 },
 }).map(([k, o]) => [k, both(o)]));
 const FACE = Object.fromEntries(Object.entries({
-  calm: { lip_corner_puller: .06, lips_toward: .12 }, smile: { lip_corner_puller: .42, cheek_raiser: 1, dimpler: .05, lid_tightener: .42, outer_brow_raiser: .1 }, warm: { lip_corner_puller: .2, cheek_raiser: .3, lid_tightener: .1, outer_brow_raiser: .08 },
+  calm: { lip_corner_puller: .06, lips_toward: .12 }, smile: { lip_corner_puller: .42, cheek_raiser: 1.5, dimpler: .15, lid_tightener: .7, outer_brow_raiser: .1 }, warm: { lip_corner_puller: .2, cheek_raiser: .3, lid_tightener: .1, outer_brow_raiser: .08 },
   keen: { inner_brow_raiser: .22, outer_brow_raiser: .26, lip_corner_puller: .12 }, unsure: { inner_brow_raiser: .55, brow_lowerer: .15, lip_corner_depressor: .16, chin_raiser_b: .2 }, think: { brow_lowerer: .32, lid_tightener: .22, lip_pressor: .18 },
 }).map(([k, o]) => [k, both(o)]));
 const MOOD = { hi: 'smile', fun: 'smile', who: 'warm', dunno: 'unsure', fix: 'keen', facts: 'keen', math: 'keen', tours: 'keen', lead: 'warm', mail: 'warm', grad: 'warm' };
@@ -50,7 +50,7 @@ export const person = (box, { base, audio = '/audio/mcg/', frame = [-30, 84, 125
     const ex = clamp(tx * .42 + sac[0] - pos.yaw * (follow ? .9 : 1), -.32, .32), ey = clamp(ty * .22 + sac[1] - pos.pitch * .9, -.25, .25), q = 1 - Math.exp(-dt / .028); pos.gx = mix(pos.gx, still ? 0 : ex, q); pos.gy = mix(pos.gy, still ? 0 : ey, q);
     if (!still && blinkT < 0 && t > blink) blinkT = 0; let shut = 0; if (blinkT >= 0) { blinkT += dt; shut = blinkT < .075 ? ease(blinkT / .075) : blinkT < .10 ? 1 : 1 - ease((blinkT - .10) / .15); if (blinkT > .25) { blinkT = -1; twice = !twice && Math.random() < .15; blink = t + (twice ? .1 : (speak ? 1.8 : 2.4) + Math.random() * 3.4); } }
     const f = S.w = { ...w }; for (const s of 'lr') { f[`eyes_closed_${s}`] = Math.max(shut, .06); const open = 1 - shut; f[`eyes_look_down_${s}`] = clamp(pos.gy / .35) * open * .8; f[`eyes_look_up_${s}`] = clamp(-pos.gy / .35) * open * .8; }
-    Object.assign(S, pos, { open: clamp((w.jaw_drop || 0) * 2.2), sway: still ? 0 : noise(t * .3, 3) * .008 + pos.yaw * .16, breath: still ? 0 : Math.sin(t * 1.5), time: t, frame, anchor: 'bottom' });
+    Object.assign(S, pos, { open: clamp((w.jaw_drop || 0) * 2.2), sway: still ? 0 : noise(t * .3, 3) * .008 + pos.yaw * .3, breath: still ? 0 : Math.sin(t * 1.5), time: t, frame, anchor: 'bottom' });
   };
   const loop = (now) => {
     raf = 0; if (dead || !seen) { last = 0; return; } const dt = last ? Math.min(.05, (now - last) / 1000) : .016, gone = last ? now - last : 16;
@@ -69,7 +69,7 @@ export const person = (box, { base, audio = '/audio/mcg/', frame = [-30, 84, 125
     ready, canvas: cv, sound, get R() { return R; }, step: (dt) => { size(); step(dt); R.draw(); },
     look(x, y) { if (x === undefined) { aim = null; return; } const r = box.getBoundingClientRect(), k = r.height || 1; aim = [(x - r.left - r.width / 2) / (k * .8), (y - r.top - k * .38) / (k * .8)]; aimAt = t; },
     feel(name, s = 2) { mood = name; moodUntil = t + s; wake(); }, play,
-    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=17`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', ...o }); },
+    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=18`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', ...o }); },
     /** Plays src (or nothing) while the mouth follows ev, a list of [seconds, sound]. Resolves to false if something else was said meanwhile. */
     async speak(src, ev, end, { muted = false, loud = '', each, feel = 'calm' } = {}) {
       const me = ++turn; sound.pause(); let heard = false; if (src) { sound.src = src; sound.muted = muted; heard = await sound.play().then(() => true, () => false); } if (me !== turn) return false; const t0 = performance.now();
