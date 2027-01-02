@@ -50,8 +50,12 @@ under it; four rows of signs across the full width. Made-up or simplified parts 
 
 ## The home page
 
-Every project is one big scene at its own size, and no two share a composition. The name is part of the picture where it can be: TellTours stands in the sky behind the CN Tower, MCG behind my head. Words stay to two sentences and one link that says what you'll do there. Show the real thing (the app's own recording, the live demo), never a drawing of it. Nothing needs the scroll to be understood.
+Every project is one big scene at its own size, and no two share a composition. The name is part of the picture where it can be: TellTours stands in the sky behind the CN Tower, and MCG is a wall of raw file code that the words come out of. The 3D head is not on the home page until a visitor asks something. Words stay to two sentences and one link that says what you'll do there. Show the real thing (the app's own recording, the live demo), never a drawing of it. Nothing needs the scroll to be understood.
 
 ## No graphics card
 
 All three 3D scenes get their context from `site/js/gl.js`. It returns null when the browser draws WebGL in software, and the page then keeps its still pictures (voice, captions and the ask box still work). Without it, one frame of the home page took more than 30 seconds in a browser with no graphics card. Add `?gl` (or `?test`) to the address to draw the scenes anyway, for testing. When a TellTours camera in `STOPS` changes, remake `site/media/stop-*` with a new number.
+
+## Full-width scenes
+
+Each project page has one or two dark, full-width scenes under its first screen, in large type, and each fits one screen at 1280 by 650. You do something and the picture changes: break the loop and brush the files (WellnessLiving), find the made-up sentence (TellTours), take processors away (math), read the file properly (MCG), drag the line (Guidepoint). Keep prose to two or three sentences beside them. Long detail goes in a `<details>` or after the scene. Experience draws each job as wide as it was long.

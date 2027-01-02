@@ -26,7 +26,7 @@ for j in (2,3):
     LID+=e
 sw=z['skinning_weights'][:,used]; mi=z['mirror_indices']
 # scalp: dark roots under the hair
-hl=lambda p:np.where(p[:,2]>.02,.09,np.interp(p[:,2],[-.14,-.085,-.06,-.03,.02],[-.03,-.012,.02,.045,.085])); roots=np.clip((V[:,1]-hl(V))/.012,0,1)*skin*(~grp('ears')); lf=V[:,0]<-.05; hl2=np.interp(V[:,2],[-.14,-.085,-.06,-.035,-.02,.02],[-.03,-.016,-.020,-.006,.03,.085]); roots=np.where(lf,np.maximum(roots,np.clip((V[:,1]-hl2)/.008,0,1)*skin*(~grp('ears'))),roots); roots=np.where(lf&grp('ears'),np.clip((V[:,1]+.013)/.005,0,1),roots); roots=np.maximum(roots,0)[used]
+hl=lambda p:np.where(p[:,2]>.02,.09,np.interp(p[:,2],[-.14,-.085,-.06,-.03,.02],[-.03,-.012,.02,.045,.085])); roots=np.clip((V[:,1]-hl(V))/.012,0,1)*skin*(~grp('ears')); lf=np.abs(V[:,0])>.05; hl2=np.interp(V[:,2],[-.14,-.085,-.06,-.035,-.02,.02],[-.03,-.016,-.020,-.006,.03,.085]); roots=np.where(lf,np.maximum(roots,np.clip((V[:,1]-hl2)/.008,0,1)*skin*(~grp('ears'))),roots); roots=np.where(lf&grp('ears'),np.clip((V[:,1]+.013)/.005,0,1),roots); roots=np.maximum(roots,0)[used]
 inside=np.clip((grp('mouth_sock')|((G[g.index('skin')]>.5)&~grp('skin_exterior')&~grp('eye_sockets'))).astype(float),0,1)[used]; gum=G[g.index('gums')][used]
 lowt=grp('lower_teeth_and_gums')[used]; from scipy.spatial import cKDTree
 sk_=(G[g.index('skin')]>.5)[used]; dl,_=cKDTree(P[(inside>.5)&(P[:,2]>.03)]).query(P); from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
@@ -67,7 +67,7 @@ for n_ in ('jaw_drop','lower_lip_depressor_l','lower_lip_depressor_r','upper_lip
             c_=np.array([.0012+sx_*.0240,-.0705]); w_=np.exp(-(((P[:,0]-c_[0])/.015)**2+((P[:,1]-c_[1])/.013)**2))*sk_*np.clip((P[:,2]+.012)/.012,0,1); m_=w_>.85; X[i_][:,1]-=.62*X[i_][m_,1].mean()*w_
 skip={'tongue_left','tongue_right','jaw_sideways_left','jaw_sideways_right','cheek_suck_l','cheek_suck_r'}
 for n,x in zip(names,X):
-    if n in skip: continue
+    if 'brow' not in n: continue
     m=np.linalg.norm(x,axis=1); k=np.where(m>7e-5)[0]; s=1.5e-5; shp.append([n,len(k),s]); di.append(np.diff(k,prepend=0).astype('u2')); dv.append(np.round(x[k]/s).astype('i2'))
 print('shape data kB',sum(a.nbytes for a in dv+di)/1e3)
 # ---- hair you see in the photo: a sheet that follows its depth

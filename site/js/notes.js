@@ -132,5 +132,77 @@ export const NOTES = [
   "from": "Math research",
   "q": "How do you use AI in your own work?",
   "a": "For the math search, an agent built on Claude Code ran the daily routine, and an OpenAI model suggested ways to cut the search. Each idea was tested on small cases first."
+ },
+ {
+  "id": "phoenix",
+  "page": "/experience",
+  "from": "Experience",
+  "q": "What is Phoenix Bot?",
+  "a": "Phoenix Bot sums up WhatsApp group chats, so you don’t have to read them all. I made it while I was self‑employed.",
+  "film": false
+ },
+ {
+  "id": "launch",
+  "page": "/experience",
+  "from": "Experience",
+  "q": "What is LaunchPath?",
+  "a": "At LaunchPath I built a medication questionnaire with 15 steps that change with your answers. If the AI model behind it is down, a second one takes over.",
+  "film": false
+ },
+ {
+  "id": "sites",
+  "page": "/experience",
+  "from": "Experience",
+  "q": "Have you made websites?",
+  "a": "I made a site for a gymnastics club, one for a painter, and wluNest, which puts student housing on a map.",
+  "film": false
+ },
+ {
+  "id": "stack",
+  "page": "/guidepoint",
+  "from": "Guidepoint",
+  "q": "What tools does Guidepoint use?",
+  "a": "At Guidepoint the team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions.",
+  "film": false
+ },
+ {
+  "id": "phone",
+  "page": "/telltours",
+  "from": "TellTours",
+  "q": "Does TellTours run on the phone?",
+  "a": "For most TellTours stories, yes, the model runs on the phone itself. It’s Apple’s model or Gemini Nano.",
+  "film": false
+ },
+ {
+  "id": "infra",
+  "page": "/wellnessliving",
+  "from": "WellnessLiving",
+  "q": "Do you know Terraform?",
+  "a": "At WellnessLiving the search servers had stopped scaling. They and the tool meant to add more of them were waiting for each other. I also wrote an AI app’s AWS setup in Terraform.",
+  "film": false
+ },
+ {
+  "id": "stood",
+  "page": "/mcg",
+  "from": "MCG",
+  "q": "How did the talking 3D person at MCG work?",
+  "a": "Whisper turned the visitor’s speech into text. A search found the right passages, a model answered from them, and ElevenLabs read it out.",
+  "film": false
+ },
+ {
+  "id": "data",
+  "page": "/about",
+  "from": "About",
+  "q": "What databases do you know?",
+  "a": "Yes, I’ve used PostgreSQL and MongoDB. A gymnastics club’s site I made runs on PostgreSQL, and my Phoenix Bot uses MongoDB.",
+  "film": false
+ },
+ {
+  "id": "people",
+  "page": "/guidepoint",
+  "from": "Guidepoint",
+  "q": "When should a person step in?",
+  "a": "The model says how sure it is. When it isn’t sure enough, a person decides.",
+  "film": false
  }
 ];
