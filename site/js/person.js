@@ -1,7 +1,7 @@
 // Puts the 3D me in a box: it looks around, blinks, follows the pointer, and says the recorded answers.
-import { load } from './head.js?v=32';
-import { MOUTH } from './mouth.js?v=32';
-import { MOVE, PARTS, HEAD } from './move.js?v=32';
+import { load } from './head.js?v=34';
+import { MOUTH } from './mouth.js?v=34';
+import { MOVE, PARTS, HEAD } from './move.js?v=34';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const both = (o) => { const r = {}; for (const k in o) if (/^(jaw|tongue|lips_|chin)/.test(k)) r[k] = o[k]; else if (/^lip_(funneler|suck)/.test(k)) for (const s of k.endsWith('_b') ? ['lb', 'rb'] : k.endsWith('_t') ? ['lt', 'rt'] : ['lb', 'rb', 'lt', 'rt']) r[`${k.replace(/_[bt]$/, '')}_${s}`] = o[k]; else { r[`${k}_l`] = o[k]; r[`${k}_r`] = o[k]; } return r; };
 // what the face does for each kind of sound: averages measured from five minutes of someone speaking
@@ -89,7 +89,7 @@ export const person = (box, { base, audio = '/audio/mcg/', frame = [-30, 84, 125
     /** Stops drawing while something else is in front. */
     hold(on) { held = on; wake(); },
     feel(name, s = 2) { mood = name; moodUntil = t + s; wake(); }, play,
-    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=32`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', mv: MOVE[id], hd: HEAD[id], ...o }); },
+    say(id, o = {}) { const ev = track(MOUTH[id]); return api.speak(`${audio}${id}-1.mp3?v=34`, ev, ev.at(-1)[0] + .12, { feel: MOOD[id] || 'calm', mv: MOVE[id], hd: HEAD[id], ...o }); },
     /** Plays src (or nothing) while the mouth follows ev, a list of [seconds, sound]. Resolves to false if something else was said meanwhile. */
     async speak(src, ev, end, { muted = false, loud = '', each, feel = 'calm', mv, hd } = {}) {
       const me = ++turn; sound.pause(); let heard = false; if (src) { sound.src = src; sound.muted = muted; heard = await sound.play().then(() => true, () => false); } if (me !== turn) return false; const t0 = performance.now();
