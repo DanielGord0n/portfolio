@@ -1,5 +1,5 @@
 // The five projects on the home page. Each scene is the real one from its own page, and it starts when you reach it.
-import { garble } from './garble.js?v=38'; import { slide } from './slide.js?v=38'; import { traffic } from './traffic.js?v=38'; import { SEQUENCES } from './sequences.js?v=38';
+import { garble } from './garble.js?v=39'; import { slide } from './slide.js?v=39'; import { traffic } from './traffic.js?v=39'; import { SEQUENCES } from './sequences.js?v=39';
 const $ = (q) => document.querySelector(q), still = matchMedia('(prefers-reduced-motion: reduce)').matches, calm = still || navigator.connection?.saveData, light = matchMedia('(prefers-color-scheme: light)'), wide = matchMedia('(min-width: 901px)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* in(): you can see it. out(): you can't any more. */
 const watch = (el, go, out = () => {}, margin = '-12% 0px') => new IntersectionObserver((l) => (l.at(-1).isIntersecting ? go() : out()), { rootMargin: margin }).observe(el);
@@ -12,13 +12,13 @@ const point = (el, f) => fine && el.addEventListener('pointermove', (e) => { con
     if (wide || now - from < 9000) raf = requestAnimationFrame(tick); };
   const wake = () => { if (!raf && on && city && !dead) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   // the picture is there first; the city is built in small steps once the page is up and you're within a screen of it
-  const build = async () => { if (calm || dead || cv) return; cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); box.append(cv); try { const m = await import('./toronto.js?v=38'), data = await m.read('/media/toronto-1.bin.gz'); await document.fonts.load('600 40px Familjen'); city = await m.toronto(cv, data, !wide, 'TellTours'); new ResizeObserver(() => { city.size(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }).observe(cv); wake(); } catch { dead = true; cv.remove(); } };
+  const build = async () => { if (calm || dead || cv) return; cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); box.append(cv); try { const m = await import('./toronto.js?v=39'), data = await m.read('/media/toronto-1.bin.gz'); await document.fonts.load('600 40px Familjen'); city = await m.toronto(cv, data, !wide, 'TellTours'); new ResizeObserver(() => { city.size(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }).observe(cv); wake(); } catch { dead = true; cv.remove(); } };
   const begin = () => setTimeout(() => watch(el, build, undefined, '110% 0px'), 500); document.readyState === 'complete' ? begin() : addEventListener('load', begin);
   watch(el, () => { on = true; from = performance.now(); if (film.offsetParent && !calm) { if (!film.src) { const n = light.matches ? 'ride-light' : 'ride'; film.src = `/media/${n}.${film.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4'}`; } film.play().catch(() => {}); }
     wake(); }, () => { on = false; film.pause(); }, '20% 0px');
   film.poster = light.matches ? '/media/ride-light-poster.webp' : '/media/ride-poster.webp'; point(el, (u) => { x = u; }); el.addEventListener('pointerleave', () => { x = null; }); addEventListener('scroll', () => { from = performance.now(); wake(); }, { passive: true }); light.addEventListener('change', wake);
 }
-{ let there = false; watch($('.scene.gp'), () => { if (!there) { there = true; import('./map.js?v=38'); } }, undefined, '40% 0px'); } // Guidepoint
+{ let there = false; watch($('.scene.gp'), () => { if (!there) { there = true; import('./map.js?v=39'); } }, undefined, '40% 0px'); } // Guidepoint
 { // MCG: the passage comes out of the file code, and goes back when you leave
   const el = $('.mcg'), w = garble(el.querySelector('.pic'), 'We close at four on Fridays.', el.querySelector('.cap')); let timer = 0;
   if (still) w.to(1); else watch(el, () => { clearTimeout(timer); timer = setTimeout(() => w.to(1), 900); }, () => { clearTimeout(timer); w.to(0); }, '-22% 0px');

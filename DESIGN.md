@@ -19,7 +19,7 @@ Get to the point, then impress. The first screen of every page says what it is, 
 - Each page loads only its own scene. The words and a still picture come first; the 3D replaces the still when it's ready.
   Phones get fewer buildings and pixels. When frames come late the scene draws fewer pixels, then falls back to the still.
 - On phones nothing sits on top of the scene: what it is first, then the controls, then the picture they change.
-- Phones get a picture of the pins instead of the live wall. Questions work with or without 3D.
+- Phones get the live pin wall too, above the name. A still picture of it stands in until it draws, and stays if frames come late. Questions work with or without 3D.
 - Everything fits 1280 x 650 and up. Never show footage larger than its source.
 - No fake dashboards, gauges, terminals, numbered labels, small capital labels, tag pills or rows of equal cards.
 - Nothing moves by itself for more than five seconds without a pause button. Anything you drag can also be done with a slider, button or keys.
@@ -41,7 +41,7 @@ First person, plain, short, no em dashes. Say only what is true and checked:
 ## Amber
 
 Amber (`--lamp`, `--live` for text) means something is live, or that you can play with it: the story button, sliders, the message box,
-the answer the model picked, a word being spoken, the wall where you press it. Nothing else is amber. Links and the current page stay in the text colour.
+the answer the model picked, a word being spoken, the wall where you press it, and the contact band that ends every page. Nothing else is amber. Links and the current page stay in the text colour.
 
 ## One scene per project
 
@@ -58,4 +58,4 @@ All three 3D scenes get their context from `site/js/gl.js`. It returns null when
 
 ## Full-width scenes
 
-Each project page has one or two dark, full-width scenes under its first screen, in large type, and each fits one screen at 1280 by 650. You do something and the picture changes: break the loop and brush the files (WellnessLiving), find the made-up sentence in an example story I wrote (TellTours), take processors away (math), read the file properly (MCG), drag the line (Guidepoint). Keep prose to two or three sentences beside them. Long detail goes in a `<details>` or after the scene. Experience draws each job as wide as it was long.
+Each project page has one or two dark, full-width scenes under its first screen, in large type, and each fits one screen at 1280 by 650. You do something and the picture changes: break the loop and brush the files (WellnessLiving), find the made-up sentence in an example story I wrote (TellTours), take processors away or race the two search orders (math), read the file properly or follow one question through every step (MCG), drag the line (Guidepoint). Keep prose to two or three sentences beside them. Long detail goes in a `<details>` or after the scene. Experience draws each job as wide as it was long.

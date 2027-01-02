@@ -1,6 +1,6 @@
 // A wall of metal pins. Each pin is one number from a height map (media/wall/shapes.png); moving the numbers moves the pins.
 // Two more squares, live0 and live1, are filled by the demos. Plain WebGL2, no library. Draws only while something moves.
-import { webgl2 } from './gl.js?v=38';
+import { webgl2 } from './gl.js?v=39';
 export const N = 144;
 export const SHAPES = ['logo', 'telltours', 'guidepoint', 'recivity', 'avatars', 'records', 'cloud', 'bird', 'pill', 'medal', 'palette', 'house', 'crown', 'browser', 'boat', 'file', 'live0', 'live1'];
 const LIVE = SHAPES.length - 2;
@@ -139,7 +139,7 @@ export async function wall(cv, { src, still = false, onslow, solo = false, fill 
   const FOV = .42;
   let less = 1; // drops when frames come late
   const size = () => {
-    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, small ? 1.75 : 1.5) * less; W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, small ? 2.2 : 1.5) * less; W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
     if (!r.width) return; tall = solo || r.width < 901; const asp = W / H;
     const viewH = solo ? (fill ? 172 / asp : Math.max(172 / asp, Math.min(172, 172 * wide / asp))) : tall ? Math.max(168 / asp, 313) : Math.max(152, 292 / asp); dist = viewH / 2 / Math.tan(FOV / 2);
     gw = Math.ceil(viewH * asp * (tall ? 1.35 : 1.22)) + 14; gh = Math.ceil(viewH * (tall ? 1.35 : 1.22)) + 22;

@@ -12,3 +12,7 @@
 .exact>details>div{padding:.2em 0 2.4em}.paper .exact>details>div>:is(p,ul){max-width:44em}.exact>details>div>:first-child{margin-top:0}
 @media(max-width:900px){.paper .two{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(12,minmax(0,1fr))}.tiles li{height:22px}.tiles .new{grid-column:span 4;height:92px}.tiles .new b{font-size:3.6rem}.tiles li:nth-child(44){grid-column:1/span 4}.cores{display:flex;flex-direction:column}.cores .say{display:contents}.cores .say>*{margin-inline:var(--pad)!important}.cores .dial{order:1;margin-top:14px}.cores .field{order:2}.paper .cores .say p{order:3;margin-top:4px}.field{height:40svh;margin:18px 0 18px}.dial{display:block}.picks{justify-content:space-between;margin-top:6px}}
 @media(scripting:none){.field,.dial{display:none}}
+
+/* The two orders, raced */
+.made .lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}.made .lead h2{flex:1 1 14em}.heat{display:grid;gap:8px;margin-top:4vh}.heat p{font-weight:600;font-size:clamp(1.0625rem,1.35vw,1.35rem);margin:0}.heat canvas{display:block;width:100%;height:clamp(66px,12vh,120px);margin-bottom:12px}.paper .made .said{margin-top:2px;min-height:1.5em;color:var(--dim);font-size:clamp(1.0625rem,1.35vw,1.35rem)}
+@media(max-width:900px){.made .race{width:100%}.made .lead h2{flex-basis:100%}.paper .made .said{min-height:3em}}@media(scripting:none){.heat,.race,.made .said{display:none}}

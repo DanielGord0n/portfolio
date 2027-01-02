@@ -2,7 +2,7 @@
 // The first line of a page is its settings, as JSON. Run: node tools/pages.mjs
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { SEQUENCES } from '../site/js/sequences.js';
-const V = 38, SITE = 'https://danielgordon.vercel.app', at = (p) => new URL(`../${p}`, import.meta.url), text = (p) => readFileSync(at(p), 'utf8');
+const V = 39, SITE = 'https://danielgordon.vercel.app', at = (p) => new URL(`../${p}`, import.meta.url), text = (p) => readFileSync(at(p), 'utf8');
 const logo = text('pages/_logo.svg'), person = text('pages/_person.html');
 const seqs = SEQUENCES.map(({ name, rows }) => `  <h3>${name}</h3>\n<details class="raw"><summary>Show as text</summary><button type="button" class="txt copy" hidden>Copy</button><pre tabindex="0" aria-label="${name}, four rows">${rows.map((r, i) => `${'ABCD'[i]} ${r}`).join('\n')}</pre></details>`).join('\n');
 const paper = `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@type': 'TechArticle', headline: 'The first base sequences BS(45,44), BS(46,45) and BS(47,46)', url: `${SITE}/base-sequences`, datePublished: '2026-12-29', inLanguage: 'en-CA', image: `${SITE}/media/og-2027-02.jpg`, author: { '@type': 'Person', '@id': `${SITE}/#daniel`, name: 'Daniel Gordon', url: `${SITE}/` }, about: ['Base sequences', 'Combinatorics', 'High-performance computing'], citation: ['https://arxiv.org/abs/2506.20296', 'https://arxiv.org/abs/1003.1454'], isBasedOn: 'https://github.com/DanielGord0n/base-sequence-search' })}\n</script>`;
