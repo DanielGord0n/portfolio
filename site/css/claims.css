@@ -1,4 +1,4 @@
-/* TellTours: the story that went wrong, as big as the screen. Pick the sentence you don't believe. */
+/* TellTours: a story with one made-up sentence, as big as the screen. Pick the sentence you don't believe. */
 .claims{padding:clamp(64px,11vh,120px) var(--pad) clamp(56px,9vh,110px)}
 .ask{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 clamp(28px,5vw,90px);align-items:end}.ask h2{font-size:clamp(1.5rem,2.1vw,2.3rem);line-height:1.14;max-width:25em}
 .claims .do{display:flex;align-items:center;justify-content:flex-end;gap:12px 26px}.claims .do p{font-weight:600;font-size:clamp(1.1rem,1.4vw,1.4rem);line-height:1.3;max-width:23em}.claims .do .btn{flex:none;min-width:8.6em;text-align:center}
@@ -15,6 +15,6 @@
 .ride{background:#0b3426;color:#eef2f0;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(28px,6vw,110px);overflow:hidden}
 .how{padding:clamp(56px,11vh,120px) 0;align-self:center}.how h2{font-size:clamp(2rem,min(4.3vw,8.4vh),5rem);line-height:1.02}.how p{font-size:clamp(1.1rem,1.4vw,1.4rem);line-height:1.45;max-width:34em;margin-top:1.3em;color:#cfe0d8}.how p+p{margin-top:.8em}
 .ride .phone{justify-self:center;align-self:center;padding:5vh 0;text-align:center}.ride .phone video{height:min(86svh,820px);margin:auto}.ride figcaption{color:#cfe0d8;text-align:left}.ride .vid{color:#fff}
-@media(max-width:900px){.claims{padding-top:48px}.ask{display:block}.claims .do{display:block;margin-top:14px}.claims .do p{min-height:3.9em}.claims .do .btn{margin-top:4px}.tale{line-height:1.17;letter-spacing:-.025em}.after{grid-template-columns:1fr}.after div+div{margin-top:1em}.claims .own div{display:block;border:0}.claims .own input{width:100%;border-bottom:3px solid var(--live)}.claims .own .btn{margin:14px 0 0}.ride{grid-template-columns:minmax(0,1fr)}.how{padding-bottom:12px}.ride .phone video{height:auto;width:min(74vw,300px)}}
+@media(max-width:900px){.claims{padding-top:48px}.ask{display:block}.claims .do{display:block;margin-top:14px}.claims .do p{min-height:2.6em}.claims .do .btn{margin-top:14px}.tale{line-height:1.17;letter-spacing:-.025em}.after{grid-template-columns:1fr}.after div+div{margin-top:1em}.claims .own div{display:block;border:0}.claims .own input{width:100%;border-bottom:3px solid var(--live)}.claims .own .btn{margin:14px 0 0}.ride{grid-template-columns:minmax(0,1fr)}.how{padding-bottom:12px}.ride .phone video{height:auto;width:min(74vw,300px)}}
 @media(scripting:none){.claims .do,.claims .own{display:none}}
 .phone video{display:block;width:auto;aspect-ratio:600/1304;border-radius:28px;background:#000;box-shadow:0 0 0 6px #0b0e0c,0 0 0 7px #56625b}figcaption{margin-top:16px;font-size:1rem}.vid{font-size:1rem;padding:6px 0;margin-left:8px}

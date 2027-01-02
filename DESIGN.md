@@ -58,4 +58,4 @@ All three 3D scenes get their context from `site/js/gl.js`. It returns null when
 
 ## Full-width scenes
 
-Each project page has one or two dark, full-width scenes under its first screen, in large type, and each fits one screen at 1280 by 650. You do something and the picture changes: break the loop and brush the files (WellnessLiving), find the made-up sentence (TellTours), take processors away (math), read the file properly (MCG), drag the line (Guidepoint). Keep prose to two or three sentences beside them. Long detail goes in a `<details>` or after the scene. Experience draws each job as wide as it was long.
+Each project page has one or two dark, full-width scenes under its first screen, in large type, and each fits one screen at 1280 by 650. You do something and the picture changes: break the loop and brush the files (WellnessLiving), find the made-up sentence in an example story I wrote (TellTours), take processors away (math), read the file properly (MCG), drag the line (Guidepoint). Keep prose to two or three sentences beside them. Long detail goes in a `<details>` or after the scene. Experience draws each job as wide as it was long.
