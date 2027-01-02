@@ -110,7 +110,8 @@ export const NOTES = [
   "page": "/mcg",
   "from": "this page",
   "q": "How does this work?",
-  "a": "I’m a 3D copy of Daniel, made from photos. I answer from short notes about my work, and the voice is a computer’s."
+  "a": "You’re not talking to the real me. The answers come from short notes about my work, and the voice is a computer’s.",
+  "film": false
  },
  {
   "id": "hi",
