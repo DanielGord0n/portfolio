@@ -1,7 +1,7 @@
 // The home page's opening and the MCG page: a 3D me answers questions out loud. A small model in this browser finds which of my notes answers yours.
-import { NOTES } from './notes.js?v=33';
-import { SAID, DUNNO } from './said.js?v=33';
-import { timing, guess } from './speech.js?v=33';
+import { NOTES } from './notes.js?v=34';
+import { SAID, DUNNO } from './said.js?v=34';
+import { timing, guess, sounds } from './speech.js?v=34';
 const $ = (q) => document.querySelector(q), el = (t, x = '') => Object.assign(document.createElement(t), { textContent: x });
 const stage = $('.talk'), box = $('.talk .pic'), home = document.body.classList.contains('home'), asked = $('.asked'), reply = $('.reply'), more = $('.onto'), hint = $('.own .note'), own = $('#ask'), quiet = $('.quiet'), picks = [...document.querySelectorAll('.picks button')];
 
@@ -10,7 +10,7 @@ let p = null, behind = home; // on the home page the pins are in front of me unt
 stage.addEventListener('ask', () => { behind = false; p?.hold(false); });
 (async () => {
   document.readyState === 'complete' || await new Promise((r) => addEventListener('load', r)); if (navigator.connection?.saveData) return stage.dispatchEvent(new Event('nome'));
-  try { const { person } = await import('./person.js?v=33'), q = person(box); await q.ready; q.hold(behind); p = q; stage.classList.add('live'); stage.dispatchEvent(new CustomEvent('me', { detail: q })); if (!home) q.feel('smile', 2.2); q.canvas.addEventListener('webglcontextlost', () => { p = null; stage.classList.remove('live'); }); } catch { stage.dispatchEvent(new Event('nome')); stage.classList.remove('live'); box.querySelector('canvas')?.remove(); }
+  try { const { person } = await import('./person.js?v=34'), q = person(box); await q.ready; q.hold(behind); p = q; stage.classList.add('live'); stage.dispatchEvent(new CustomEvent('me', { detail: q })); if (!home) q.feel('smile', 2.2); q.canvas.addEventListener('webglcontextlost', () => { p = null; stage.classList.remove('live'); }); } catch { stage.dispatchEvent(new Event('nome')); stage.classList.remove('live'); box.querySelector('canvas')?.remove(); }
 })();
 stage.addEventListener('pointermove', (e) => p?.look(e.clientX, e.clientY), { passive: true });
 const lookAt = (n) => { const r = n.getBoundingClientRect(); p?.look(r.left + r.width / 2, r.top); };
@@ -32,27 +32,43 @@ const tell = async (question, note, what, run) => {
   }
   if (me !== turn) return; spans.forEach((s) => s.classList.add('said')); stage.classList.remove('talking');
 };
-const say = (id, question) => { const note = NOTES.find((n) => n.id === id), key = note ? id : 'dunno'; return tell(question, note, { text: note ? note.a : DUNNO, ...SAID[key], src: `/audio/mcg/${key}-1.mp3?v=33` }, (q, o) => q.say(key, o)); };
+// the sounds of each word, from when it starts to when the next one does
+const mouth = (text, { t, loud }) => text.split(' ').flatMap((w, i) => { const k = [...sounds(w)], to = Math.min(t[i + 1] ?? loud.length / 25, t[i] + k.length * .13); return [...k.map((x, j) => [t[i] + (to - t[i]) * j / k.length, x]), ...(/[.?!]$/.test(w) ? [[to, '_']] : [])]; });
+const say = (id, question) => { const note = NOTES.find((n) => n.id === id), key = note ? id : 'dunno'; return tell(question, note, { text: note ? note.a : DUNNO, ...SAID[key], src: `/audio/mcg/${key}-1.mp3?v=34` }, (q, o) => (note?.film === false ? q.speak(`/audio/mcg/${key}-1.mp3?v=34`, mouth(note.a, SAID[key]), SAID[key].loud.length / 25, { ...o, feel: 'warm' }) : q.say(key, o))); };
 picks.forEach((b) => b.addEventListener('click', () => { own.value = ''; say(b.dataset.id, b.textContent); }));
 quiet.addEventListener('click', () => { muted = !muted; alone.muted = muted; if (p) p.sound.muted = muted; quiet.textContent = muted ? 'Turn sound on' : 'Turn sound off'; });
 
 /* Your own question. If the server can answer in its own words, it does. If not, a small model here finds the recorded note that fits; it loads the first time you click into the box. */
-let worker = null, ready = false, waiting = '', last = 0, server = null, url = '';
+let worker = null, ready = false, waiting = '', last = 0, server = null, url = '', google = true, own_ = null, ownReady = false, fails = 0; const past = [];
 const explain = (written) => document.querySelectorAll('.how :is(.local, .written)').forEach((n) => { n.hidden = n.classList.contains('written') !== written; });
-const online = () => (server ??= fetch('/api/ask').then((r) => (r.ok ? r.json() : {})).then((o) => !!o.on, () => false).then((on) => { if (on) { hint.textContent = 'Google’s Gemini writes the answer. Please don’t type anything private.'; explain(true); } return on; }));
-const post = (o) => fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o), signal: AbortSignal.timeout(16000) }).then((r) => { if (!r.ok) throw Error(r.status); return r; });
+const ASK = 'Google’s Gemini writes the answer. Please don’t type anything private.';
+const online = () => (server ??= fetch('/api/ask').then((r) => (r.ok ? r.json() : {})).then((o) => { google = !!o.voice; return !!o.on; }, () => false).then((on) => { if (on) { hint.textContent = ASK; explain(true); if (!google) fetchOwn(); } return on; }));
+const post = (o) => fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o), signal: AbortSignal.timeout(16000) }).then((r) => { if (!r.ok) throw Object.assign(Error(r.status), { status: r.status }); return r; });
+// Google's free voice has run out: get the one that runs in this browser. Until it's here, and on phones, the answer is shown without sound.
+const fetchOwn = () => { own_ ??= import('./own.js?v=34').then(async (m) => { if (!m.canOwn()) throw Error('small'); await m.load((k) => { if (!stage.classList.contains('talking')) hint.textContent = `Loading a voice, ${Math.round(k * 100)}%`; }); ownReady = true; hint.textContent = ASK; return m; }); own_.catch((e) => { if (e.message !== 'small') own_ = null; hint.textContent = 'The voice has run out for today, so this answer is text.'; }); return own_; };
+const voice = async (o) => {
+  if (google) try { return await (await post({ answer: o.answer, sig: o.sig })).arrayBuffer(); } catch (e) { if (e.status === 429) google = false; }
+  const m = fetchOwn(); if (!ownReady) return null; return (await m).speak(o.answer).catch(() => null);
+};
 const FROM = { '/about': 'About', '/guidepoint': 'Guidepoint', '/telltours': 'TellTours', '/wellnessliving': 'WellnessLiving', '/base-sequences': 'Math research', '/experience': 'Experience', '/mcg': 'MCG' };
 const write = async (q) => {
   const me = ++turn; p?.hush(); p?.feel('think', 12); stage.classList.remove('talking'); stage.classList.add('asking'); asked.textContent = q; reply.textContent = 'One second.'; more.hidden = true;
-  const o = await (await post({ q })).json(); if (me !== turn) return; if (!o.answer) return say('dunno', q);
-  const wav = await post({ answer: o.answer, sig: o.sig }).then((r) => r.arrayBuffer()).catch(() => null); if (me !== turn) return;
+  const o = await (await post({ q, prev: past.slice(-2) })).json(); if (me !== turn) return; if (!o.answer) return say('dunno', q);
+  past.push({ q, answer: o.answer, sig: o.sig }); const wav = await voice(o).catch(() => null); if (me !== turn) return;
   const s = wav ? timing(wav, o.answer) : guess(o.answer), note = o.page === '/#contact' ? { id: 'mail', page: o.page } : { page: o.page, from: FROM[o.page] }; URL.revokeObjectURL(url); url = wav ? URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })) : '';
   await tell(q, note, { text: o.answer, ...s, src: url }, (x, k) => x.speak(url, s.ev, s.end, { ...k, feel: 'warm' }));
 };
 const local = () => { const q = own.value.trim(); if (!q) return; start(); p?.feel('think', 8); if (!ready) { waiting = q; return; } waiting = ''; worker.postMessage([++last, q]); };
-const send = async () => { const q = own.value.trim(); if (!q) return own.focus(); if (await online()) { try { return await write(q); } catch { server = Promise.resolve(false); explain(false); hint.textContent = 'Using my short notes for now.'; } } local(); };
+// Phones only let a sound start from a tap. The answer comes seconds after it, so a moment of silence plays now and keeps the player open.
+const HUSH = `data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0Ya${'A'.repeat(218)}`, unlock = () => { const a = p ? p.sound : alone; if (a.dataset.open || !a.paused) return; a.src = HUSH; a.muted = muted; a.play().then(() => { a.dataset.open = 1; }, () => {}); };
+const same = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, '');
+const send = async () => {
+  const q = own.value.trim(); if (!q) return own.focus(); const known = NOTES.find((n) => same(n.q) === same(q)); if (known) return say(known.id, q); // already recorded
+  unlock();
+  if (await online()) { try { const r = await write(q); fails = 0; return r; } catch { server = ++fails > 2 ? Promise.resolve(false) : null; explain(false); hint.textContent = 'Using my short notes for now.'; } } local(); // the next question asks the server again whether it's on
+};
 const start = () => {
-  if (worker) return; hint.textContent = 'Loading the model'; worker = new Worker('/js/asker.js?v=33', { type: 'module' });
+  if (worker) return; hint.textContent = 'Loading the model'; worker = new Worker('/js/asker.js?v=34', { type: 'module' });
   worker.onmessage = ({ data: [kind, a, id] }) => {
     if (kind === 'load') hint.textContent = `Loading the model, ${Math.round(a * 100)}%`;
     else if (kind === 'ready') { ready = true; hint.textContent = 'The model runs in your browser, so your question stays with you.'; if (waiting) local(); }

@@ -1,6 +1,6 @@
 // A floor of metal pins seen from the side. Each person stands somewhere on it, and the pins around them rise with how well they fit the question.
 // Plain WebGL2. Where that can't run, the same floor is drawn once per change on a 2D canvas.
-import { webgl2 } from './gl.js?v=33';
+import { webgl2 } from './gl.js?v=34';
 const VERT = `#version 300 es
 precision highp float; precision highp sampler2D;
 layout(location=0) in vec3 v; layout(location=1) in vec3 n; uniform sampler2D field; uniform mat4 vp; uniform vec2 grid;

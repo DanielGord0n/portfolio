@@ -1,5 +1,5 @@
 // Guidepoint: ask an invented film studio a question. The floor rises under whoever can answer, and stays flat when nobody can.
-import { rise } from './rise.js?v=33'; import { PEOPLE, SAID, LINE } from './people.js?v=33';
+import { rise } from './rise.js?v=34'; import { PEOPLE, SAID, LINE } from './people.js?v=34';
 const $ = (q) => document.querySelector(q), el = (t, x = '', c = '') => Object.assign(document.createElement(t), { textContent: x, className: c });
 const box = $('.floor'), form = $('.asks'), own = $('#own'), says = $('.found'), note = $('.gp .note'), aim = el('p', '', 'tag aim'), plain = note?.textContent, still = matchMedia('(prefers-reduced-motion: reduce)').matches, tall = matchMedia('(max-width:900px)').matches;
 const WIDE = [['History', 'Soldiers', 'Law', 'Police', 'Money'], ['Music', 'Buildings', 'Machines', 'Medicine', 'Space'], ['Kitchen', 'Farm', 'Animals', 'Sea', 'Sport']], TALL = [['History', 'Law', 'Police'], ['Soldiers', 'Money', 'Space'], ['Music', 'Machines', 'Medicine'], ['Buildings', 'Animals', 'Sport'], ['Kitchen', 'Farm', 'Sea']];
@@ -18,7 +18,7 @@ const show = (q, ask, s) => {
 // On a phone the answer sits under the floor, so bring both into view when someone asks
 const reveal = () => { if (tall) says.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }); };
 let worker = null, ready = false, sent = false, asked = 0, wants = null; const send = () => { if (ready && wants) worker.postMessage([++asked, wants]); };
-const start = () => { if (worker) return; note.classList.add('busy'); note.textContent = 'Loading the model, 11 MB.'; worker = new Worker('/js/finder.js?v=33', { type: 'module' });
+const start = () => { if (worker) return; note.classList.add('busy'); note.textContent = 'Loading the model, 11 MB.'; worker = new Worker('/js/finder.js?v=34', { type: 'module' });
   worker.onmessage = ({ data: [k, a, b, c] }) => { if (k === 'load') note.textContent = `Loading the model, ${Math.round(a * 100)}% of 11 MB.`; else if (k === 'ready') { ready = true; note.classList.remove('busy'); note.textContent = `Nothing you type leaves your browser. ${plain}`; send(); } else if (k === 'fail') { note.textContent = 'The model didn’t load. Press “Ask” to try again.'; worker.terminate(); worker = null; } else if (a === asked) { show(wants, b, c); if (sent) reveal(); sent = false; } };
   worker.onerror = () => { note.textContent = 'This browser can’t run the model. The questions below it still work.'; }; };
 const pick = (q) => { document.querySelectorAll('.try button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === q))); };

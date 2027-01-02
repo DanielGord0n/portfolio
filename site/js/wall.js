@@ -1,6 +1,6 @@
 // A wall of metal pins. Each pin is one number from a height map (media/wall/shapes.png); moving the numbers moves the pins.
 // Two more squares, live0 and live1, are filled by the demos. Plain WebGL2, no library. Draws only while something moves.
-import { webgl2 } from './gl.js?v=33';
+import { webgl2 } from './gl.js?v=34';
 export const N = 144;
 export const SHAPES = ['logo', 'telltours', 'guidepoint', 'recivity', 'avatars', 'records', 'cloud', 'bird', 'pill', 'medal', 'palette', 'house', 'crown', 'browser', 'boat', 'file', 'live0', 'live1'];
 const LIVE = SHAPES.length - 2;
