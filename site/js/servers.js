@@ -25,7 +25,3 @@ for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => { d
 const tell = () => { hour.ariaValueText = `${Math.round(hour.value / STEPS * 24)} o’clock, ${num(t.value(+hour.value))} searches coming in`; }; tell();
 hour.addEventListener('input', () => { t.point((+hour.value + .5) / STEPS); tell(); }); hour.addEventListener('keydown', (e) => { const by = { ArrowUp: .4, ArrowDown: -.4 }[e.key]; if (!by) return; e.preventDefault(); t.nudge(+hour.value, by); back.hidden = false; tell(); }); hour.addEventListener('focus', () => t.point((+hour.value + .5) / STEPS)); hour.addEventListener('blur', () => t.point(null));
 document.body.classList.add('ready');
-
-/* The deadlock: let one of the two go first, and the queue clears */
-const knot = document.querySelector('.knot'), untie = knot.querySelector('.untie'), [first, second] = knot.querySelectorAll('.loop span'); knot.querySelectorAll('.pile li').forEach((n, i) => n.style.setProperty('--i', i));
-untie.addEventListener('click', () => { const on = knot.classList.toggle('free'); first.textContent = on ? 'Starting more servers' : 'Waiting for the new servers'; second.textContent = on ? 'Working through the queue' : 'Waiting for KEDA'; untie.textContent = on ? 'Bring the loop back' : 'Break the loop'; knot.querySelector('.do p').textContent = on ? 'Now KEDA doesn’t wait. It starts servers, and the queue clears.' : 'Each one is waiting for the other.'; });

@@ -1,4 +1,4 @@
-{"title": "WellnessLiving, by Daniel Gordon", "description": "How I put an internal AI app into production on AWS and worked out why the company’s search servers had stopped scaling. Draw your own traffic and see the problem.", "class": "yardpage", "js": ["servers"], "css": ["servers"], "nav": "work", "next": ["/base-sequences", "Math research", "Three new base sequences"]}
+{"title": "WellnessLiving, by Daniel Gordon", "description": "How I put an internal AI app into production on AWS and worked out why the company’s search servers had stopped scaling. Draw your own traffic and see the problem.", "class": "yardpage", "js": ["servers","knot","files"], "css": ["servers","yard"], "nav": "work", "next": ["/base-sequences", "Math research", "Three new base sequences"]}
 <main id="main">
 <section class="day pic">
 <div class="top"><h1>WellnessLiving</h1><p>I was a DevOps and cloud intern in 2026. I put an internal AI app into production on AWS, and worked out why the company’s search servers had stopped scaling.</p></div>
@@ -8,11 +8,16 @@
 <label class="hide" for="hour">Traffic, by time of day. Left and right move along the day, up and down change how much comes in.</label><input class="hour hide" id="hour" type="range" min="0" max="119" value="40">
 <noscript><p>The chart needs JavaScript.</p></noscript>
 </section>
-<article class="story">
-<section class="knot"><p class="big">A search queue had grown to nine times the limit that should have started more servers, but none had started.</p><div class="pile"><ol aria-label="The queue, nine times as long as the limit"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><p><b>The limit</b><span class="long">Nine times the limit</span></p></div>
-<div class="loop"><p><b>KEDA</b><span>Waiting for the new servers</span></p><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M14 48C60 8 140 8 180 42M184 22v24h-24"/><path class="back" d="M186 102C140 142 60 142 20 108M16 128v-24h24"/></svg><p><b>The new servers</b><span>Waiting for KEDA</span></p></div>
-<div class="do"><button type="button" class="btn live untie">Break the loop</button><p aria-live="polite">Each one is waiting for the other.</p></div>
-<div class="cols"><p>KEDA is the autoscaler that adds servers as the queue grows. It was waiting for the new servers, and the new servers were waiting for it. That’s called a deadlock, and no new servers could start.</p><p>I found the deadlock while we were comparing two AI DevOps tools on real incidents, across eight AWS accounts.</p></div></section>
-<section class="lead app"><h2>The app I put into production</h2><div><p>It was only a prototype when I got it. I wrote its AWS setup as code in Terraform: the containers, the database, the load balancer and who is allowed to do what.</p><p>Then I rebuilt how it gets released, and fixed five faults in how the release pipeline signs in to AWS. Changes now go live without anyone releasing them by hand, which the project had never had before.</p><p>I also checked 455 storage buckets with Python, then set up 151,892 stored files so AWS moves each one to cheaper storage when it isn’t being used. That took four days, with no incidents.</p></div></section>
+<section class="knot" aria-labelledby="stuck">
+<div class="ring" aria-hidden="true"><div class="letters"></div><p class="deep"><b>9×</b><span>the limit</span></p></div>
+<div class="tale"><h2 id="stuck">The search queue grew to nine times its limit, and no new servers started.</h2>
+<p>KEDA, the tool that adds servers, was waiting for the new servers. The new servers were waiting for KEDA. That’s called a deadlock. I found it while we were comparing two AI DevOps tools on real incidents, across eight AWS accounts.</p>
+<div class="do"><button type="button" class="btn live untie">Break the loop</button><p aria-live="polite"></p></div></div>
+</section>
+<section class="files" aria-labelledby="count"><div class="say"><h2 id="count">151,892 files</h2><p>Each dot is one of them. I set them all up so that AWS moves a file to cheaper storage when nobody opens it, after checking 455 storage buckets with Python. It took four days, with no incidents.</p></div>
+<div class="dots"><canvas aria-hidden="true"></canvas></div>
+<div class="brush"><p>Run over the dots to open some files, then watch them go back. Which ones are in use is made up.</p><button type="button" class="btn live many">Open a thousand</button><p class="key" aria-hidden="true"><span>In use</span><span>Unopened for a while</span><span>Cheapest</span></p></div>
+</section>
+<article class="story"><section class="lead app"><p class="big">The AI app was only a prototype when I got it. Now new versions go live without anyone releasing them by hand.</p><div><p>I wrote its whole AWS setup as code in Terraform: the containers, the database, the load balancer and who is allowed to do what.</p><p>Then I rebuilt how it gets released, and fixed five faults in how the release pipeline signs in to AWS. It was the project’s first fully automated release.</p></div></section>
 </article>
 </main>
