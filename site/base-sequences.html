@@ -22,7 +22,9 @@
 <link rel="stylesheet" href="/css/site.css?v=32">
 <link rel="stylesheet" href="/css/rows.css?v=32">
 <link rel="stylesheet" href="/css/zero.css?v=32">
+<link rel="stylesheet" href="/css/cores.css?v=32">
 <script type="module" src="/js/zero.js?v=32"></script>
+<script type="module" src="/js/cores.js?v=32"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":"The first base sequences BS(45,44), BS(46,45) and BS(47,46)","url":"https://danielgordon.vercel.app/base-sequences","datePublished":"2026-12-29","inLanguage":"en-CA","image":"https://danielgordon.vercel.app/media/og-2027-02.jpg","author":{"@type":"Person","@id":"https://danielgordon.vercel.app/#daniel","name":"Daniel Gordon","url":"https://danielgordon.vercel.app/"},"about":["Base sequences","Combinatorics","High-performance computing"],"citation":["https://arxiv.org/abs/2506.20296","https://arxiv.org/abs/1003.1454"],"isBasedOn":"https://github.com/DanielGord0n/base-sequence-search"}
@@ -39,43 +41,21 @@
   <div class="tie"><p class="verdict" aria-live="polite">Drag the amber copy sideways.</p><div class="bars" aria-hidden="true"><p><span>Same sign</span><i></i><b></b></p><p><span>Different</span><i></i><b></b></p></div>
   <div class="keys"><label class="shift"><span>Move the copy</span><input type="range" min="1" max="44" value="7" class="by"></label><button type="button" class="txt back" hidden>Put the signs back</button><div class="which" role="group" aria-label="Which sequence"></div></div></div>
   </section>
-<div class="text">
-  <h2>What a base sequence is</h2>
-  <p>Take four rows of plus and minus signs, slide a copy along under each, and count the pairs that match and the pairs that don’t. In a base sequence the two counts tie wherever you stop. That’s rare, and it’s useful: rows like these are used to build Hadamard matrices, which turn up in error&#8209;correcting codes.</p>
-  <p>The name BS(45,44) gives the lengths of the rows. In exact terms, BS(n+1,n) is four rows of +1 and −1, called A, B, C and D. A and B have n+1 entries; C and D have n. Take any shift from 1 to n. Multiply each entry by the one that many places further along its row, and add up the products across all four rows. For a base sequence, the total is zero at every shift.</p>
-  <p>The base sequence conjecture says that BS(n+1,n) exists for every n. No proof is known, so each length has to be settled by finding an example. </p>
-
-  <h2>What was known, and what is new</h2>
-  <ol class="line"><li style="--n:1"><b>Up to 38</b><span>Earlier work, completed by Đoković in 2010 (<a href="https://arxiv.org/abs/1003.1454">arXiv:1003.1454</a>)</span></li><li style="--n:2"><b>39, 40</b><span>Known before 2025, as cited by Wang and Zhu</span></li><li style="--n:3"><b>41, 42, 43</b><span>Wang and Zhu, 2025 (<a href="https://arxiv.org/abs/2506.20296">arXiv:2506.20296</a>)</span></li><li style="--n:3" class="new"><b>44, 45, 46</b><span>Gordon and Kotsireas, October 2026</span></li></ol>
-  <p>The paper, with Ilias Kotsireas, is submitted and not peer reviewed yet.</p>
-  <p>Base sequences also exist at some much greater lengths, where they can be built from other known sequences. The new ones extend the unbroken run from n = 43 to n = 46.</p>
-  <div class="table" tabindex="0" role="region" aria-label="The three new sequences">
-  <table class="stack">
-    <thead><tr><th scope="col">Sequence</th><th scope="col">Row sums</th><th scope="col">Found</th><th scope="col">Cluster</th><th scope="col">Time into the job</th></tr></thead>
-    <tbody>
-      <tr><td>BS(45,44)</td><td data-n="Row sums">−9, −9, 0, 4</td><td data-n="Found">1 October 2026</td><td data-n="Cluster">Rorqual</td><td data-n="Time into the job">4.1 hours</td></tr>
-      <tr><td>BS(46,45)</td><td data-n="Row sums">−2, 12, 3, 5</td><td data-n="Found">3 October 2026</td><td data-n="Cluster">Fir</td><td data-n="Time into the job">10.9 hours</td></tr>
-      <tr><td>BS(47,46)</td><td data-n="Row sums">−1, −5, 4, 12</td><td data-n="Found">14 October 2026</td><td data-n="Cluster">Fir</td><td data-n="Time into the job">8.3 hours</td></tr>
-    </tbody>
-  </table>
-  </div>
-
-  <h2>How the search works</h2>
-  <p>The mathematics comes from Wang and Zhu and from Đoković and Kotsireas. My C++ search adds a way to pick which candidates to visit first and when to give up on one. It used more than two million core&#8209;hours on four clusters, with about 7,700 cores running at the busiest point.</p>
-  <ul>
-    <li>It builds the shorter pair, C and D, first, and keeps only pairs that pass the known necessary conditions. Many pairs are the same one reversed, swapped or with its signs flipped. Skipping those repeats cuts the work by up to 29 times.</li>
-    <li>A and B have to cancel whatever C and D leave over, so it scores each C and D pair by how much that is. Pairs with little left over are far more likely to work, so they go first. That made the search 7 to 10 times faster.</li>
-    <li>It tries to complete each pair exactly, with a budget of two million search steps. A pair that runs out is recorded as unresolved, not ruled out.</li>
-  </ul>
-
-  <h2>What didn’t work</h2>
-  <p>I first tried simulated annealing, which improves a random guess bit by bit, and moved to the exact search. I also ported the inner part of the search to a GPU. I set a target speed before testing it on an H100, a data&#8209;centre GPU. It was too slow, so I dropped it.</p>
-
-  <h2>What AI did</h2>
-  <p>An AI agent, Anthropic’s Claude Code, ran the daily routine. It read the finished jobs, checked any hit with a separate program, sent out more, and kept a log for me to review. A model from OpenAI proposed ways to prune the search. Each one was tested against small cases that can be searched completely before it was used.</p>
-
-  <h2>The sequences</h2>
-  <!-- sequences -->
+<section class="cores" aria-labelledby="size">
+<div class="say"><h2 id="size"><span class="span">11 days</span> on <span class="num">7,700 cores</span></h2><p>The search took more than two million hours of processor time. That’s 11 days’ work for 7,700 cores, which is about the most it ran on at once. There’s a square for each. Take some away and see how long the same work would last.</p></div>
+<div class="field"><canvas aria-hidden="true"></canvas></div>
+<div class="dial"><label><span>Cores</span><input type="range" min="0" max="1000" value="1000" aria-label="How many processor cores do the work"></label><div class="picks" role="group" aria-label="Examples"><button type="button" data-n="1">One core</button><button type="button" data-n="8">A laptop</button><button type="button" data-n="7700" aria-pressed="true">The clusters</button></div></div>
+<noscript><p>On one core it would take more than 228 years.</p></noscript>
+</section>
+<section class="run" aria-labelledby="run"><h2 id="run">Every length up to 43 had been found. We added 44, 45 and 46.</h2>
+<ol class="tiles" aria-label="Lengths with a known base sequence, 1 to 46"><li><b>1</b></li><li><b>2</b></li><li><b>3</b></li><li><b>4</b></li><li><b>5</b></li><li><b>6</b></li><li><b>7</b></li><li><b>8</b></li><li><b>9</b></li><li><b>10</b></li><li><b>11</b></li><li><b>12</b></li><li><b>13</b></li><li><b>14</b></li><li><b>15</b></li><li><b>16</b></li><li><b>17</b></li><li><b>18</b></li><li><b>19</b></li><li><b>20</b></li><li><b>21</b></li><li><b>22</b></li><li><b>23</b></li><li><b>24</b></li><li><b>25</b></li><li><b>26</b></li><li><b>27</b></li><li><b>28</b></li><li><b>29</b></li><li><b>30</b></li><li><b>31</b></li><li><b>32</b></li><li><b>33</b></li><li><b>34</b></li><li><b>35</b></li><li><b>36</b></li><li><b>37</b></li><li><b>38</b></li><li><b>39</b></li><li><b>40</b></li><li><b>41</b></li><li><b>42</b></li><li><b>43</b></li><li class=new><b>44</b></li><li class=new><b>45</b></li><li class=new><b>46</b></li></ol>
+<div class="two"><p>The base sequence conjecture says there’s one at every length. Nobody has proved it, so each length has to be settled by finding an example. They’re useful, too: rows like these are used to build Hadamard matrices, which turn up in error&#8209;correcting codes.</p><p>I worked with Ilias Kotsireas. Our paper is submitted and not peer reviewed yet. Base sequences also exist at some much greater lengths, where they can be built from other known sequences. Ours extend the unbroken run.</p></div></section>
+<section class="made" aria-labelledby="made"><h2 id="made">Searching in the right order made it 7 to 10 times faster.</h2>
+<div class="two"><p>My C++ search builds two of the four rows first, and scores each pair by how much the other two would have to cancel. It starts with the pairs that leave the least. Many pairs are the same one flipped or reversed, and skipping those cut the work by up to 29 times.</p><p>I started with simulated annealing, which improves a random guess bit by bit, and moved on to an exact search. I also tried a GPU. I set a target speed before testing it on an H100, a data&#8209;centre GPU. It was too slow, so I dropped it.</p>
+<p>Claude Code, Anthropic’s AI agent, ran the daily routine. It read the finished jobs, checked any hit with a separate program, sent out more and kept a log for me to review.</p><p>A model from OpenAI proposed ways to rule candidates out early. I used one only after it passed on small cases that can be searched completely.</p></div></section>
+<section class="exact" aria-label="For mathematicians"><h2>For mathematicians</h2>
+<details><summary>The exact definition</summary><div><p>The name BS(45,44) gives the lengths of the rows. In exact terms, BS(n+1,n) is four rows of +1 and −1, called A, B, C and D. A and B have n+1 entries; C and D have n. Take any shift from 1 to n. Multiply each entry by the one that many places further along its row, and add up the products across all four rows. For a base sequence, the total is zero at every shift.</p></div></details>
+<details><summary>The three sequences</summary><div><!-- sequences -->
   <h3>BS(45,44)</h3>
 <details class="raw"><summary>Show as text</summary><button type="button" class="txt copy" hidden>Copy</button><pre tabindex="0" aria-label="BS(45,44), four rows">A ++++-+------+---+-+-+-+++-+----++--+----++---
 B +++-----+--+-++---+--+----+-+-+--+-++--++---+
@@ -90,10 +70,25 @@ D ++++++---+-+-+-++--+--+-+++-+--+-++-+-+--+-++</pre></details>
 <details class="raw"><summary>Show as text</summary><button type="button" class="txt copy" hidden>Copy</button><pre tabindex="0" aria-label="BS(47,46), four rows">A ++++--+---+-+--+-+-+-+-++++-+--+--+++---++----+
 B ++++++----+++-++--++--+---+--+-++-+-+-----+----
 C ++++--+-+------++-+--++--+++-+-+-+++--++--++++
-D +++++-++-+++----++-+-++--+--++++-+--++-+-+++++</pre></details>  <!-- end -->
-
-  <h2>Check one yourself</h2>
-  <p>Save this as a file, paste in four rows from above, and run it with Python 3. It prints True if every total is zero.</p>
+D +++++-++-+++----++-+-++--+--++++-+--++-+-+++++</pre></details>  <!-- end --></div></details>
+<details><summary>When and where each was found</summary><div><div class="table" tabindex="0" role="region" aria-label="The three new sequences">
+  <table class="stack">
+    <thead><tr><th scope="col">Sequence</th><th scope="col">Row sums</th><th scope="col">Found</th><th scope="col">Cluster</th><th scope="col">Time into the job</th></tr></thead>
+    <tbody>
+      <tr><td>BS(45,44)</td><td data-n="Row sums">−9, −9, 0, 4</td><td data-n="Found">1 October 2026</td><td data-n="Cluster">Rorqual</td><td data-n="Time into the job">4.1 hours</td></tr>
+      <tr><td>BS(46,45)</td><td data-n="Row sums">−2, 12, 3, 5</td><td data-n="Found">3 October 2026</td><td data-n="Cluster">Fir</td><td data-n="Time into the job">10.9 hours</td></tr>
+      <tr><td>BS(47,46)</td><td data-n="Row sums">−1, −5, 4, 12</td><td data-n="Found">14 October 2026</td><td data-n="Cluster">Fir</td><td data-n="Time into the job">8.3 hours</td></tr>
+    </tbody>
+  </table>
+  </div></div></details>
+<details><summary>How the search works</summary><div><p>The mathematics comes from Wang and Zhu and from Đoković and Kotsireas. My C++ search adds a way to pick which candidates to visit first and when to give up on one. It used more than two million core&#8209;hours on four clusters, with about 7,700 cores running at the busiest point.</p>
+  <ul>
+    <li>It builds the shorter pair, C and D, first, and keeps only pairs that pass the known necessary conditions. Many pairs are the same one reversed, swapped or with its signs flipped. Skipping those repeats cuts the work by up to 29 times.</li>
+    <li>A and B have to cancel whatever C and D leave over, so it scores each C and D pair by how much that is. Pairs with little left over are far more likely to work, so they go first. That made the search 7 to 10 times faster.</li>
+    <li>It tries to complete each pair exactly, with a budget of two million search steps. A pair that runs out is recorded as unresolved, not ruled out.</li>
+  </ul></div></details>
+<details><summary>Who found the earlier ones</summary><div><p>Lengths up to 38 come from earlier work, completed by Đoković in 2010 (<a href="https://arxiv.org/abs/1003.1454">arXiv:1003.1454</a>). 39 and 40 were known before 2025, as cited by Wang and Zhu. Wang and Zhu found 41, 42 and 43 in 2025 (<a href="https://arxiv.org/abs/2506.20296">arXiv:2506.20296</a>).</p></div></details>
+<details><summary>Check one yourself</summary><div><p>Save this as a file, paste in four rows from “The three sequences”, and run it with Python 3. It prints True if every total is zero.</p>
 <details class="raw"><summary>Show the program</summary><button type="button" class="txt copy" hidden>Copy</button><pre tabindex="0" aria-label="Python program that checks a base sequence">rows = """
 paste the four rows here, without the letters
 """.split()
@@ -102,13 +97,10 @@ def total(s):
     return sum(1 if r[i] == r[i + s] else -1
                for r in rows for i in range(len(r) - s))
 
-print(all(total(s) == 0 for s in range(1, len(rows[0]))))</pre></details>
-
-  <h2>Code and citation</h2>
-  <p>The solver, job lists and solution files are in <a href="https://github.com/DanielGord0n/base-sequence-search">base-sequence-search on GitHub</a>, under the MIT licence. To cite the result:</p>
+print(all(total(s) == 0 for s in range(1, len(rows[0]))))</pre></details></div></details>
+<details><summary>Code and citation</summary><div><p>The solver, job lists and solution files are in <a href="https://github.com/DanielGord0n/base-sequence-search">base-sequence-search on GitHub</a>, under the MIT licence. To cite the result:</p>
   <p>D. Gordon and I. Kotsireas, “New base sequences BS(45,44), BS(46,45) and BS(47,46): an update to the base sequence conjecture”, manuscript, 2026.</p>
-  <p>The searches ran on clusters of the Digital Research Alliance of Canada, with support from the BC DRI Group, Calcul Québec and Compute Ontario.</p>
-</div>
+  <p>The searches ran on clusters of the Digital Research Alliance of Canada, with support from the BC DRI Group, Calcul Québec and Compute Ontario.</p></div></details></section>
 </main>
 <nav aria-label="Next project"><a class="next" href="/telltours"><span>Next project</span><b>TellTours</b><span>AI tour guide app I co‑founded</span></a></nav>
 <footer class="end" id="contact"><h2>Get in touch</h2><a class="mail" href="mailto:gordondan2@gmail.com">gordondan2@gmail.com</a><p class="links"><a href="https://www.linkedin.com/in/daniel-gordon2/">LinkedIn</a><a href="https://github.com/DanielGord0n">GitHub</a><a href="/Daniel_Gordon_Resume.pdf">Resume</a><a href="https://dgdevs.com">DG Devs</a></p></footer>
