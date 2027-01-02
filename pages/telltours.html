@@ -1,0 +1,28 @@
+{"title":"TellTours, by Daniel Gordon","description":"How I build TellTours, an app that tells you the stories of the places you walk past, and how it catches made-up facts.","class":"walkpage","js":["walk","facts"],"css":["walk","claims"],"nav":"work","next":["/guidepoint","Guidepoint","AI tools for the company’s own teams"]}
+<main id="main">
+<section class="view">
+<picture class="pic still"><source media="(max-width:900px) and (prefers-color-scheme:light)" srcset="/media/harbour-small-light-1.webp"><source media="(max-width:900px)" srcset="/media/harbour-small-dark-1.webp"><source media="(prefers-color-scheme:light)" srcset="/media/harbour-light-1.webp"><img src="/media/harbour-dark-1.webp" alt="Toronto from the lake. The name TellTours fills the sky behind the CN Tower." width="1920" height="1080" fetchpriority="high"></picture>
+<canvas class="city" aria-hidden="true"></canvas><div class="scrim"></div>
+<div class="front"><h1>TellTours</h1>
+<ol class="beats">
+<li class="on"><p>An app I co&#8209;founded that talks to you about the places you walk past. I work on the app, the servers and the AI that writes the stories. The app speaks nine languages and is in beta on iPhone and Android.</p><div class="go"><a class="btn" href="https://telltours.com">Visit telltours.com</a><button class="txt filmgo" type="button">Watch the film</button></div></li>
+<li><h2>Antenna</h2><p>The antenna arrived by air. A Sikorsky Skycrane helicopter named Olga flew it up in 36 sections, which saved months of construction.</p><div class="gist">TellTours is an app I co&#8209;founded that talks to you about the places you walk past.</div></li>
+<li><h2>Glass floor</h2><p>Since 1994, a glass floor 342 metres up has let visitors look straight down.</p><div class="gist">TellTours is an app I co&#8209;founded that talks to you about the places you walk past.</div></li>
+<li><h2>EdgeWalk</h2><p>Since 2011, the EdgeWalk has let people walk around the outside of the main pod, 356 metres above the ground, clipped to a rail overhead.</p><div class="gist">TellTours is an app I co&#8209;founded that talks to you about the places you walk past.</div></li>
+</ol>
+<div class="stops"><button class="btn live tour" type="button">Hear the CN Tower’s story</button><button type="button" aria-pressed="true">Skyline</button><button type="button" aria-pressed="false">Antenna</button><button type="button" aria-pressed="false">Glass floor</button><button type="button" aria-pressed="false">EdgeWalk</button><label class="hour"><span>Day</span><input type="range" min="0" max="100" aria-label="Time of day, from morning to night"><span>Night</span></label><a class="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div></div>
+</section>
+<section class="claims" id="story" aria-labelledby="wrong">
+<div class="ask"><h2 id="wrong">One of these sentences is made up. Which one?</h2>
+<div class="do"><p aria-live="polite">Pick the one you don’t believe. I wrote this story as an example.</p><button type="button" class="btn live run">Just check it</button></div></div>
+<p class="tale">Work on the CN Tower began in 1973, and it opened in 1976. It took 1,850 people and 74,000 tonnes of concrete to build. It stands 553.3 metres tall. For 32 years it held the record for the tallest freestanding structure in the world.</p>
+<p class="src"><b>The source:</b> <span>The CN Tower stands 553.3 metres tall, opened in 1976 after construction that began in 1973, and held the record for the tallest freestanding structure in the world for 32 years, until 2007.</span></p>
+<div class="after"><div><p>The model is told to use only the article it’s given, and it still makes things up. So code checks every sentence and cuts the ones that don’t match. On 376 stories that a phone had written, it cut 6.5% of the sentences.</p></div>
+<div><p>It only compares words, so “The CN Tower stands 1976 metres tall” gets through. When a story goes wrong, I turn it into a test that our server code has to pass before every release.</p></div></div>
+<form class="own"><label for="own">Now write one the check won’t catch</label><div><input id="own" autocomplete="off" maxlength="90" placeholder="The CN Tower is 600 metres tall."><button class="btn live" type="submit">Check it</button></div><output for="own" aria-live="polite">The rules here are the app’s own, shortened to fit this page.</output></form>
+</section>
+<section class="ride" aria-labelledby="walks"><div class="how"><h2 id="walks">You walk. It looks up what’s beside you, writes the story, checks it, and starts talking as you get there.</h2>
+<p>If it can’t find a source, it says nothing. For Toronto and Las Vegas we built our own library of more than 13,000 facts, and each one keeps the passage it came from.</p><p>Usually the phone writes the story itself, with Apple’s model or Gemini Nano. If it can’t, one of our servers does.</p></div>
+<figure class="phone"><video muted loop playsinline preload="none" width="600" height="1304" poster="/media/ride-poster.webp" aria-label="Screen recording of TellTours: the map follows a bike ride past the Colosseum and each place’s story starts as it comes up."></video><figcaption>The app on a test ride in Rome <button type="button" class="vid">Play</button></figcaption></figure></section>
+<dialog class="cinema" aria-label="The TellTours film"><button type="button" class="btn shut">Close</button></dialog>
+</main>

@@ -1,0 +1,24 @@
+/* One screen: the city behind, everything you need to know in front */
+.view{position:relative;height:100vh;height:max(100svh,560px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.view:active{cursor:grabbing}.view p{user-select:text;-webkit-user-select:text}.nocity .view{cursor:auto}
+.still,.city,.scrim{position:absolute;inset:0;width:100%;height:100%}.still img{width:100%;height:100%;object-fit:cover;display:block}.city{opacity:0}.city.on{opacity:1;transition:opacity .5s}
+.scrim{background:radial-gradient(ellipse 50vw 380px at 14% 100%,color-mix(in srgb,var(--bg) 93%,#0000) 62%,#0000),linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,#0000) 0,color-mix(in srgb,var(--bg) 46%,#0000) 48px,#0000 84px),linear-gradient(0deg,var(--bg) 44px,color-mix(in srgb,var(--bg) 78%,#0000) 140px,color-mix(in srgb,var(--bg) 58%,#0000) 260px,#0000 400px);pointer-events:none}
+.front{position:absolute;inset:auto 0 0;padding:0 var(--pad) clamp(8px,1.6vh,18px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 40px;align-items:end}
+.front h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.beats{list-style:none;padding:0;display:grid}.beats li{grid-area:1/1;align-self:end;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}.beats li.on{opacity:1;visibility:visible;transition:opacity .4s}
+.beats h2{font-size:clamp(2.2rem,min(3.4vw,7vh),3.8rem)}.beats p{font-size:clamp(1.05rem,min(1.35vw,2.6vh),1.4rem);line-height:1.4;margin-top:.5em}.beats .go{margin-top:.9em}
+.telling .beats span{opacity:.5;transition:opacity .15s,color .15s}.telling .beats .said{opacity:1;color:var(--live)}
+.stops{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(16px,1.9vw,28px);margin-top:2.4vh;border-top:2px solid var(--line)}.stops button{font:500 1.0625rem/1.4 Familjen,sans-serif;background:none;border:0;border-top:4px solid #0000;margin-top:-3px;color:var(--ink);cursor:pointer;padding:11px 0;min-height:48px}.stops [aria-pressed=true]{border-top-color:var(--accent);color:var(--accent);font-weight:600}.stops [aria-pressed]:hover{color:var(--accent)}.stops .tour{font-weight:600;min-width:15.2em;text-align:center;margin:12px 0;padding:11px 20px;border:0;color:var(--on-live)}
+.hour{display:flex;align-items:center;gap:10px;margin-left:auto;font-weight:500}.hour input{width:min(9vw,150px)}
+.osm{font-size:.8125rem;color:var(--dim);padding:8px 0}
+.cinema{border:0;padding:0;background:none;color:var(--ink);margin:auto;width:min(1120px,92vw,150vh);max-width:none}.cinema::backdrop{background:#000d}.cinema video{display:block;width:100%;aspect-ratio:16/9;background:#000}.cinema .shut{margin-top:14px}
+/* Phones: what it is first, then the city with its places right under it. Nothing sits over anything. */
+@media(max-width:900px){.view{height:auto;cursor:auto;display:grid;grid-template-columns:minmax(0,1fr);padding:var(--bar) var(--pad) 14px}.front,.beats{display:contents}.beats li{grid-area:2/1;align-self:start}.beats p{font-size:1.0625rem;margin-top:.3em}
+.still,.city,.scrim{grid-area:1/1;position:relative;inset:auto;width:auto;height:44svh;min-height:270px;margin:0 calc(var(--pad)*-1) 12px}.city{width:100vw}.scrim{background:none}
+.stops{grid-row:4;gap:0 min(3.6vw,26px);margin:0;border:0}.stops button{font-size:min(3.9vw,1.05rem)}.stops [aria-pressed]{border-top:0;border-bottom:4px solid #0000;margin:0}.stops [aria-pressed=true]{border-bottom-color:var(--accent)}.stops .tour{order:-3;flex-basis:100%;margin:10px 0 2px}.hour{margin:0;order:-2;flex-basis:100%;padding-top:6px}.hour input{flex:1;width:auto}.osm{font-size:.75rem;margin-left:auto}.stops::before{content:'';flex-basis:100%;order:1}.osm{order:3}}
+.nocity .city{display:none}.nocity .hour{visibility:visible!important}body:not(.up) .hour{visibility:hidden}
+@media(scripting:none){.hour,.stops button,.filmgo,.play,.own,.vid{display:none!important}}
+/* The story */
+@media(max-width:960px) and (max-height:480px) and (orientation:landscape){.still,.city,.scrim{height:72svh}}
+.beats p{max-width:38em}
+@media(max-width:900px){.walkpage .bar{animation:none}}
+.gist{margin-top:.7em;font-size:1.0625rem;line-height:1.4;opacity:.82}@media(max-width:900px){.gist{font-size:1rem;margin-top:.5em}}

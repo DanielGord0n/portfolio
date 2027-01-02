@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-CA" data-page="telltours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TellTours, by Daniel Gordon</title>
+<meta name="description" content="How I build TellTours, an app that tells you the stories of the places you walk past, and how it catches made-up facts.">
+<link rel="canonical" href="https://danielgordon.vercel.app/telltours">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#10242f">
+<meta name="theme-color" content="#d3dfe4" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TellTours, by Daniel Gordon">
+<meta property="og:description" content="How I build TellTours, an app that tells you the stories of the places you walk past, and how it catches made-up facts.">
+<meta property="og:url" content="https://danielgordon.vercel.app/telltours">
+<meta property="og:image" content="https://danielgordon.vercel.app/media/og-2027-03.jpg">
+<meta property="og:image:alt" content="Daniel Gordon, AI engineer near Toronto.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/familjen-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=40">
+<link rel="stylesheet" href="/css/walk.css?v=40">
+<link rel="stylesheet" href="/css/claims.css?v=40">
+<script type="module" src="/js/walk.js?v=40"></script>
+<script type="module" src="/js/facts.js?v=40"></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="walkpage">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><a class="mark" href="/" aria-label="Daniel Gordon, home page"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838 473"><path fill="currentColor" fill-rule="evenodd" d="M627.0 467.9C582.2 463.0 545.0 448.0 511.0 421.0C488.7 403.3 455.2 365.0 462.1 365.0C468.6 365.0 495.6 347.9 509.0 335.3C514.0 330.6 518.2 326.9 518.4 327.1C518.5 327.3 521.3 331.1 524.5 335.5C549.1 369.2 581.7 390.1 621.0 397.4C674.6 407.3 725.5 393.8 759.8 360.6L768.0 352.6L768.0 313.8L768.0 275.0L698.5 275.0L629.0 275.0L629.0 240.5L629.0 206.0L731.5 206.0L834.0 206.0L834.0 294.6L834.0 383.2L826.1 392.4C789.7 434.6 747.9 457.9 693.0 466.5C680.6 468.5 639.9 469.3 627.0 467.9ZM4.8 460.2C4.5 458.0 4.6 26.3 4.9 11.8L5.0 7.0L89.8 7.0C196.0 7.0 209.9 8.1 243.4 19.0C283.6 32.1 328.2 63.4 350.4 93.9C355.9 101.4 355.9 101.8 351.8 103.2C339.9 107.3 315.6 123.6 304.5 134.9C298.5 141.1 298.1 141.1 294.3 135.8C281.7 118.2 252.7 96.9 230.0 88.4C204.2 78.6 197.3 77.9 131.2 77.3L74.0 76.8L74.0 235.5L74.0 394.1L131.8 393.7L189.5 393.4L201.0 390.8C238.5 382.3 269.3 362.6 292.4 332.2C295.0 328.8 297.4 326.0 297.8 326.0C298.2 326.0 301.9 329.4 306.0 333.6C316.5 344.2 330.8 354.7 342.8 360.5C348.4 363.2 353.0 365.7 353.0 366.0C353.0 367.7 338.0 386.0 328.2 396.2C289.3 436.5 244.3 457.4 186.6 462.0C179.2 462.6 137.7 463.0 89.5 463.0L5.2 463.0L4.8 460.2ZM389.0 353.5C299.5 338.8 257.1 235.4 310.9 163.2C359.2 98.4 457.6 98.7 506.5 163.9C557.7 232.0 521.6 329.8 437.2 351.6C425.0 354.8 402.2 355.7 389.0 353.5ZM393.5 295.8C393.8 295.6 395.8 289.3 397.9 281.9C405.1 257.4 428.9 174.5 429.5 171.8L430.2 169.0L419.8 169.0L409.3 169.0L406.2 179.8C403.8 187.8 376.4 284.0 373.2 295.3C372.8 297.0 373.5 297.1 382.9 296.7C388.5 296.5 393.2 296.1 393.5 295.8ZM359.7 266.5C365.6 262.4 363.7 258.2 349.0 243.5L338.1 232.5L350.2 220.3C363.8 206.6 365.0 204.0 359.6 199.3C354.5 194.9 352.9 195.8 338.1 210.6C315.4 233.4 315.4 231.3 338.0 254.3C352.4 268.9 354.5 270.1 359.7 266.5ZM478.6 252.9C487.0 244.5 494.4 236.4 495.1 234.7C496.9 230.3 495.0 227.6 478.6 211.2C462.7 195.4 461.2 194.6 455.9 199.9C451.0 204.8 451.7 206.4 464.9 220.1L476.9 232.5L468.6 241.0C451.8 258.4 450.6 260.6 455.5 265.5C460.2 270.3 462.0 269.4 478.6 252.9ZM511.0 135.4C500.0 124.2 481.2 111.4 466.7 105.3C462.2 103.4 458.4 101.7 458.2 101.5C457.3 100.7 475.0 80.3 485.2 70.4C532.5 24.6 582.5 4.4 648.0 4.6C711.1 4.8 755.5 21.6 799.0 61.8L805.5 67.8L803.4 70.1C791.8 83.2 759.5 119.7 758.8 120.5C758.3 121.0 756.3 119.8 753.7 117.4C724.0 89.1 691.7 76.6 648.5 76.6C598.2 76.5 557.7 94.2 526.8 129.6C516.4 141.6 516.9 141.4 511.0 135.4Z"/></svg><span>Daniel Gordon</span></a><nav aria-label="Main"><a href="/#work" aria-current="true">Work</a><a href="/experience">Experience</a><a href="/about">About</a><a href="#contact">Contact</a></nav></header>
+<main id="main">
+<section class="view">
+<picture class="pic still"><source media="(max-width:900px) and (prefers-color-scheme:light)" srcset="/media/harbour-small-light-1.webp"><source media="(max-width:900px)" srcset="/media/harbour-small-dark-1.webp"><source media="(prefers-color-scheme:light)" srcset="/media/harbour-light-1.webp"><img src="/media/harbour-dark-1.webp" alt="Toronto from the lake. The name TellTours fills the sky behind the CN Tower." width="1920" height="1080" fetchpriority="high"></picture>
+<canvas class="city" aria-hidden="true"></canvas><div class="scrim"></div>
+<div class="front"><h1>TellTours</h1>
+<ol class="beats">
+<li class="on"><p>An app I co&#8209;founded that talks to you about the places you walk past. I work on the app, the servers and the AI that writes the stories. The app speaks nine languages and is in beta on iPhone and Android.</p><div class="go"><a class="btn" href="https://telltours.com">Visit telltours.com</a><button class="txt filmgo" type="button">Watch the film</button></div></li>
+<li><h2>Antenna</h2><p>The antenna arrived by air. A Sikorsky Skycrane helicopter named Olga flew it up in 36 sections, which saved months of construction.</p><div class="gist">TellTours is an app I co&#8209;founded that talks to you about the places you walk past.</div></li>
+<li><h2>Glass floor</h2><p>Since 1994, a glass floor 342 metres up has let visitors look straight down.</p><div class="gist">TellTours is an app I co&#8209;founded that talks to you about the places you walk past.</div></li>
+<li><h2>EdgeWalk</h2><p>Since 2011, the EdgeWalk has let people walk around the outside of the main pod, 356 metres above the ground, clipped to a rail overhead.</p><div class="gist">TellTours is an app I co&#8209;founded that talks to you about the places you walk past.</div></li>
+</ol>
+<div class="stops"><button class="btn live tour" type="button">Hear the CN Tower’s story</button><button type="button" aria-pressed="true">Skyline</button><button type="button" aria-pressed="false">Antenna</button><button type="button" aria-pressed="false">Glass floor</button><button type="button" aria-pressed="false">EdgeWalk</button><label class="hour"><span>Day</span><input type="range" min="0" max="100" aria-label="Time of day, from morning to night"><span>Night</span></label><a class="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div></div>
+</section>
+<section class="claims" id="story" aria-labelledby="wrong">
+<div class="ask"><h2 id="wrong">One of these sentences is made up. Which one?</h2>
+<div class="do"><p aria-live="polite">Pick the one you don’t believe. I wrote this story as an example.</p><button type="button" class="btn live run">Just check it</button></div></div>
+<p class="tale">Work on the CN Tower began in 1973, and it opened in 1976. It took 1,850 people and 74,000 tonnes of concrete to build. It stands 553.3 metres tall. For 32 years it held the record for the tallest freestanding structure in the world.</p>
+<p class="src"><b>The source:</b> <span>The CN Tower stands 553.3 metres tall, opened in 1976 after construction that began in 1973, and held the record for the tallest freestanding structure in the world for 32 years, until 2007.</span></p>
+<div class="after"><div><p>The model is told to use only the article it’s given, and it still makes things up. So code checks every sentence and cuts the ones that don’t match. On 376 stories that a phone had written, it cut 6.5% of the sentences.</p></div>
+<div><p>It only compares words, so “The CN Tower stands 1976 metres tall” gets through. When a story goes wrong, I turn it into a test that our server code has to pass before every release.</p></div></div>
+<form class="own"><label for="own">Now write one the check won’t catch</label><div><input id="own" autocomplete="off" maxlength="90" placeholder="The CN Tower is 600 metres tall."><button class="btn live" type="submit">Check it</button></div><output for="own" aria-live="polite">The rules here are the app’s own, shortened to fit this page.</output></form>
+</section>
+<section class="ride" aria-labelledby="walks"><div class="how"><h2 id="walks">You walk. It looks up what’s beside you, writes the story, checks it, and starts talking as you get there.</h2>
+<p>If it can’t find a source, it says nothing. For Toronto and Las Vegas we built our own library of more than 13,000 facts, and each one keeps the passage it came from.</p><p>Usually the phone writes the story itself, with Apple’s model or Gemini Nano. If it can’t, one of our servers does.</p></div>
+<figure class="phone"><video muted loop playsinline preload="none" width="600" height="1304" poster="/media/ride-poster.webp" aria-label="Screen recording of TellTours: the map follows a bike ride past the Colosseum and each place’s story starts as it comes up."></video><figcaption>The app on a test ride in Rome <button type="button" class="vid">Play</button></figcaption></figure></section>
+<dialog class="cinema" aria-label="The TellTours film"><button type="button" class="btn shut">Close</button></dialog>
+</main>
+<nav aria-label="Next project"><a class="next" href="/guidepoint"><span>Next project</span><b>Guidepoint</b><span>AI tools for the company’s own teams</span></a></nav>
+<footer class="end" id="contact"><h2>Get in touch</h2><a class="mail" href="mailto:gordondan2@gmail.com">gordondan2@gmail.com</a><p class="links"><a href="https://www.linkedin.com/in/daniel-gordon2/">LinkedIn</a><a href="https://github.com/DanielGord0n">GitHub</a><a href="/Daniel_Gordon_Resume.pdf">Resume</a><a href="https://dgdevs.com">DG Devs</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# film.sh id srcdir(mouth|warm) : mouth pictures + the recording -> one small film
+i=$1; ffmpeg -y -v error -framerate 25 -i out/mf/$i/%04d.webp -i /home/user/portfolio/site/audio/mcg/$i-1.mp3 -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -profile:v high -preset slow -crf ${CRF:-21} -g 25 -bf 2 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 80k -ac 1 -movflags +faststart out/films/say-$i-1.mp4; ls -la out/films/say-$i-1.mp4 | awk '{print $5,$9}'

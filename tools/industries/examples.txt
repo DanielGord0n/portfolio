@@ -1,0 +1,54 @@
+# Healthcare
+How are hospitals paying for robotic surgery?
+Which cancer drugs are doctors prescribing first?
+What do nurses think of the new patient monitors?
+Why are clinics changing their medical record vendor?
+How long does approval take for a new medical device?
+Are insurers covering weight loss injections?
+How do pharmacies choose a generic drug supplier?
+What is holding back gene therapy trials?
+# Technology
+How do companies choose a cloud provider?
+Why are software teams leaving this database?
+What do IT managers pay for cybersecurity tools?
+Are developers using AI coding assistants every day?
+How hard is it to switch data warehouse?
+Which chip makers supply AI data centres?
+What makes a company cancel a software subscription?
+How are phone makers using on-device AI?
+# Energy
+How fast are utilities building solar farms?
+What does it cost to run an offshore wind turbine?
+Why are oil producers drilling fewer wells?
+How long do grid batteries last?
+Are power companies planning new nuclear reactors?
+What is delaying transmission lines?
+How do refineries hedge the price of crude?
+Who buys renewable natural gas?
+# Financial services
+Why do small banks lose deposits?
+How do insurers price flood risk?
+What do wealth managers charge their clients?
+Are merchants switching payment processors?
+How do lenders decide who gets a mortgage?
+What makes a bank replace its core system?
+How are credit card companies handling defaults?
+Who uses private credit funds?
+# Industrials
+How long are lead times for machine parts?
+Why are factories buying welding robots?
+What do airlines pay for engine maintenance?
+How do builders choose a concrete supplier?
+Are trucking companies ordering new trailers?
+What causes downtime on a packaging line?
+How is steel demand changing for construction?
+Who supplies bearings to equipment makers?
+# Consumer
+Why are shoppers moving to store brands?
+How do restaurants set menu prices?
+What makes people return clothes they bought online?
+Are parents spending less on toys?
+Which snacks get the best shelf space in grocery stores?
+Why are skincare brands opening their own stores?
+How loyal are coffee drinkers to one chain?
+What do travellers want from a hotel?

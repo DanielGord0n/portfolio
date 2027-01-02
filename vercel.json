@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "site",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/projects", "destination": "/#work", "permanent": true },
+    { "source": "/showcase", "destination": "/#work", "permanent": true },
+    { "source": "/skills", "destination": "/about", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/resume", "destination": "/Daniel_Gordon_Resume.pdf", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(fonts|media|audio)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+  ]
+}

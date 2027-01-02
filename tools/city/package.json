@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mapbox/vector-tile": "^2.0.5",
+    "earcut": "^3.3.0",
+    "pbf": "^4.0.2"
+  }
+}

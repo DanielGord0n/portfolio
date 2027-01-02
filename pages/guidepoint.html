@@ -1,0 +1,15 @@
+{"title": "Guidepoint, AI products for its own teams", "description": "Daniel Gordon builds AI products for Guidepoint’s internal teams. Try a small decision model on a research question and set how sure it has to be.", "class": "gpage", "plain": true, "js": ["industry"], "nav": "work", "next": ["/mcg", "MCG", "A 3D person who answers website visitors"]}
+<main id="main">
+<section class="block intro"><h1>Guidepoint</h1><div><p class="lead"><b>Guidepoint puts investors, consultants and companies in touch with people who know an industry first&#8209;hand.</b> I’ve been an AI intern there since September 2026, building AI products for its own teams.</p>
+<p class="lead">I’ve finished two tools so far. They took over work a team was doing by hand.</p></div></section>
+<section class="block try" aria-labelledby="try"><h2 id="try">The tools are internal, so here’s a small example of the kind of model I use. Which industry is this question about?</h2>
+<form><label class="hide" for="q">Your question</label><textarea id="q" rows="1" maxlength="140" spellcheck="false" enterkeyhint="go">What makes a borrower refinance?</textarea><p class="small">I made this question up. Click it to write your own.</p></form>
+<ol class="odds"></ol><p class="verdict" aria-live="polite"></p>
+<div class="picks" role="group" aria-label="Questions to try"><button type="button">What do surgeons want from a new knee implant?</button><button type="button">Why are electricity prices rising near data centres?</button><button type="button">Is this a good idea?</button></div><p class="note small" aria-live="polite"></p></section>
+<section class="block sure" aria-labelledby="sure"><h2 id="sure">How sure should it be before it answers?</h2>
+<div class="set"><div><label for="line">At least <output class="at">50%</output></label><input id="line" type="range" min="15" max="90" step="1"></div><p class="says" aria-live="polite">It answers 19 of the 44 questions and gets none wrong. The other 25 go to a person.</p></div>
+<ul class="tests" tabindex="0" aria-label="The 44 test questions"></ul><p class="small">Grey: left for a person. Red: wrong. All 44 were written before the model saw any of them.</p></section>
+<section class="block two"><div><h2>How I work there</h2></div><div><p class="lead"><b>I sit down with a team that isn’t technical and choose with them what’s worth automating.</b> Then I build it, test it, and train them on it.</p>
+<p class="lead"><b>I mostly use decision models from Perplexity, OpenAI and Microsoft,</b> and I’ve used Gemini’s and Jev’s. They score a fixed list of answers instead of writing one, so you can see when they aren’t sure.</p>
+<p class="lead">The team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions.</p></div></section>
+</main>

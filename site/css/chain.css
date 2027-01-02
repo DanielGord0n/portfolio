@@ -1,0 +1,10 @@
+/* One question, from a visitor's voice to the answer. Everything can be read without playing it. */
+.chain{padding:clamp(44px,7vh,90px) var(--pad) 0}.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px}.chain h2{font-size:clamp(2.3rem,4.7vw,6.4rem);line-height:.96;letter-spacing:-.045em}
+.chain ol{list-style:none;margin:clamp(18px,3vh,36px) calc(var(--pad)*-1) 0;padding:0}.chain li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px clamp(24px,4vw,70px);align-items:center;padding:clamp(10px,1.7vh,20px) var(--pad);border-top:2px solid var(--line);transition:opacity .35s,background .35s}
+.chain li p{font-size:clamp(1.0625rem,1.3vw,1.3rem);line-height:1.35;color:var(--dim)}.wave{display:block;width:100%;height:clamp(60px,10vh,110px)}.type{font-weight:600;font-size:clamp(1.9rem,min(4.9vw,8.4vh),6rem);line-height:1;letter-spacing:-.045em}.type i{font-style:normal}
+.finds{display:grid;gap:.1em;font-weight:600;font-size:clamp(1.15rem,min(1.9vw,3.1vh),2rem);line-height:1.25;letter-spacing:-.02em}.finds span{opacity:.74;transition:opacity .3s}.finds .hit{opacity:1;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.16em}
+.chain.plays li{opacity:.28}.chain.plays li.now{opacity:1;background:var(--low)}.chain.plays li.past{opacity:1}.chain.plays li:not(.now,.past) .type i{opacity:0}.chain .now .type i{opacity:0}.chain .now .type i.in{opacity:1}.chain.plays li:not(.past) .finds .hit{opacity:.5;text-decoration-color:#0000}.chain.plays .now .finds .look,.chain.plays .now.got .finds .hit{opacity:1}.chain.plays .now.got .finds .hit{text-decoration-color:currentColor}
+.chain .now :is(.type,.wave),.chain .now.got .hit{color:var(--live)}
+.chain>.small{color:var(--dim);margin-top:16px;font-size:1rem}
+@media(max-width:900px){.chain li{grid-template-columns:1fr}.chain .run{width:100%}.type{font-size:min(9.6vw,3.4rem)}.wave{height:60px}}
+@media(scripting:none){.chain .run,.wave{display:none}}
