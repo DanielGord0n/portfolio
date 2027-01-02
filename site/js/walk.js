@@ -1,5 +1,5 @@
 // The TellTours page: Toronto in 3D behind one screen. It moves when you press a button or drag it, never from scrolling.
-import { read, toronto } from './toronto.js?v=37';
+import { read, toronto } from './toronto.js?v=38';
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, day = matchMedia('(prefers-color-scheme: light)');
 const SAID = [[0.12,0.39,0.93,1.47,1.68,2.37,2.52,3.2,3.88,4.71,5.17,5.55,5.93,6.15,6.38,6.61,6.83,7.52,7.85,8.18,8.57,8.74],[9.89,10.4,10.91,11.08,11.59,12.1,12.44,13.03,13.29,13.63,13.97,14.73,15.16,15.92],[16.77,17.04,17.46,17.88,18.16,18.79,19.07,19.34,19.83,20.18,20.67,20.95,21.44,21.59,21.79,22.05,22.31,22.51,22.87,23.18,23.38,23.74,24.18,24.34,24.45,24.72]]; // when each word of a stop is spoken in media/tower-story.mp3
 const view = $('.view'), cv = $('.city'), beats = $$('.beats li'), stops = $$('.stops [aria-pressed]'), tour = $('.tour'), hour = $('.hour input');
@@ -66,7 +66,7 @@ const lite = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
 const flatten = () => { cancelAnimationFrame(raf); raf = 0; c = null; trip = null; document.body.classList.add('nocity'); picture(); };
 const startCity = async () => {
   if (navigator.connection?.saveData) return flatten();
-  try { const data = await read('/media/toronto-1.bin.gz'); await document.fonts.load('600 40px Familjen'); c = toronto(cv, data, lite, 'TellTours'); } catch (e) { console.warn('The city needs WebGL2.', e); return flatten(); }
+  try { const data = await read('/media/toronto-1.bin.gz'); await document.fonts.load('600 40px Familjen'); c = await toronto(cv, data, lite, 'TellTours'); } catch (e) { console.warn('The city needs WebGL2.', e); return flatten(); }
   q = STOPS[at]; paint(); cv.classList.add('on'); document.body.classList.add('up'); new ResizeObserver(() => { c?.size(scale); wake(); }).observe(cv);
   new IntersectionObserver(([e]) => { seenNow = e.isIntersecting; wake(); }).observe(view); wake();
 };

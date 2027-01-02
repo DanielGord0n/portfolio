@@ -3,7 +3,7 @@
 ## Idea
 
 **Every project on this site is something you can use, not a picture of it.** You give the sorting model your own message, draw the traffic
-that broke the servers, slide the sequences to check the claim and walk around Toronto. The home page opens on Daniel's face in metal pins, which stay until someone asks a question. Then they sink and a 3D Daniel answers (Daniel’s choice, 2026-12-30).
+that broke the servers, slide the sequences to check the claim and walk around Toronto. The home page opens on Daniel's face in metal pins, and questions are answered in words and a voice beside it. No 3D face is shown until there is one Daniel likes; `site/js/face.js` turns one on, and the pins then sink to show it (Daniel’s choice of opening, 2026-12-30).
 
 Get to the point, then impress. The first screen of every page says what it is, what Daniel built and how it turned out.
 
@@ -19,7 +19,7 @@ Get to the point, then impress. The first screen of every page says what it is, 
 - Each page loads only its own scene. The words and a still picture come first; the 3D replaces the still when it's ready.
   Phones get fewer buildings and pixels. When frames come late the scene draws fewer pixels, then falls back to the still.
 - On phones nothing sits on top of the scene: what it is first, then the controls, then the picture they change.
-- Phones get a picture of the pins instead of the live wall. If 3D can't run, the still of Daniel takes its place and questions still work.
+- Phones get a picture of the pins instead of the live wall. Questions work with or without 3D.
 - Everything fits 1280 x 650 and up. Never show footage larger than its source.
 - No fake dashboards, gauges, terminals, numbered labels, small capital labels, tag pills or rows of equal cards.
 - Nothing moves by itself for more than five seconds without a pause button. Anything you drag can also be done with a slider, button or keys.
@@ -45,12 +45,12 @@ the answer the model picked, a word being spoken, the wall where you press it. N
 
 ## One scene per project
 
-No two pages share a layout: Toronto behind the words; a floor of metal pins that rises under whoever can answer; Daniel in 3D, standing behind a counter, answering; a chart with the queue hanging
+No two pages share a layout: Toronto behind the words; a floor of metal pins that rises under whoever can answer; Daniel’s photo behind a counter, answering; a chart with the queue hanging
 under it; four rows of signs across the full width. Made-up or simplified parts say so on the page.
 
 ## The home page
 
-Every project is one big scene at its own size, and no two share a composition. The name is part of the picture where it can be: TellTours stands in the sky behind the CN Tower, and MCG is a wall of raw file code that the words come out of. The 3D head is not on the home page until a visitor asks something. Words stay to two sentences and one link that says what you'll do there. Show the real thing (the app's own recording, the live demo), never a drawing of it. Nothing needs the scroll to be understood.
+Every project is one big scene at its own size, and no two share a composition. The name is part of the picture where it can be: TellTours stands in the sky behind the CN Tower, and MCG is a wall of raw file code that the words come out of. No 3D head is on the home page. Words stay to two sentences and one link that says what you'll do there. Show the real thing (the app's own recording, the live demo), never a drawing of it. Nothing needs the scroll to be understood.
 
 ## No graphics card
 

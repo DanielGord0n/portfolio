@@ -1,5 +1,6 @@
-// The home page's opening. A wall of metal pins makes my face, and when you ask me something the pins sink and the 3D me is standing there.
-import { wall, flat } from './wall.js?v=37';
+// The home page's opening. A wall of metal pins makes my face. If face.js names a face, the pins sink when you ask something and it's standing there.
+import { FACE } from './face.js?v=38';
+import { wall, flat } from './wall.js?v=38';
 const $ = (q) => document.querySelector(q), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const box = $('.wallbox'), hero = $('.hero'), me = $('.hero .pic'), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // where the pins' face goes, so it sits exactly where my real one will: tile point 71.8, 84.5 is the middle of my face
@@ -10,7 +11,7 @@ let w = null, sunk = false;
 const mine = new Promise((r) => { hero.addEventListener('me', (e) => r(e.detail), { once: true }); hero.addEventListener('nome', () => r(null), { once: true }); });
 hero.addEventListener('me', (e) => { if (hero.classList.contains('here')) e.detail.feel('smile', 2); });
 const sink = () => { w?.live(0, new Float32Array(144 * 144)); w?.show('live0'); };
-hero.addEventListener('ask', async () => {
+if (FACE) hero.addEventListener('ask', async () => {
   const p = await Promise.race([mine, wait(900)]); await me.querySelector(':scope>picture img').decode().catch(() => {});
   sink(); hero.classList.add('here'); if (still) return;
   hero.classList.add('comes'); await wait(700); p?.feel('smile', 2.6); await wait(850); hero.classList.remove('comes');
@@ -30,6 +31,6 @@ hero.addEventListener('pointermove', (e) => { if (!w || sunk) return; if (e.poin
 hero.addEventListener('pointerdown', (e) => { if (!w || sunk || busy(e)) return; w.up(); w.pen(...at(e)); w.drop(...at(e)); });
 for (const n of ['pointerup', 'pointercancel', 'pointerleave']) hero.addEventListener(n, () => w?.up());
 /* When I talk, the loud words send a ring out through the pins */
-hero.addEventListener('beat', () => { if (!w || sunk) return; const r = box.getBoundingClientRect(), m = me.getBoundingClientRect(); w.drop((m.left + m.width * .455 - r.left) / r.width, (m.top + m.height * .5 - r.top) / r.height); });
+hero.addEventListener('beat', () => { if (!FACE || !w || sunk) return; const r = box.getBoundingClientRect(), m = me.getBoundingClientRect(); w.drop((m.left + m.width * .455 - r.left) / r.width, (m.top + m.height * .5 - r.top) / r.height); });
 new IntersectionObserver(([e]) => { sunk = !e.isIntersecting; if (sunk) w?.leave(); document.body.classList.toggle('down', sunk); }, { rootMargin: '-35% 0px 0px 0px' }).observe(hero);
 document.readyState === 'complete' ? startWall() : addEventListener('load', startWall);

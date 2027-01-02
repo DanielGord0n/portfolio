@@ -1,6 +1,6 @@
 // Toronto and its harbour, drawn from OpenStreetMap footprints and heights (tools/city). Plain WebGL2, no library.
 // Metres from the CN Tower: x east, y north, z up. The tower itself is built from its published heights.
-import { webgl2 } from './gl.js?v=37';
+import { webgl2 } from './gl.js?v=38';
 const NOISE = `float h1(float n){return fract(sin(n)*43758.5453);}float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+7.1;a*=.5;}return s;}`;
@@ -124,20 +124,27 @@ function tower(sides) {
 
 // lite, for phones: fewer buildings, a smaller reflection, no multisampling.
 // word: a name to write across the sky, so the skyline stands in front of it
-export function toronto(cv, data, lite = false, word = '') {
+// The work is spread over many frames, so the page keeps scrolling while the city is built.
+export async function toronto(cv, data, lite = false, word = '') {
+  const rest = () => new Promise((r) => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); })); });
   const gl = webgl2(cv, { antialias: false, alpha: false }); if (!gl) throw new Error('no webgl2');
   const hdr = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float'); gl.getExtension('OES_texture_float_linear');
-  const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getAttachedShaders(p).map((s) => gl.getShaderInfoLog(s)).join('') + gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
-  const P = { b: prog(V, F), zb: prog(V, ZF), zt: prog(TV, ZF), t: prog(TV, TF), g: prog(GV, GF), p: prog(PV, PF), s: prog(QV, SF), d: prog(QV, DF), u: prog(QV, UF), c: prog(QV, CF) };
+  const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); } gl.linkProgram(p); return p; }, slowly = gl.getExtension('KHR_parallel_shader_compile');
+  // asking about a program before it's finished would stop the page until it is
+  const done = async (p) => { for (let i = 0; slowly && i < 400 && !gl.getProgramParameter(p, slowly.COMPLETION_STATUS_KHR); i++) await rest(); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getAttachedShaders(p).map((s) => gl.getShaderInfoLog(s)).join('') + gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
+  const P = { b: prog(V, F), zb: prog(V, ZF), zt: prog(TV, ZF), t: prog(TV, TF), g: prog(GV, GF), p: prog(PV, PF), s: prog(QV, SF), d: prog(QV, DF), u: prog(QV, UF), c: prog(QV, CF) }; gl.flush(); for (const k in P) { P[k] = await done(P[k]); await rest(); }
   // buildings: 20 bytes a corner
   const polys = data.polys.filter((p) => { const [x, y] = p.r[0][0], d = Math.hypot(x, y) / 5; return Math.hypot(x / 5 + 168, y / 5 + 120) > 112 && (!lite || d < 900 || p.h > 150) && Math.hypot(x, y) > 150; });
   let n = 0; for (const p of polys) n += p.t.length + p.r.reduce((s, r) => s + r.length * 6, 0);
   const buf = new ArrayBuffer(n * 16), I = new Int16Array(buf), J = new Int8Array(buf), K = new Uint8Array(buf); let o = 0;
-  polys.forEach((p, id) => {
+  let began = performance.now();
+  for (const [id, p] of polys.entries()) {
+    if (performance.now() - began > 5) { await rest(); began = performance.now(); }
     const seed = (id * 73) % 251, put = (x, y, z, a, b, c, u) => { const s = o * 8, t = o * 16; I[s] = x; I[s + 1] = y; I[s + 2] = z; I[s + 3] = p.h; J[t + 8] = a * 127; J[t + 9] = b * 127; J[t + 10] = c * 127; K[t + 11] = seed; I[s + 6] = u; o++; }, flat = p.r.flat();
     for (const i of p.t) put(flat[i][0], flat[i][1], p.h, 0, 0, 1, 0);
     p.r.forEach((r, k) => { let A = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) A += r[j][0] * r[i][1] - r[i][0] * r[j][1]; const sg = (A > 0) === (k === 0) ? 1 : -1; let u = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[j], b = r[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = (b[1] - a[1]) / l * sg, y = -(b[0] - a[0]) / l * sg, u1 = u + Math.max(1, Math.round(l / 5 / 3)); for (const [q, z, w] of [[a, p.b, u], [b, p.b, u1], [b, p.h, u1], [a, p.b, u], [b, p.h, u1], [a, p.h, u]]) put(q[0], q[1], z, x, y, 0, w); u = u1; } });
-  });
+  }
+  await rest();
   const vao = (arr, attrs, stride, use = gl.STATIC_DRAW) => { const a = gl.createVertexArray(), b = gl.createBuffer(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, use); attrs.forEach(([k, type, off], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, k, type, false, stride, off); }); return { a, b, n: arr.byteLength / stride }; };
   const B = vao(buf, [[4, gl.SHORT, 0], [4, gl.BYTE, 8], [2, gl.SHORT, 12]], 16), T = vao(new Float32Array(tower(lite ? 40 : 72)), [[3, gl.FLOAT, 0], [3, gl.FLOAT, 12], [1, gl.FLOAT, 24]], 28);
   // the steel frame of the glass floor, two and a half metres under your eyes
@@ -147,15 +154,17 @@ export function toronto(cv, data, lite = false, word = '') {
   const box = [-3200, -2700, 3200, 3300], S = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), lite ? 2048 : 4096), g2 = Object.assign(document.createElement('canvas'), { width: S, height: S }), g = g2.getContext('2d'), sx = S / (box[2] - box[0]), sy = S / (box[3] - box[1]);
   g.fillStyle = '#000'; g.fillRect(0, 0, S, S); g.setTransform(sx, 0, 0, sy, -box[0] * sx, -box[1] * sy); const fill = (l, c) => { g.fillStyle = c; g.beginPath(); for (const p of l) { p.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.closePath(); } g.fill('evenodd'); }; fill(data.parks, '#0f0'); g.globalCompositeOperation = 'source-over'; for (const w of data.water) fill([w], '#00f');
   g.lineCap = g.lineJoin = 'round'; data.roads.forEach((l, i) => { g.strokeStyle = ['#f00', '#d00', '#900'][i]; g.lineWidth = [19, 13, 8][i]; g.beginPath(); for (const p of l) p.forEach((q, k) => (k ? g.lineTo(...q) : g.moveTo(...q))); g.stroke(); });
+  await rest();
   const map = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, map); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, g2); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, lite ? 4 : 8); g2.width = 0;
   // traffic: headlights one way, tail lights the other
   const runs = [...data.roads[0], ...data.roads[1]].map((p) => { const acc = [0]; for (let i = 1; i < p.length; i++) acc.push(acc[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p, acc, l: acc.at(-1) }; }).filter((r) => r.l > 120 && r.p.some((q) => Math.hypot(...q) < 1900)), cars = []; const all = runs.reduce((s, r) => s + r.l, 0); for (const r of runs) for (let k = Math.round(r.l / all * (lite ? 420 : 1300)); k--;) cars.push({ r, d: Math.random() * r.l, v: (Math.random() < .5 ? -1 : 1) * (9 + Math.random() * 9) });
   const blink = polys.filter((p) => p.h > 900).slice(0, 60).map((p) => [p.r[0][0][0] / 5, p.r[0][0][1] / 5, p.h / 5 + 2]); blink.push([0, 0, 553]);
   const boat = 14, pts = new Float32Array((cars.length + blink.length + boat) * 8), C = vao(pts, [[4, gl.FLOAT, 0], [4, gl.FLOAT, 16]], 32, gl.DYNAMIC_DRAW);
   const traffic = (t, dt) => { let i = 0; for (const c of cars) { c.d = (c.d + c.v * dt + c.r.l) % c.r.l; const { p, acc } = c.r; let k = 1; while (k < acc.length - 1 && acc[k] < c.d) k++; const a = p[k - 1], b = p[k], L = acc[k] - acc[k - 1] || 1, u = (c.d - acc[k - 1]) / L, sd = c.v > 0 ? 3 : -3, nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L; pts.set([a[0] + (b[0] - a[0]) * u + nx * sd, a[1] + (b[1] - a[1]) * u + ny * sd, 1.5, 5, ...(c.v > 0 ? [2.6, 1.9, 1.1, 1] : [2.2, .22, .06, 1])], i); i += 8; } for (const b of blink) { pts.set([...b, 11, 3, .16, .08, 2], i); i += 8; } const by = -900 + 520 * Math.sin(t * .012), bx = 420 + 160 * Math.sin(t * .012 + 1); for (let k = 0; k < boat; k++) { pts.set([bx + (k % 7) * 5.5, by, 3 + (k > 6 ? 3.2 : 0), 6, 2.4, 1.7, .8, 1], i); i += 8; } gl.bindBuffer(gl.ARRAY_BUFFER, C.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pts); };
-  // one shadow map for the morning sun, drawn once
+  await rest(); // one shadow map for the morning sun, drawn once
   const sun = norm([.62, -.42, .36]), SM = lite ? 2048 : 4096, light = mul(new Float32Array([1 / 1700, 0, 0, 0, 0, 1 / 1100, 0, 0, 0, 0, -1 / 3200, 0, 0, 0, 0, 1]), look([sun[0] * 10, sun[1] * 10, sun[2] * 10], [0, 0, 0], [0, 0, 1])), shade = gl.createTexture();
   { gl.bindTexture(gl.TEXTURE_2D, shade); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM); for (const [k, v] of [['MIN_FILTER', gl.LINEAR], ['MAG_FILTER', gl.LINEAR], ['COMPARE_MODE', gl.COMPARE_REF_TO_TEXTURE], ['WRAP_S', gl.CLAMP_TO_EDGE], ['WRAP_T', gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], v); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shade, 0); gl.viewport(0, 0, SM, SM); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); for (const [p, m] of [[P.zb, B], [P.zt, T]]) { gl.useProgram(p.p); gl.uniformMatrix4fv(p.u.vp, false, light); if (p.u.flip) gl.uniform1f(p.u.flip, 1); gl.bindVertexArray(m.a); gl.drawArrays(gl.TRIANGLES, 0, m.n); } gl.deleteFramebuffer(f); }
+  await rest();
   let sign = null, wide = 1; if (word) { const c = Object.assign(document.createElement('canvas'), { width: 2048, height: 512 }), t = c.getContext('2d'); t.font = '600 400px Familjen'; t.letterSpacing = '-20px'; const m = t.measureText(word), k = 2020 / m.width; t.font = `600 ${400 * k}px Familjen`; t.letterSpacing = `${-20 * k}px`; const h = Math.ceil(400 * k * .76); c.height = h; t.font = `600 ${400 * k}px Familjen`; t.letterSpacing = `${-20 * k}px`; t.fillText(word, 4, h - 400 * k * .03); wide = c.width / h; sign = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, sign); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
   let W = 0, H = 0, R = {}; const fmt = hdr ? [gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT] : [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE];
   const target = (w, h, depth) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt[0], w, h, 0, fmt[1], fmt[2], null); for (const k of ['MIN_FILTER', 'MAG_FILTER']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl.LINEAR); for (const k of ['WRAP_S', 'WRAP_T']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl.CLAMP_TO_EDGE); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); let d = null; if (depth) { d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); } return { t, f, d, w, h }; };
@@ -166,7 +175,10 @@ export function toronto(cv, data, lite = false, word = '') {
     for (const x of ['main', 'mir', ...'012345'].map((n) => R[n])) free(x); if (R.ms) { gl.deleteFramebuffer(R.ms.f); gl.deleteRenderbuffer(R.ms.c); gl.deleteRenderbuffer(R.ms.d); }
     R = { main: target(W, H), mir: target(Math.ceil(W * (lite ? .4 : .5)), Math.ceil(H * (lite ? .4 : .5)), true) }; let bw = W, bh = H; for (let i = 0; i < (lite ? 4 : 5); i++) { bw = Math.max(2, bw >> 1); bh = Math.max(2, bh >> 1); R[i] = target(bw, bh); }
     const f = gl.createFramebuffer(), c = gl.createRenderbuffer(), z = gl.createRenderbuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); const ns = Math.min(samples, gl.getParameter(gl.MAX_SAMPLES), Math.max(0, ...(gl.getInternalformatParameter(gl.RENDERBUFFER, fmt[0], gl.SAMPLES) || [0]))); gl.bindRenderbuffer(gl.RENDERBUFFER, c); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, ns, fmt[0], W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, c); gl.bindRenderbuffer(gl.RENDERBUFFER, z); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, ns, gl.DEPTH_COMPONENT24, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, z); R.ms = { f, c, d: z };
-  }; size();
+  }; await rest(); size();
+  // the first use of each program is slow on some phones: one a frame, a single triangle each
+  for (const [k, m, r] of [['b', B, 'mir'], ['t', T, 'mir'], ['b', B, 'ms'], ['t', T, 'ms'], ['g', G, 'ms'], ['s', Q, 'ms'], ['p', C, 'ms'], ['d', Q, 0], ['u', Q, 0]]) { await rest(); gl.bindFramebuffer(gl.FRAMEBUFFER, R[r].f); gl.useProgram(P[k].p); if (P[k].u.shade) { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, shade); gl.uniform1i(P[k].u.shade, 5); gl.activeTexture(gl.TEXTURE0); } gl.bindVertexArray(m.a); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); }
+  await rest();
   let was = 0; const tex = (u, t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u, i); };
   return {
     size, get aspect() { return W / H; },

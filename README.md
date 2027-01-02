@@ -14,11 +14,11 @@ CSS and JavaScript carry `?v=N` in the page: raise it when they change. Give cha
 
 Edit the words in `pages/`, never in `site/*.html`: `tools/pages.mjs` adds the menu, footer, search data and sitemap.
 
-- Home: `js/pins.js` runs the opening: the wall of pins in `js/wall.js` (plain WebGL2) sinks and the 3D me takes its place. `js/ask.js` handles the questions, here and on the MCG page. Its shapes are height maps in `site/media/wall/`, made by
+- Home: `js/pins.js` runs the opening: the wall of pins in `js/wall.js` (plain WebGL2). `js/ask.js` handles the questions, here and on the MCG page. Its shapes are height maps in `site/media/wall/`, made by
   `tools/shapes.py` and `tools/face.py`.
 - TellTours: `js/walk.js` moves the camera through `js/toronto.js` (Toronto from map data, plain WebGL2); `js/facts.js` is the fact check.
 - Guidepoint: `js/map.js` is the page, `js/rise.js` the floor of pins (plain WebGL2, with a flat version for browsers without a graphics card) and `js/match.js` picks who fits. `js/finder.js` runs a small language model (all-MiniLM-L6-v2, Apache 2.0) in a worker. The studio's people and the test questions are in `tools/people/`; run `node tools/people/build.mjs` after changing them.
-- MCG: `js/ask.js` is the page. `js/person.js` runs the 3D me (looking around, blinking, talking: each recorded answer is one small film of the mouth with the voice in it, `media/me/say-*.mp4`) and `js/head.js` draws it (plain WebGL2, files in `media/me/`).
+- MCG: `js/ask.js` is the page: a photo of me, with the answers as words and a computer's voice. `js/face.js` says which 3D face to show, and it's empty for now, so none is loaded. The last one is still here: `js/person.js` runs it (looking around, blinking, talking: each recorded answer is one small film of the mouth with the voice in it, `media/me/say-*.mp4`) and `js/head.js` draws it (plain WebGL2, files in `media/me/`).
   `js/asker.js` runs the same language model and `js/find.js` picks one of the notes in `tools/model/notes.json`; below a set closeness it picks none.
   After editing the notes, run `tools/model/notes.mjs`, and `tools/model/voice.mjs`. A note marked `"film": false` uses the general mouth shapes; for any other, make its mouth film (`tools/head/README.md`).
   `api/ask.js` lets it answer any question in its own words, from `api/_facts.js`. It is off until `GEMINI_API_KEY` is set in Vercel's settings (project, Settings, Environment Variables, then redeploy). Use a key from a Google project with no billing, so nothing can ever be charged.
@@ -30,7 +30,7 @@ Edit the words in `pages/`, never in `site/*.html`: `tools/pages.mjs` adds the m
 - Home, lower down: `js/scenes.js` starts each project's own scene when you reach it. `media/tt-*` are stills of the TellTours one, drawn by `js/toronto.js` with the name in the sky.
 
 The small shapes in the project list come from Phosphor Icons (MIT).
-The 3D me is Google's open GNM head model (Apache License 2.0), changed to fit photos of me. The mouth, teeth and eyelids are pictures made from one of them with Ditto (Apache License 2.0). `tools/head/` has the steps. The photos aren't in this repository.
+The 3D face, which no page shows now, is Google's open GNM head model (Apache License 2.0), changed to fit photos of me. The mouth, teeth and eyelids are pictures made from one of them with Ditto (Apache License 2.0). `tools/head/` has the steps. The photos aren't in this repository.
 The pin portrait comes from one photo of me: the height map holds the depth in red and the photo's light and dark in green.
 
 `tools/city/get.mjs` downloads the map tiles and `build.mjs` turns them into `media/toronto-1.bin.gz`.

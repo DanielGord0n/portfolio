@@ -1,4 +1,4 @@
-// Everything the 3D me may say when it answers in its own words. Every line is already on the site; keep it that way. Each answer has to name the lines it used.
+// Everything the site may say when it answers in its own words. Every line is already on the site; keep it that way. Each answer has to name the lines it used.
 export const FACTS = [
   ['who', '/about', 'Daniel Gordon, AI engineer near Toronto, Canada. Mostly works on checking what AI models write, deciding when a person should step in, and running the servers underneath.'],
   ['school', '/about', 'Finishing a degree in computer science and management at Wilfrid Laurier University. Graduates in April 2027, and is looking for full-time work after that.'],
@@ -27,5 +27,5 @@ export const FACTS = [
   ['phoenix', '/experience', 'Phoenix Bot: Daniel’s own project, sums up WhatsApp group chats. It uses MongoDB.'],
   ['sites', '/experience', 'Sites Daniel made: Futures and Fringes, designed in Framer; Viva RGC, a gymnastics club, where the staff can edit it, on Next.js and PostgreSQL; Elena’s Art, a painter’s site; wluNest, student housing on a map.'],
   ['small-projects', '/experience', 'Also: helped build Recivity, a family vault. Made an N-Queens solver.'],
-  ['this-model', '/mcg', 'This talking 3D Daniel is a model shaped from photos, running in the visitor’s browser. Google’s Gemini writes its answers from a list of facts Daniel put on this site, and each answer is checked against the list. The voice is a computer’s. It isn’t the real Daniel.'],
+  ['this-model', '/mcg', 'These answers don’t come from the real Daniel. Google’s Gemini writes them from a list of facts Daniel put on this site, and each answer is checked against the list. The voice is a computer’s.'],
 ].map(([id, page, text]) => ({ id, page, text }));

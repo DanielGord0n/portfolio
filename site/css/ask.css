@@ -1,6 +1,8 @@
 /* MCG: I stand behind the counter in the middle, what it is on the left, and what I say on the right */
 .talk{--desk:148px;--me:min(50vw,calc((max(100svh,600px) - var(--bar) - var(--desk))*1.164));position:relative;min-height:100vh;min-height:max(100svh,600px);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) calc(var(--me)*.7) minmax(0,1fr);gap:0 2vw;padding:calc(var(--bar) + 1vh) var(--pad) 0;overflow:hidden}
 .talk .pic{grid-area:1/2;align-self:end;justify-self:center;position:relative;width:var(--me);aspect-ratio:1280/1100;margin:0 -50%}.talk .pic img,.talk .pic canvas{position:absolute;inset:0;width:100%;height:100%}.talk .pic canvas{opacity:0}.talk .pic canvas.on{opacity:1}.live .pic picture{opacity:0;transition:opacity 0s .1s}
+/* The photo: my head comes out over the top of a plain panel. Drop .photo when a 3D face is back. */
+.talk .photo{width:calc(var(--me)*.64);aspect-ratio:1066/1290;margin:0;isolation:isolate}.talk .photo::before{content:"";position:absolute;inset:15% 0 0;background:var(--panel,#16664a);z-index:-1}
 .what,.answer{position:relative;align-self:center;padding-bottom:3vh}.answer{grid-area:1/3;min-height:min(46vh,20em)}.what{grid-area:1/1}
 .what p{font-size:clamp(1.05rem,min(1.35vw,2.6vh),1.45rem);line-height:1.42;margin-top:1em;max-width:24em}
 .asked{color:var(--dim);font-size:clamp(1.05rem,min(1.35vw,2.6vh),1.45rem);line-height:1.35}
