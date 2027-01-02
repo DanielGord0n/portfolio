@@ -1,6 +1,6 @@
 // The home page's opening. A wall of metal pins makes my face. If face.js names a face, the pins sink when you ask something and it's standing there.
-import { FACE } from './face.js?v=39';
-import { wall, flat } from './wall.js?v=39';
+import { FACE } from './face.js?v=40';
+import { wall, flat } from './wall.js?v=40';
 const $ = (q) => document.querySelector(q), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const box = $('.wallbox'), hero = $('.hero'), me = $('.hero .pic'), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // where the pins' face goes, so it sits exactly where my real one will: tile point 71.8, 84.5 is the middle of my face

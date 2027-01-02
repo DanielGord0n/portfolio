@@ -1,7 +1,7 @@
 // Puts the 3D me in a box: it looks around, blinks, follows the pointer, and says the recorded answers.
 // The head is a mesh. The mouth is a set of pictures laid onto it: a film for each recorded answer, and a sheet of shapes for anything else.
-import { load } from './head.js?v=39';
-import { HEAD } from './move.js?v=39';
+import { load } from './head.js?v=40';
+import { HEAD } from './move.js?v=40';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const pair = (o) => Object.fromEntries(Object.entries(o).flatMap(([k, v]) => [[`${k}_l`, v], [`${k}_r`, v]]));
 // the brows, and how much of a smile, for each mood
@@ -86,7 +86,7 @@ export const person = (box, { base, films = '/media/me/', audio = '/audio/mcg/',
       const me = ++turn, end = loud.length / 25; sound.pause(); film = true; lit = false; frameNo = -1; sound.src = `${films}say-${id}-1.mp4`; sound.muted = muted;
       let ok = await sound.play().then(() => true, () => false); if (me !== turn) return false;
       // the film won't play here: the recording alone, with the mouth following how loud it is
-      if (!ok && sound.error) return api.speak(`${audio}${id}-1.mp3?v=39`, [[0, '_'], ...[...loud].flatMap((c, i) => (i % 3 ? [] : [[i / 25, +c > 6 ? 'A' : +c > 4 ? 'E' : +c > 2 ? 'S' : '_']]))], end, { muted, loud, each, feel: MOOD[id] || 'calm', hd: HEAD[id] });
+      if (!ok && sound.error) return api.speak(`${audio}${id}-1.mp3?v=40`, [[0, '_'], ...[...loud].flatMap((c, i) => (i % 3 ? [] : [[i / 25, +c > 6 ? 'A' : +c > 4 ? 'E' : +c > 2 ? 'S' : '_']]))], end, { muted, loud, each, feel: MOOD[id] || 'calm', hd: HEAD[id] });
       if (!ok) { sound.muted = true; ok = await sound.play().then(() => true, () => false); if (me !== turn) return false; } film = ok; const t0 = performance.now();
       await play([[0, '_']], end, { clock: ok ? () => (sound.ended ? end : sound.currentTime) : () => (performance.now() - t0) / 1000, level: (s) => +loud[Math.floor(s * 25)] / 9 || 0, each, feel: MOOD[id] || 'calm', hd: HEAD[id] }); return me === turn;
     },

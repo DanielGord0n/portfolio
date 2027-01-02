@@ -1,5 +1,14 @@
 # Design rules
 
+## Home and Guidepoint since January 2027
+
+These two pages follow the rules in this section. Everything after it describes the other pages until Daniel picks one look for all.
+
+- **Real material first:** Daniel's photo, the app's recording and film, a photo of Toronto, the sequences and search times as they are. No drawn scenes, no made-up companies.
+- Black or white page following the system, one typeface (Schibsted Grotesk), no accent colour. Red only for a wrong answer in the test.
+- Large media runs to the edges. Words stay short and start on the same two columns.
+- Guidepoint says what the company does in its own public terms. Daniel's tools are internal and aren't described. The example is a small open model on research questions the page labels as made up, with every test result shown.
+
 ## Idea
 
 **Every project on this site is something you can use, not a picture of it.** You give the sorting model your own message, draw the traffic
@@ -45,7 +54,7 @@ the answer the model picked, a word being spoken, the wall where you press it, a
 
 ## One scene per project
 
-No two pages share a layout: Toronto behind the words; a floor of metal pins that rises under whoever can answer; Daniel’s photo behind a counter, answering; a chart with the queue hanging
+No two pages share a layout: Toronto behind the words; Daniel’s photo behind a counter, answering; a chart with the queue hanging
 under it; four rows of signs across the full width. Made-up or simplified parts say so on the page.
 
 ## The home page
@@ -58,4 +67,4 @@ All three 3D scenes get their context from `site/js/gl.js`. It returns null when
 
 ## Full-width scenes
 
-Each project page has one or two dark, full-width scenes under its first screen, in large type, and each fits one screen at 1280 by 650. You do something and the picture changes: break the loop and brush the files (WellnessLiving), find the made-up sentence in an example story I wrote (TellTours), take processors away or race the two search orders (math), read the file properly or follow one question through every step (MCG), drag the line (Guidepoint). Keep prose to two or three sentences beside them. Long detail goes in a `<details>` or after the scene. Experience draws each job as wide as it was long.
+Each project page has one or two dark, full-width scenes under its first screen, in large type, and each fits one screen at 1280 by 650. You do something and the picture changes: break the loop and brush the files (WellnessLiving), find the made-up sentence in an example story I wrote (TellTours), take processors away or race the two search orders (math), read the file properly or follow one question through every step (MCG). Keep prose to two or three sentences beside them. Long detail goes in a `<details>` or after the scene. Experience draws each job as wide as it was long.

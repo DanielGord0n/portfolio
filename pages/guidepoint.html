@@ -1,22 +1,15 @@
-{"title": "Guidepoint, by Daniel Gordon", "description": "What I build as an AI intern at Guidepoint, and how a decision model knows when to ask a person.", "class": "mappage", "js": ["map","scores"], "css":["map","scores"], "nav": "work", "next": ["/mcg", "MCG", "A 3D person who answers website visitors"]}
+{"title": "Guidepoint, AI products for its own teams", "description": "Daniel Gordon builds AI products for Guidepoint’s internal teams. Try a small decision model on a research question and set how sure it has to be.", "class": "gpage", "plain": true, "js": ["industry"], "nav": "work", "next": ["/mcg", "MCG", "A 3D person who answers website visitors"]}
 <main id="main">
-<section class="gp">
-<div class="top"><h1>Guidepoint</h1><p>I’m an AI intern, and I’ve built two AI tools that took over work a team was doing by hand. My tools are internal, so here’s a film studio I made up. Ask it something, and the floor rises under whoever knows.</p></div>
-<div class="floor"><canvas aria-hidden="true"></canvas></div>
-<div class="desk"><p class="found" aria-live="polite"></p>
-<form class="asks"><label for="own">What does your film need to know?</label><div><input id="own" type="text" autocomplete="off" maxlength="120" placeholder="Would a ship leave port in thick fog?"><button class="btn live">Ask</button></div></form>
-<div class="try" role="group" aria-label="Questions to try"></div><p class="note small">A small open model in your browser does the picking.</p></div>
-<noscript><p>This demo needs JavaScript.</p></noscript>
-</section>
-<section class="scores"><div class="say"><h2>When should it say “nobody”?</h2><p>A model always has a best guess, even when nobody fits. So I asked 60 questions I had the answers to. The taller the bar, the better its pick fits. Drag the line.</p></div>
-<div class="chart"><div class="bars" aria-hidden="true"></div><div class="cut" aria-hidden="true"><b></b></div><label class="hide" for="line">How well must a person fit?</label><input type="range" id="line" min="20" max="70"></div>
-<p class="key"><span>Picked someone who knows</span><span class="k2">Picked someone who doesn’t</span><span class="k3">Said “nobody”</span></p>
-<p class="pick" aria-hidden="true"></p>
-<p class="says" aria-live="polite"></p>
-</section>
-<article class="story">
-<section class="tall"><p class="big">When it picked someone, it was right 37 times out of 40.</p><div><p>That’s with the line at 40, which I picked using 26 other questions. Nobody at the studio could answer 14 of the questions, and it said so for 12 of them. It also said “nobody” 7 times when it had the right person.</p></div></section>
-<section class="tall"><p class="big">At Guidepoint I do this with the people who’ll use the tool.</p><div><p>I sit down with a team that isn’t technical, choose with them what’s worth automating, test the tool, and train them on it.</p><p>I mostly use decision models from Perplexity, OpenAI and Microsoft, and I’ve used Gemini’s and Jev’s. They score a fixed list of answers instead of writing one, so you can see when they aren’t sure.</p>
-<p>The team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions.</p></div></section>
-</article>
+<section class="block intro"><h1>Guidepoint</h1><div><p class="lead"><b>Guidepoint puts investors, consultants and companies in touch with people who know an industry first&#8209;hand.</b> I’ve been an AI intern there since September 2026, building AI products for its own teams.</p>
+<p class="lead">I’ve finished two tools so far. They took over work a team was doing by hand.</p></div></section>
+<section class="block try" aria-labelledby="try"><h2 id="try">The tools are internal, so here’s a small example of the kind of model I use. Which industry is this question about?</h2>
+<form><label class="hide" for="q">Your question</label><textarea id="q" rows="1" maxlength="140" spellcheck="false" enterkeyhint="go">What makes a borrower refinance?</textarea><p class="small">I made this question up. Click it to write your own.</p></form>
+<ol class="odds"></ol><p class="verdict" aria-live="polite"></p>
+<div class="picks" role="group" aria-label="Questions to try"><button type="button">What do surgeons want from a new knee implant?</button><button type="button">Why are electricity prices rising near data centres?</button><button type="button">Is this a good idea?</button></div><p class="note small" aria-live="polite"></p></section>
+<section class="block sure" aria-labelledby="sure"><h2 id="sure">How sure should it be before it answers?</h2>
+<div class="set"><div><label for="line">At least <output class="at">50%</output></label><input id="line" type="range" min="15" max="90" step="1"></div><p class="says" aria-live="polite">It answers 19 of the 44 questions and gets none wrong. The other 25 go to a person.</p></div>
+<ul class="tests" tabindex="0" aria-label="The 44 test questions"></ul><p class="small">Grey: left for a person. Red: wrong. All 44 were written before the model saw any of them.</p></section>
+<section class="block two"><div><h2>How I work there</h2></div><div><p class="lead"><b>I sit down with a team that isn’t technical and choose with them what’s worth automating.</b> Then I build it, test it, and train them on it.</p>
+<p class="lead"><b>I mostly use decision models from Perplexity, OpenAI and Microsoft,</b> and I’ve used Gemini’s and Jev’s. They score a fixed list of answers instead of writing one, so you can see when they aren’t sure.</p>
+<p class="lead">The team runs on Azure and Databricks, with MLflow, Datadog and GitHub Actions.</p></div></section>
 </main>

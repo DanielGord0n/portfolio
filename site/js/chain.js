@@ -1,5 +1,5 @@
 // MCG: one question followed from a visitor's voice to the answer. The two waves are drawn from the sounds of the words themselves.
-import { guess } from './speech.js?v=39';
+import { guess } from './speech.js?v=40';
 const box = document.querySelector('.chain'), steps = [...box.querySelectorAll('li')], go = box.querySelector('.run'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), OPEN = { A: 1, O: .95, E: .8, I: .6, U: .55, R: .5, D: .4, P: .22, F: .2, S: .26, C: .3, K: .3, T: .24 };
 box.querySelectorAll('.type').forEach((b) => { const t = b.textContent; b.setAttribute('aria-label', t); b.setAttribute('role', 'text'); b.replaceChildren(...[...t].map((c) => Object.assign(document.createElement('i'), { textContent: c }))); b.querySelectorAll('i').forEach((i) => i.setAttribute('aria-hidden', 'true')); });

@@ -1,0 +1,45 @@
+# Written before the first run, and not used to build anything. A dash means none of the six, or too vague to say.
+Healthcare	Why are dentists switching to clear aligners?
+Healthcare	What do surgeons want from a new knee implant?
+Healthcare	Are hospitals short of anesthesiologists?
+Healthcare	How do patients stay on diabetes medication?
+Healthcare	Which labs run genetic tests for newborns?
+Healthcare	How are nursing homes finding staff?
+Technology	Do engineers trust open source language models?
+Technology	How do startups pick a payroll software?
+Technology	Why do companies move servers out of the cloud?
+Technology	What slows down a switch to passwordless login?
+Technology	How much memory do AI servers need?
+Technology	Who is winning in video conferencing software?
+Energy	Are heat pumps replacing gas furnaces?
+Energy	Will sodium batteries get cheaper than lithium?
+Energy	How do wind farms deal with low prices at night?
+Energy	What does it cost to plug an old oil well?
+Energy	Why are electricity prices rising near data centres?
+Energy	How long does it take to connect a solar farm to the grid?
+Financial services	How do hedge funds choose a prime broker?
+Financial services	Are young people buying life insurance?
+Financial services	What makes a borrower refinance?
+Financial services	Why are bank branches closing?
+Financial services	How do card networks set their fees?
+Financial services	Do advisors recommend index funds?
+Industrials	How do airlines schedule aircraft repairs?
+Industrials	Who makes valves for chemical plants?
+Industrials	Why are elevator service contracts so profitable?
+Industrials	Are warehouses replacing forklifts with robots?
+Industrials	What is the backlog for new aircraft?
+Industrials	How do car plants handle a parts shortage?
+Consumer	Why is everyone buying electrolyte drinks?
+Consumer	Do people still buy running shoes in stores?
+Consumer	How do pet owners choose dog food?
+Consumer	Are cinemas bringing families back?
+Consumer	What makes a perfume sell on social media?
+Consumer	How often do people replace a mattress?
+-	What time does the meeting start?
+-	Can you send me the slides?
+-	Who won the hockey game last night?
+-	How do birds find their way south?
+-	Is this a good idea?
+-	What should we look at next?
+-	How was medieval Latin pronounced?
+-	Thanks, that works for me.

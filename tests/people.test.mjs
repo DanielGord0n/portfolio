@@ -1,4 +1,0 @@
-// The numbers on the Guidepoint page come from these 60 questions, so they must still be true.
-import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { TESTED, LINE } from '../site/js/people.js';
-const sent = TESTED.filter((t) => t[3] >= LINE), right = sent.filter((t) => t[1].includes(t[2])), none = TESTED.filter((t) => !t[1].length), quiet = none.filter((t) => t[3] < LINE), lost = TESTED.filter((t) => t[3] < LINE && t[1].includes(t[2]));
-test('the page states what the test found', () => { const page = readFileSync(new URL('../pages/guidepoint.html', import.meta.url), 'utf8'); assert.equal(TESTED.length, 60); assert.ok(page.includes(`it was right ${right.length} times out of ${sent.length}`)); assert.ok(page.includes(`could answer ${none.length} of the questions, and it said so for ${quiet.length} of them`)); assert.ok(page.includes(`“nobody” ${lost.length} times when it had the right person`)); });

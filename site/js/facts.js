@@ -1,5 +1,5 @@
 // The TellTours page: the screen recording, and the check that catches a made-up sentence.
-import { brief, claim, sentences } from './claims.js?v=39';
+import { brief, claim, sentences } from './claims.js?v=40';
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, light = matchMedia('(prefers-color-scheme: light)');
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 const near = (node, on, off, margin = '0px') => new IntersectionObserver(([e]) => (e.isIntersecting ? on() : off?.()), { rootMargin: margin }).observe(node);
