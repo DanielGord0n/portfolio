@@ -1,11 +1,20 @@
-/* TellTours: the story that went wrong, and the check */
-.claims .src{max-width:44em;margin-top:.8em}.claims .src b{font-weight:600}
-.claims .tale{font-size:clamp(1.4rem,2.35vw,2.5rem);line-height:1.32;letter-spacing:-.018em;font-weight:500;margin-top:4vh;max-width:30em;text-wrap:pretty}
-.claims .tale span{transition:color .3s}.tale small{font-size:max(.52em,1rem);letter-spacing:0;font-weight:600;margin-left:.1em;color:var(--ink)}.tale .cut{color:var(--dim);text-decoration:line-through;text-decoration-thickness:2px}
-.claims .do{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:3vh}.claims .do p{font-weight:600;font-size:1.25rem;flex:1 1 20em;line-height:1.3}
-.claims .notes{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 40px;margin-top:7vh;align-items:start}.claims .own{margin:0}.claims .own output{display:block;min-height:3em;margin-top:.6em}.claims .own output b{font-weight:600}
-@media(max-width:900px){.claims .notes{grid-template-columns:minmax(0,1fr);margin-top:44px}.tale small{white-space:normal}}
+/* TellTours: the story that went wrong, as big as the screen. Pick the sentence you don't believe. */
+.claims{padding:clamp(64px,11vh,120px) var(--pad) clamp(56px,9vh,110px)}
+.ask{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 clamp(28px,5vw,90px);align-items:end}.ask h2{font-size:clamp(1.5rem,2.1vw,2.3rem);line-height:1.14;max-width:25em}
+.claims .do{display:flex;align-items:center;justify-content:flex-end;gap:12px 26px}.claims .do p{font-weight:600;font-size:clamp(1.1rem,1.4vw,1.4rem);line-height:1.3;max-width:23em}.claims .do .btn{flex:none;min-width:8.6em;text-align:center}
+.tale{font-weight:600;font-size:clamp(1.62rem,min(3.25vw,5.9vh),5rem);line-height:1.13;letter-spacing:-.035em;margin-top:clamp(28px,5vh,56px)}
+.tale .line{background:linear-gradient(currentColor,currentColor) 0 56%/0 .07em no-repeat;transition:background-size .7s ease-out,color .5s}.tale.open .line{cursor:pointer}
+.tale.open .line:focus-visible{outline:3px solid var(--live);outline-offset:2px}@media(hover:hover){.tale.open:hover .line{color:var(--dim)}.tale.open .line:hover{color:var(--live)}}
+.tale .made{color:var(--live)}.tale .line.cut{color:color-mix(in srgb,var(--ink) 62%,var(--bg));background-size:100% .07em}.tale small{font-size:max(.36em,1rem);letter-spacing:-.005em;line-height:1.2;display:inline-block;vertical-align:.3em;padding:0 .5em 0 .1em}
+.claims .src{font-size:clamp(1.05rem,1.3vw,1.3rem);line-height:1.45;max-width:52em;margin-top:clamp(24px,4.4vh,44px)}.claims .src b{font-weight:600}
+.after{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,90px);margin-top:clamp(44px,8vh,90px);max-width:86rem}.after p+p{margin-top:1em}.after p{max-width:36em}
+.claims .own{margin-top:clamp(52px,10vh,110px)}.claims .own label{display:block;font-size:clamp(1.5rem,2.1vw,2.3rem);letter-spacing:-.02em;line-height:1.14}
+.claims .own div{display:flex;gap:18px;align-items:flex-end;margin-top:1.6vh;border-bottom:3px solid var(--live)}.claims .own div:focus-within{border-color:var(--ink)}.claims .own input{flex:1;min-width:0;border:0;border-radius:0;outline:0;padding:.1em 0;background:none;color:var(--ink);font:600 clamp(1.5rem,min(4.2vw,8vh),5.6rem)/1.2 Familjen,sans-serif;letter-spacing:-.035em}.claims .own input.cut{text-decoration:line-through;text-decoration-thickness:.07em}.claims .own input::placeholder{color:var(--dim);opacity:1}.claims .own .btn{margin-bottom:12px;flex:none}
+.claims .own output{display:block;margin-top:.7em;min-height:1.5em;scroll-margin:90px 0 24px}.claims .own .said{font-weight:600;font-size:clamp(1.15rem,1.5vw,1.5rem)}
+/* How it works, beside the real app */
+.ride{background:#0b3426;color:#eef2f0;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(28px,6vw,110px);overflow:hidden}
+.how{padding:clamp(56px,11vh,120px) 0;align-self:center}.how h2{font-size:clamp(2rem,min(4.3vw,8.4vh),5rem);line-height:1.02}.how p{font-size:clamp(1.1rem,1.4vw,1.4rem);line-height:1.45;max-width:34em;margin-top:1.3em;color:#cfe0d8}.how p+p{margin-top:.8em}
+.ride .phone{justify-self:center;align-self:center;padding:5vh 0;text-align:center}.ride .phone video{height:min(86svh,820px);margin:auto}.ride figcaption{color:#cfe0d8;text-align:left}.ride .vid{color:#fff}
+@media(max-width:900px){.claims{padding-top:48px}.ask{display:block}.claims .do{display:block;margin-top:14px}.claims .do p{min-height:3.9em}.claims .do .btn{margin-top:4px}.tale{line-height:1.17;letter-spacing:-.025em}.after{grid-template-columns:1fr}.after div+div{margin-top:1em}.claims .own div{display:block;border:0}.claims .own input{width:100%;border-bottom:3px solid var(--live)}.claims .own .btn{margin:14px 0 0}.ride{grid-template-columns:minmax(0,1fr)}.how{padding-bottom:12px}.ride .phone video{height:auto;width:min(74vw,300px)}}
 @media(scripting:none){.claims .do,.claims .own{display:none}}
-.claims .own output{scroll-margin:90px 0 24px}@media(max-width:900px){.claims .do p{flex-basis:100%;min-height:5.2em}}
-.claims .do p{margin:0}
-@media(min-width:901px){.claims .do p{min-height:3.9em;display:flex;align-items:center}}
+.phone video{display:block;width:auto;aspect-ratio:600/1304;border-radius:28px;background:#000;box-shadow:0 0 0 6px #0b0e0c,0 0 0 7px #56625b}figcaption{margin-top:16px;font-size:1rem}.vid{font-size:1rem;padding:6px 0;margin-left:8px}

@@ -8,21 +8,22 @@ document.body.classList.add('moves');
 
 // Each stop: where the camera is, what it looks at, how wide it sees, how far the picture moves right and up to clear the words, and what a drag turns around.
 const STOPS = [
-  { eye: [-330, -1330, 40], at: [40, 0, 190], fov: .7, x: .06, y: .11 },
+  { eye: [-330, -1330, 40], at: [40, 0, 190], fov: .6, x: .26, y: -.1, ink: 1 },
   { eye: [141, -254, 520], at: [0, 0, 479], fov: .8, x: .12, y: .16 },
   { eye: [14, 6, 330.5], at: [170, 233, 60], fov: 1.05, x: 0, y: .2, own: true },
-  { eye: [20.4, -16.5, 357.9], at: [23, 20, 354.4], fov: .6, x: 0, y: .14, own: true },
+  { eye: [21.9, -3, 358], at: [25.5, 20, 349], fov: 1.05, x: 0, y: .04, own: true },
 ];
 const polar = ({ eye: [x, y, z] }) => [Math.atan2(y, x), Math.hypot(x, y), z];
 let c = null, at = 0, q = { ...STOPS[0] }, trip = null, turn = 0, wantTurn = 0, lean = 0, wantLean = 0, raf = 0, last = 0, clock = 0, seenNow = true, playing = false, night = day.matches ? 0 : 1, wantNight = night;
 const pose = (u) => { // around the tower, swinging out far enough to miss it
   const { from: a, to: b } = trip, e = ease(u), P = polar(a), Q = polar(b); let d = Q[0] - P[0]; d = Math.atan2(Math.sin(d), Math.cos(d)); const out = Math.sin(Math.PI * e) * (Math.min(P[1], Q[1]) < 60 ? 34 : 0), k = P[1] * Q[1] > 9e4 ? 0 : 1, r = Math.exp(lerp(Math.log(P[1]), Math.log(Q[1]), e)) + out * k, g = P[0] + d * e;
-  return { eye: [Math.cos(g) * r, Math.sin(g) * r, lerp(P[2], Q[2], e)], at: a.at.map((v, i) => lerp(v, b.at[i], e)), fov: lerp(a.fov, b.fov, e), x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), own: u > .5 ? b.own : a.own };
+  return { eye: [Math.cos(g) * r, Math.sin(g) * r, lerp(P[2], Q[2], e)], at: a.at.map((v, i) => lerp(v, b.at[i], e)), fov: lerp(a.fov, b.fov, e), x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), own: u > .5 ? b.own : a.own, ink: lerp(a.ink || 0, b.ink || 0, e) };
 };
 const spin = (p, o, a) => { const s = Math.sin(a), k = Math.cos(a), x = p[0] - o[0], y = p[1] - o[1]; return [o[0] + x * k - y * s, o[1] + x * s + y * k, p[2]]; };
 const paint = () => {
   const small = innerWidth <= 900, short = small ? 0 : clamp((880 - innerHeight) / 800, 0, .3), a = (turn + lean + (still ? 0 : Math.sin(clock * .11) * (q.own ? 1.2 : 1.6))) * Math.PI / 180, eye = q.own ? q.eye : spin(q.eye, [0, 0], a), aim = q.own ? spin(q.at, q.eye, a) : spin(q.at, [0, 0], a);
-  c.draw({ eye, at: aim, fov: q.fov * (small ? 1.12 : 1 + short * .7), sx: small ? 0 : -q.x, sy: small ? 0 : q.y + short * .72, night: ease(night), time: clock });
+  const ink = clamp((q.ink || 0) * 2 - 1); // the name is in the sky at the skyline only
+  c.draw({ eye, at: aim, fov: q.fov * (small ? 1.12 : 1 + short * .7 * (1 - ink)), sx: small ? -.26 * ink : -q.x, sy: small ? -.04 * ink : q.y + short * .72 * (1 - ink), word: small ? [.045, .09, .91] : [.025, .115, .95], ink, night: ease(night), time: clock });
 };
 // If frames come late, draw fewer pixels; if that isn't enough, keep the picture instead.
 let slow = .012, seen = 0, scale = 1, half = false, used = performance.now(), flow = 1; const REST = 5000; // with nobody touching it, the water settles and the drawing stops
@@ -36,7 +37,7 @@ const tick = (now) => {
 const wake = () => { used = performance.now(); if (!raf && c && seenNow) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 const show = (i) => beats.forEach((b, k) => b.classList.toggle('on', k === i)), mark = (i) => stops.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 // with no 3D, each stop has its own picture
-const NAME = ['', 'antenna', 'floor', 'edge'], photo = $('.view picture img'), first = [...$$('.view picture source')]; const picture = () => { const n = NAME[at], mode = wantNight > .5 ? 'dark' : 'light'; photo.src = n ? `/media/stop-${n}-${mode}-${n === 'edge' ? 3 : 2}.webp` : `/media/toronto-${innerWidth <= 900 ? 'small-' : ''}${mode}-2.webp`; first.forEach((s) => s.remove()); };
+const NAME = ['', 'antenna', 'floor', 'edge'], photo = $('.view picture img'), first = [...$$('.view picture source')]; const picture = () => { const n = NAME[at], mode = wantNight > .5 ? 'dark' : 'light'; photo.src = n ? `/media/stop-${n}-${mode}-${n === 'edge' ? 4 : 2}.webp` : `/media/harbour-${innerWidth <= 900 ? 'small-' : ''}${mode}-1.webp`; first.forEach((s) => s.remove()); };
 const go = (i, time = 3) => {
   mark(i); wantTurn = 0; clearTimeout(go.t); if (at === i) return show(i); at = i; if (!c && document.body.classList.contains('nocity')) picture();
   if (!c || still) { q = STOPS[i]; show(i); return wake(); } trip = { from: { ...q }, to: STOPS[i], u: 0, time }; show(-1); go.t = setTimeout(() => show(i), time * 380); wake();
@@ -65,7 +66,7 @@ const lite = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
 const flatten = () => { cancelAnimationFrame(raf); raf = 0; c = null; trip = null; document.body.classList.add('nocity'); picture(); };
 const startCity = async () => {
   if (navigator.connection?.saveData) return flatten();
-  try { const data = await read('/media/toronto-1.bin.gz'); c = toronto(cv, data, lite); } catch (e) { console.warn('The city needs WebGL2.', e); return flatten(); }
+  try { const data = await read('/media/toronto-1.bin.gz'); await document.fonts.load('600 40px Familjen'); c = toronto(cv, data, lite, 'TellTours'); } catch (e) { console.warn('The city needs WebGL2.', e); return flatten(); }
   q = STOPS[at]; paint(); cv.classList.add('on'); document.body.classList.add('up'); new ResizeObserver(() => { c?.size(scale); wake(); }).observe(cv);
   new IntersectionObserver(([e]) => { seenNow = e.isIntersecting; wake(); }).observe(view); wake();
 };
