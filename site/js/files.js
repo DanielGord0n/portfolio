@@ -6,7 +6,7 @@ const grain = new Float32Array(N); for (let i = 0; i < N; i++) grain[i] = rnd();
 const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }, soft = (v) => v * v * (3 - 2 * v), field = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = soft(x - i), v = soft(y - j); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
 const sow = () => { for (let i = 0; i < N; i++) { const x = i % cols / cols * (W / H) * 3.2, y = Math.floor(i / cols) / (N / cols) * 3.2, v = field(x, y) * .62 + field(x * 2.7 + 9, y * 2.7) * .26 + field(x * 7 + 3, y * 7) * .12; pace[i] = .45 + v * 1.3 + grain[i] * .25; busy[i] = v + grain[i] * .16 > .74 ? 1 : 0; } };
 const css = (v) => { const [a, b, c] = v.match(/\w\w/g).map((x) => parseInt(x, 16)); return 255 << 24 | c << 16 | b << 8 | a; }, AMBER = css('ffb84d'), USED = css('eef2f0'), MID = css('5f9c80'), LOW = css('1f5a43');
-let W = 0, H = 0, cell = 0, cols = 0, img = null, px = null, was = null, raf = 0, until = 0, began = 0, d = 1; const START = 1.2;
+let W = 0, H = 0, cell = 0, cols = 0, img = null, px = null, was = null, raf = 0, until = 0, began = 0, d = 1; const START = 1.2, LEAD = 2.7; // the field is part cooled when you reach it, so you see dots and not a white slab
 const lay = () => {
   W = box.clientWidth; H = box.clientHeight; if (!W || !H) return; d = Math.min(2, devicePixelRatio || 1);
   // whole squares on the canvas, stretched by a hair so the field always fills its box exactly
@@ -15,7 +15,7 @@ const lay = () => {
 };
 const paint = (t) => {
   const s = cell < 4 ? cell : cell - 1, w = cv.width; let more = false;
-  for (let i = 0; i < N; i++) { const a = (t - (seen[i] || began)) / pace[i]; let c; if (seen[i] && a < 1.1) c = AMBER; else if (busy[i]) c = USED; else if (!began && !still) c = USED; else if (still && !seen[i]) c = pace[i] > 1 ? LOW : MID; else c = a < START + 1 ? USED : a < START + 2.4 ? MID : LOW; if (c !== LOW && !(busy[i] && c === USED)) more = true; if (c === was[i]) continue; was[i] = c; let o = Math.floor(i / cols) * cell * w + i % cols * cell; for (let y = 0; y < s; y++, o += w) px.fill(c, o, o + s); }
+  for (let i = 0; i < N; i++) { const a = (seen[i] || began ? t - (seen[i] || began) : LEAD) / pace[i]; let c; if (seen[i] && a < 1.1) c = AMBER; else if (busy[i]) c = USED; else if (still && !seen[i]) c = pace[i] > 1 ? LOW : MID; else c = a < START + 1 ? USED : a < START + 2.4 ? MID : LOW; if (c !== LOW && !(busy[i] && c === USED)) more = true; if (c === was[i]) continue; was[i] = c; let o = Math.floor(i / cols) * cell * w + i % cols * cell; for (let y = 0; y < s; y++, o += w) px.fill(c, o, o + s); }
   g.putImageData(img, 0, 0); return more && (began || seen.some(Boolean));
 };
 const tick = (ms) => { raf = paint(ms / 1000) ? requestAnimationFrame(tick) : 0; }, go = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -24,4 +24,4 @@ let from = null; box.addEventListener('pointermove', (e) => { const l = e.getCoa
 box.addEventListener('pointerdown', (e) => { from = null; open(e.clientX, e.clientY); }); for (const n of ['pointerleave', 'pointerup', 'pointercancel']) box.addEventListener(n, () => { from = null; });
 document.querySelector('.many').addEventListener('click', () => { const t = performance.now() / 1000; for (let i = 0; i < 1000; i++) seen[Math.floor(Math.random() * N)] = t + Math.random() * .3; go(); });
 new ResizeObserver(lay).observe(box); lay();
-new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); began = performance.now() / 1000; go(); } }, { threshold: .45 }).observe(box);
+new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); began = performance.now() / 1000 - LEAD; go(); } }, { threshold: .45 }).observe(box);
